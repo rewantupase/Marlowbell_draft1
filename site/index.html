@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlowbell for clinics</title>
+<meta name="claude:search" content="Landing page for Marlowbell, a chat assistant that answers patient messages and books visits for dental clinics. Visitors ring an illustrated reception bell, chat with a sample front desk and ask for a free pilot. Black, burgundy and white, in a bold poster style: giant block letters behind a porcelain bell, and interlocking panels.">
+<meta name="description" content="Marlowbell answers your clinic's patient messages, books visits into free chairs and tells you who needs a call.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20role%3D%22img%22%20aria-label%3D%22Marlowbell%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2248%22%20fill%3D%22%236D001A%22/%3E%3Cg%20transform%3D%22translate%2834%2032%29%20scale%281.1%29%22%20fill%3D%22%23FFFFFF%22%3E%3Crect%20x%3D%2241%22%20y%3D%2210%22%20width%3D%2238%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2084C8%2050%2030%2029%2060%2029S112%2050%20112%2084V86Q112%2096%20102%2096H56L36%20114Q32%20117%2032%20111V96H18Q8%2096%208%2086ZM30%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200ZM52%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200ZM74%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Red+Hat+Text:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--wine:#6d001a;--lit:#a90a32;--page:#fff;--coal:#141213;--mist:#efecec;--soft:#5c5457;--gap:14px;--r:34px;--n:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;padding:var(--gap);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);background:var(--page);color:#000;font:400 17px/1.55 "Red Hat Text","Segoe UI",sans-serif;overflow-x:clip}
+main{display:contents}
+h1,h2,h3,.logo,.word{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase}
+h1,h2,h3{margin:0;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(44px,7.4vw,112px);line-height:1}h3{font-size:clamp(27px,2.7vw,38px)}
+p{margin:0;max-width:56ch}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--lit)}
+.panel{position:relative;border-radius:var(--r);overflow:hidden;padding:clamp(48px,6.5vw,96px) max(4vw,22px)}
+.in{max-width:1300px;margin:auto;position:relative}
+.dark{background:#000;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border:0;border-radius:99px;background:var(--wine);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--lit)}
+
+/* Curved cut-outs: page-coloured corners with matching inverse curves either side */
+.notch{position:absolute;z-index:4;background:var(--page);color:#000}
+.notch:before,.notch:after{content:"";position:absolute;background:radial-gradient(circle at var(--c),transparent calc(var(--n) - .5px),var(--page) var(--n))}
+/* 1px overlaps hide hairlines when the browser is zoomed */
+.notch:before{width:calc(var(--n) + 1px);height:calc(var(--n) + 2px)}.notch:after{width:calc(var(--n) + 2px);height:calc(var(--n) + 1px)}
+.tl{--c:100% 100%;top:-2px;left:-2px;border-bottom-right-radius:var(--n);padding:2px var(--gap) var(--gap) 2px}.tl:before{left:calc(100% - 1px);top:0}.tl:after{top:calc(100% - 1px);left:0}
+.tr{--c:0 100%;top:-2px;right:-2px;border-bottom-left-radius:var(--n);padding:2px 2px var(--gap) var(--gap)}.tr:before{right:calc(100% - 1px);top:0}.tr:after{top:calc(100% - 1px);right:0}
+.br{--c:0 0;bottom:-2px;right:-2px;border-top-left-radius:var(--n);padding:var(--gap) 2px 2px var(--gap)}.br:before{right:calc(100% - 1px);bottom:0}.br:after{bottom:calc(100% - 1px);right:0}
+.pill{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:500;font-size:16px}
+
+.hero{overflow:visible;border-radius:0 0 0 var(--r);padding:0;height:min(860px,calc(100vh - 28px));min-height:640px;background:radial-gradient(ellipse 62% 70% at 50% 58%,#7d0520 0,#3a000e 45%,#000 100%)}
+.mark{height:23px;width:auto;display:block}.logo{display:flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:#000;color:#fff;font-size:21px;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:4px}nav a{display:flex;align-items:center;min-height:50px;padding:0 20px;border-radius:99px;font-weight:500;font-size:16px;text-decoration:none}nav a:hover{background:var(--mist)}nav a:last-child{background:var(--wine);color:#fff}nav a:last-child:hover{background:var(--lit)}
+
+.word{position:absolute;left:3%;width:94%;top:92px;height:61%;overflow:visible}
+#ring{position:absolute;z-index:2;left:50%;bottom:52px;width:min(43%,540px);transform:translateX(-50%);padding:0;border:0;background:none;border-radius:var(--r)}
+#ring svg{display:block;width:100%;height:auto;overflow:visible}
+.sub{position:absolute;z-index:3;left:3%;bottom:38px;width:25%;font-size:clamp(28px,3vw,44px);line-height:1.06}
+.lead{position:absolute;z-index:3;right:3%;bottom:112px;width:23%;font-size:17px;color:#ffffffe0}
+.bubble{position:absolute;z-index:3;border-radius:20px;padding:12px 18px;max-width:270px;font-size:16px;line-height:1.4;box-shadow:0 14px 30px #0008}
+#ask{background:#fff;color:#000;left:9%;top:39%;border-bottom-right-radius:5px;transform:rotate(-3deg)}#answer{background:#000;color:#fff;right:7%;top:33%;border-bottom-left-radius:5px;transform:rotate(3deg)}
+.bubble small{display:block;font-size:14px;color:var(--soft)}
+#hint{position:absolute;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);font-size:15px;white-space:nowrap;color:#ffffffd1}
+.wave{opacity:0;transform-origin:260px 60px}
+.dinging .knob{animation:press .3s}.dinging .wave{animation:wave 1.1s ease-out}.dinging .wave+.wave{animation-delay:.14s}
+@keyframes press{45%{transform:translateY(11px)}}
+@keyframes wave{0%{opacity:.75;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
+
+.does{padding:clamp(56px,7vw,110px) 0 clamp(28px,3vw,44px)}.does h2{padding-inline:max(3vw,8px)}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,4vw,56px)}
+.tile{position:relative;border-radius:var(--r);padding:clamp(24px,2.8vw,42px);display:flex;flex-direction:column;gap:12px;min-height:400px}
+.tile p{max-width:40ch}.art{margin-top:auto;padding-top:28px}
+.a{grid-column:span 7;background:#000;color:#fff}.b{grid-column:span 5;background:var(--wine);color:#fff}
+.c{grid-column:span 5;background:var(--mist)}.d{grid-column:span 7;background:var(--wine);color:#fff}
+.b h3{padding-right:130px}
+.neck{position:absolute;top:100%;right:16%;width:150px;height:var(--gap);background:var(--wine)}
+.neck:before,.neck:after{content:"";position:absolute;top:0;height:100%;width:7px;background:radial-gradient(circle at var(--x) 50%,transparent 6.5px,var(--wine) 7px)}.neck:before{right:100%;--x:0}.neck:after{left:100%;--x:100%}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;font-size:14px}
+.week i{height:32px;border-radius:9px;border:1px solid #ffffff3d}.week i.x{background:#3b3738;border-color:#3b3738}.week i.new{background:var(--lit);border:2px solid #fff}
+.key{display:flex;gap:22px;min-height:44px;align-items:center;font-size:14px;margin-top:10px}.key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;border:1px solid #ffffff70;vertical-align:-1px}.key .x:before{background:#3b3738}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 20px;border-radius:99px;margin-top:8px}
+.b .slot{background:#fff;color:#000}.b .slot+.slot{background:#0000;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.c .slot{color:var(--soft);box-shadow:inset 0 0 0 1px #0000004d}.c .slot+.slot{background:#000;color:#fff;box-shadow:none}.strike{text-decoration:line-through}
+.slip{background:#fff;color:#000;border-radius:20px 20px 20px 5px;padding:18px 24px;max-width:440px}.slip small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+
+.try{background:radial-gradient(ellipse 60% 420px at 50% 330px,#6d001a,#000)}
+.try h2{text-align:center}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:940px;margin:clamp(34px,4vw,56px) auto clamp(30px,4vw,48px)}
+.picks button{text-align:left;min-height:220px;margin-inline:-9px;padding:24px;border:0;border-radius:26px;background:var(--wine);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:0 18px 40px #0009,inset 0 0 0 1px #ffffff30;transition:transform .25s,background .25s,color .25s;position:relative}
+.picks button:nth-child(1){transform:rotate(-4deg)}.picks button:nth-child(3){transform:rotate(4deg)}
+.picks button:hover{background:#87082a}
+.picks button[aria-pressed=true]{background:#fff;color:#000;transform:translateY(-10px) scale(1.05);z-index:2}
+.picks strong{font:400 clamp(26px,2.9vw,38px)/1.06 Anton,Impact,sans-serif;text-transform:uppercase}
+.both{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap)}
+.both>div{border-radius:var(--r);padding:clamp(22px,3vw,38px)}.both>div:first-child{background:#fff;color:#000}.both>div:last-child{background:var(--coal);box-shadow:inset 0 0 0 1px #ffffff24}
+.both h3{font-size:25px;margin-bottom:20px}
+#talk{display:grid;gap:9px;align-content:start;height:380px;overflow-y:auto;overscroll-behavior:contain}.m{padding:11px 17px;border-radius:20px 20px 20px 5px;max-width:82%;justify-self:start;background:var(--mist)}
+.try .say{text-align:center;margin:16px auto 0;font-size:20px}
+.phone{display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.top button,#opts button{border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:500;font-size:16px;transition:background .2s}
+.top button{flex:none;background:var(--mist);color:#000;white-space:nowrap;margin-top:-8px}.top button:hover{background:#ddd7d8}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;min-height:44px}#opts button{background:var(--wine);color:#fff}#opts button:hover{background:var(--lit)}
+#write{display:flex;gap:8px;margin:auto 0 0;padding:0;background:none;border-radius:0;box-shadow:none}#write input{flex:1;min-width:0}#write .btn{padding:0 26px;margin:0}
+.m{white-space:pre-line;overflow-wrap:anywhere}#sees>p{color:#ffffffc9}#sees>div{overflow-wrap:anywhere}
+.m.me{justify-self:end;background:#000;color:#fff;border-radius:20px 20px 5px}
+#sees{display:grid;gap:10px}#sees div{padding:16px 22px;border-radius:20px;background:#ffffff14}#sees b{display:block;font-weight:500;font-size:18px}#sees .hot{background:var(--lit)}
+.note{font-size:15px;margin-top:18px;color:#ffffffc7;text-align:center;max-width:none}
+
+.pilot{background:radial-gradient(ellipse 60% 75% at 50% 45%,#8d0726,#4a0012 55%,#120004)}
+.pilot .word{left:-1%;width:102%;top:-3%;height:106%}
+.pilot h2,.pilot .say{text-align:center;margin-inline:auto}.pilot .say{font-size:20px;margin-top:16px}
+.steps{list-style:none;padding:0;margin:clamp(40px,6vw,84px) 0 0;display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr;gap:var(--gap)}
+.steps li{background:#000000b8;border-radius:26px;padding:24px}.steps li:nth-child(2){background:#fff;color:#000}
+.steps h3{font-size:26px;margin-bottom:10px}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding-block:clamp(56px,7vw,110px)}.faq h2{font-size:clamp(44px,6vw,88px)}
+.qs{display:grid;gap:8px;align-content:start}details{background:var(--mist);border-radius:24px;padding:18px 24px}details[open]{background:#000;color:#fff}
+summary{font-weight:500;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:12px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;line-height:1}details[open] summary:after{content:"\2212"}details p{padding-top:8px}
+
+.end{background:var(--wine)}.satin{position:absolute;inset:0;width:100%;height:100%}
+.end .in{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;align-items:center}
+form{background:#fff;color:#000;border-radius:var(--r);padding:clamp(24px,3vw,40px);display:grid;gap:20px}label{display:grid;gap:8px;font-weight:500}
+input{border:1px solid #756d70;border-radius:99px;min-height:56px;padding:0 22px;font-weight:400;width:100%}#status:empty{display:none}
+footer{padding:14px max(3vw,8px) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+@media(max-width:860px){
+ :root{--r:26px;--n:20px;--gap:10px}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse 90% 440px at 50% 330px,#7d0520 0,#3a000e 50%,#000 100%)}
+ nav a:not(:last-child){display:none}.logo,nav a{min-height:46px}
+ .hero .word{top:80px;height:300px}.hero>div[aria-live]{order:1;display:grid;gap:8px;padding:0 16px 30px}.sub,.lead{order:2}
+ #ring{position:relative;left:auto;bottom:auto;transform:none;width:min(84%,430px);margin:200px auto 0}
+ .bubble{position:static;max-width:86%;padding:10px 16px;box-shadow:none}#ask{justify-self:start;transform:none}#answer{justify-self:end;transform:none}
+ #hint{position:static;transform:none;text-align:center;margin:8px 0 18px;max-width:none}
+ .sub,.lead{position:static;width:auto;padding:0 22px}.sub{font-size:38px}.lead{padding-top:14px;padding-bottom:104px;font-size:18px}
+ .tile{grid-column:1/-1;min-height:0}.both,.end .in,.faq{grid-template-columns:minmax(0,1fr)}
+ .a{padding-bottom:76px}.picks button{margin-inline:-3px}.c{order:3}.a{order:0}.b{order:1}.d{order:2}
+ .picks button{padding:14px;min-height:150px;border-radius:20px}.picks strong{font-size:22px}.picks span{display:none}
+ .steps{grid-template-columns:minmax(0,1fr)}.pilot .word{height:60%;top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="panel dark hero">
+  <div class="notch tl"><a class="logo" href="#"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="8 5 679 112" role="img" aria-label="Marlowbell"><g fill="#FFFFFF"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/><g transform="translate(146 14)" fill-rule="evenodd"><path transform="translate(0)" d="M0 0H25L33 52L41 0H66V100H48V34L38 100H28L18 34V100H0Z"/><path transform="translate(69)" d="M16 0H38L54 100H35L32.5 81H21.5L19 100H0ZM27 28L31 65H23Z"/><path transform="translate(126)" d="M0 0H28Q48 0 48 20V36Q48 49 38 53Q48 57 48 70V100H29V70Q29 62 22 62H19V100H0ZM19 16H23Q29 16 29 22V40Q29 46 23 46H19Z"/><path transform="translate(180)" d="M0 0H19V83H39V100H0Z"/><path transform="translate(225)" d="M20 0H28Q48 0 48 20V80Q48 100 28 100H20Q0 100 0 80V20Q0 0 20 0ZM24 16Q19 16 19 22V78Q19 84 24 84T29 78V22Q29 16 24 16Z"/><path transform="translate(276)" d="M0 0H19L24 62L31 0H47L54 62L59 0H78L66 100H46L39 45L32 100H12Z"/><path transform="translate(357)" d="M0 0H28Q47 0 47 19V34Q47 46 38 49Q48 53 48 66V80Q48 100 28 100H0ZM19 16H23Q28 16 28 22V36Q28 42 23 42H19ZM19 57H23Q29 57 29 63V78Q29 84 23 84H19Z"/><path transform="translate(411)" d="M0 0H39V17H19V41H36V58H19V83H40V100H0Z"/><path transform="translate(457)" d="M0 0H19V83H39V100H0Z"/><path transform="translate(502)" d="M0 0H19V83H39V100H0Z"/></g></g></svg></a></div>
+  <nav class="notch tr" aria-label="Main"><a href="#does">What it does</a><a href="#try">Try it</a><a href="#pilot">Free pilot</a></nav>
+  <svg class="word" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="wd" gradientUnits="userSpaceOnUse" cx="600" cy="260" r="640"><stop stop-color="#e0123f"/><stop offset=".45" stop-color="#a90a32"/><stop offset="1" stop-color="#5a0016"/></radialGradient></defs><text x="0" y="400" font-size="465" textLength="1200" lengthAdjust="spacingAndGlyphs" fill="url(#wd)">BOOKED</text></svg>
+  <div aria-live="polite">
+    <p class="bubble" id="ask"><small id="when">21:40, clinic closed</small><span id="q">Can I get a cleaning on Tuesday?</span></p>
+    <p class="bubble" id="answer"><span id="r">Yes, 10:30 or 14:00 are free. Which suits you?</span></p>
+  </div>
+  <button id="ring" aria-label="Ring the bell for another patient message">
+          <svg viewBox="0 0 520 408" aria-hidden="true">
+            <defs>
+              <linearGradient id="por"><stop stop-color="#a99fa2"/><stop offset=".16" stop-color="#f3f0f0"/><stop offset=".34" stop-color="#fff"/><stop offset=".6" stop-color="#ddd7d8"/><stop offset=".84" stop-color="#8f8287"/><stop offset=".94" stop-color="#8a4052"/><stop offset="1" stop-color="#b9919b"/></linearGradient>
+              <linearGradient id="low" x2="0" y2="1"><stop offset=".2" stop-color="#2a0a12" stop-opacity="0"/><stop offset=".65" stop-color="#2a0a12" stop-opacity=".12"/><stop offset="1" stop-color="#2a0a12" stop-opacity=".5"/></linearGradient>
+              <linearGradient id="blk"><stop stop-color="#0a0a0a"/><stop offset=".22" stop-color="#6a6567"/><stop offset=".36" stop-color="#1c1a1b"/><stop offset=".8" stop-color="#050505"/><stop offset=".95" stop-color="#4a2830"/><stop offset="1" stop-color="#111"/></linearGradient>
+              <radialGradient id="sh"><stop stop-opacity=".9"/><stop offset=".7" stop-opacity=".55"/><stop offset="1" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+            </defs>
+            <ellipse cx="272" cy="380" rx="290" ry="34" fill="url(#sh)"/>
+            <g fill="none" stroke="#fff" stroke-width="1.5"><ellipse class="wave" cx="260" cy="60" rx="120" ry="42"/><ellipse class="wave" cx="260" cy="60" rx="170" ry="60"/></g>
+            <g class="knob"><rect x="246" y="62" width="28" height="56" fill="url(#blk)"/><path d="M210 62C210 38 232 30 260 30S310 38 310 62Q260 78 210 62Z" fill="url(#blk)"/><ellipse cx="246" cy="42" rx="20" ry="4.5" fill="#fff" opacity=".7"/></g>
+            <path d="M22 336V356C22 384 128 402 260 402S498 384 498 356V336Z" fill="url(#blk)"/>
+            <ellipse cx="260" cy="336" rx="238" ry="42" fill="#1b191a"/><path d="M24 332C40 312 130 295 260 295S480 312 496 332" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+            <ellipse cx="264" cy="340" rx="196" ry="29" opacity=".75"/>
+            <path d="M70 322C72 306 82 300 86 276C100 168 172 104 260 104S420 168 434 276C438 300 448 306 450 322Q260 372 70 322Z" fill="url(#por)"/><path d="M70 322C72 306 82 300 86 276C100 168 172 104 260 104S420 168 434 276C438 300 448 306 450 322Q260 372 70 322Z" fill="url(#low)"/>
+            <path d="M126 268C136 196 172 152 218 132C196 166 176 212 170 274Q146 274 126 268Z" fill="url(#hl)"/>
+            <path d="M86 280Q260 326 434 280" fill="none" stroke="#6d001a" stroke-width="5"/>
+            <path d="M236 105Q260 101 284 105L280 113Q260 117 240 113Z" fill="#2a2627"/>
+          </svg>
+  </button>
+  <p id="hint">Ring the bell for the next patient</p>
+  <h1 class="sub" aria-label="Booked, even when your hands are full">Even when your hands are full</h1>
+  <p class="lead">Marlowbell answers patient messages, books visits into free chairs, and tells you who needs a call.</p>
+  <div class="notch br"><a class="btn" href="#contact">Ask for a free pilot</a></div>
+</header>
+
+<main>
+<section class="does" id="does">
+  <h2>The jobs that pile up while you treat patients</h2>
+  <div class="tiles">
+    <article class="tile a"><h3>Books into free chairs only</h3><p>It checks your hours, the length of the visit and how many chairs you have before it offers a time.</p><div class="art" aria-hidden="true"><div class="week" id="week"></div><div class="key"><span>Free</span><span class="x">Taken</span></div></div><div class="notch br" aria-hidden="true"><span class="pill" style="background:var(--lit);color:#fff">New booking: Wednesday</span></div></article>
+    <article class="tile b"><h3>Passes pain to a person</h3><p>It doesn't diagnose or suggest medicines. Pain, swelling and bleeding go to the top of your call-back list.</p><div class="art" aria-hidden="true"><div class="slot"><b>Urgent</b><span>Swelling since morning</span></div><div class="slot"><span>Question</span><span>Price of whitening</span></div></div><div class="notch tr" aria-hidden="true"><span class="pill" style="background:#000;color:#fff">2 to call</span></div><i class="neck"></i></article>
+    <article class="tile c"><h3>Frees the slot when plans change</h3><p>Patients cancel in the chat, and the time opens up for someone else.</p><div class="art" aria-hidden="true"><div class="slot"><span class="strike">11:00 Filling</span><span>Cancelled</span></div><div class="slot"><b>11:00</b><b>Free again</b></div></div></article>
+    <article class="tile d"><h3>Gets tomorrow's reminders ready</h3><p>Each patient gets the day, the time and an easy way to say they can't come.</p><div class="art" aria-hidden="true"><p class="slip"><small>To Meera, for tomorrow</small>Hi Meera, a reminder of your check-up tomorrow at 09:30. Reply CANCEL if you can't make it.</p></div></article>
+  </div>
+</section>
+
+<section class="panel dark try" id="try"><div class="in">
+  <h2>Try it yourself</h2>
+  <p class="say">Write to it as if you were a patient, or tap a card to start.</p>
+  <div class="picks" id="picks" role="group" aria-label="Start with an example"></div>
+  <div class="both">
+    <div class="phone">
+      <div class="top"><h3>What the patient sees</h3><button type="button" id="again">Start again</button></div>
+      <div id="talk" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+      <div id="opts"></div>
+      <form id="write"><input id="msg" aria-label="Your message" placeholder="Type a message" maxlength="200" autocomplete="off"><button class="btn">Send</button></form>
+    </div>
+    <div><h3>What your team sees</h3><div id="sees" aria-live="polite"></div></div>
+  </div>
+  <p class="note">This is a sample clinic with simple built-in answers. Nothing you type leaves this page.</p>
+</div></section>
+
+<section class="panel dark pilot" id="pilot">
+  <svg class="word" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="400" font-size="465" textLength="1200" lengthAdjust="spacingAndGlyphs" fill="#000" fill-opacity=".3">FREE</text></svg>
+  <div class="in">
+  <h2>Two weeks free</h2><p class="say">Then decide on your own numbers.</p>
+  <ol class="steps">
+    <li><h3>Before</h3><p>We count a normal week with you: messages, bookings and no-shows. We agree the price up front.</p></li>
+    <li><h3>During the two weeks</h3><p>We set it up with your hours and treatments. We go through the conversations with you and fix what goes wrong.</p></li>
+    <li><h3>Last day</h3><p>We compare the two weeks with your normal week.</p></li>
+    <li><h3>After</h3><p>Keep it at the agreed price, or stop and owe nothing.</p></li>
+  </ol></div>
+</section>
+
+<section class="faq in" id="questions">
+  <h2>Fair questions</h2>
+  <div class="qs">
+    <details open><summary>Is it already used by other clinics?</summary><p>Not yet. We're choosing our first pilot clinics now, so you'd get close attention and a say in what we build.</p></details>
+    <details><summary>Will patients know it's automated?</summary><p>Yes. It introduces itself as an automated front desk, and patients can ask for a person at any time.</p></details>
+    <details><summary>What if it can't answer?</summary><p>It says so and adds the patient to your call-back list with their question.</p></details>
+    <details><summary>Does it work with WhatsApp and our calendar?</summary><p>Those connections come next, and we'll start with what the pilot clinics use. Tell us what you have today.</p></details>
+    <details><summary>What happens to patient information?</summary><p>Before any real patient uses it, we'll agree in writing what is stored, where, for how long and who can see it.</p></details>
+  </div>
+</section>
+
+<section class="panel dark end" id="contact">
+  <svg class="satin" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="f0"><stop offset="0" stop-color="#3a000e"/><stop offset="0.3" stop-color="#7d0a26"/><stop offset="0.42" stop-color="#a52a47"/><stop offset="0.58" stop-color="#6d001a"/><stop offset="1" stop-color="#33000c"/></linearGradient><linearGradient id="f1"><stop offset="0" stop-color="#4a0012"/><stop offset="0.45" stop-color="#6d001a"/><stop offset="0.7" stop-color="#8d1532"/><stop offset="1" stop-color="#3f000f"/></linearGradient><linearGradient id="f2"><stop offset="0" stop-color="#2c000a"/><stop offset="0.35" stop-color="#6d001a"/><stop offset="0.55" stop-color="#93203b"/><stop offset="0.75" stop-color="#6d001a"/><stop offset="1" stop-color="#450011"/></linearGradient><linearGradient id="dim" x2="0" y2="1"><stop stop-opacity=".5"/><stop offset=".4" stop-opacity=".05"/><stop offset="1" stop-opacity=".45"/></linearGradient></defs><rect width="1000" height="900" fill="#6d001a"/><path d="M-90 -10C-140 260 -10 520 -115 910H140C50 560 180 300 100 -10Z" fill="url(#f0)"/><path d="M40 -10C110 260 -50 520 75 910H165C280 560 120 300 210 -10Z" fill="url(#f1)"/><path d="M150 -10C100 260 230 520 125 910H400C310 560 440 300 360 -10Z" fill="url(#f2)"/><path d="M300 -10C370 260 210 520 335 910H415C530 560 370 300 460 -10Z" fill="url(#f0)"/><path d="M400 -10C350 260 480 520 375 910H660C570 560 700 300 620 -10Z" fill="url(#f1)"/><path d="M560 -10C630 260 470 520 595 910H705C820 560 660 300 750 -10Z" fill="url(#f2)"/><path d="M690 -10C640 260 770 520 665 910H900C810 560 940 300 860 -10Z" fill="url(#f0)"/><path d="M790 -10C860 260 700 520 825 910H945C1060 560 900 300 990 -10Z" fill="url(#f1)"/><path d="M930 -10C880 260 1010 520 905 910H1160C1070 560 1200 300 1120 -10Z" fill="url(#f2)"/><rect width="1000" height="900" fill="url(#dim)"/></svg>
+  <div class="in">
+  <div><h2>Tell us about your clinic</h2><p style="margin-top:22px;font-size:20px;max-width:40ch">We'll ask five questions about how bookings work today. It takes about ten minutes.</p></div>
+  <form id="form">
+    <label for="clinic">Clinic name<input id="clinic" required maxlength="80" autocomplete="organization"></label>
+    <label for="city">City<input id="city" required maxlength="60" autocomplete="address-level2"></label>
+    <button class="btn">Write the message</button>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><span class="logo"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="8 5 679 112" role="img" aria-label="Marlowbell"><g fill="#FFFFFF"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/><g transform="translate(146 14)" fill-rule="evenodd"><path transform="translate(0)" d="M0 0H25L33 52L41 0H66V100H48V34L38 100H28L18 34V100H0Z"/><path transform="translate(69)" d="M16 0H38L54 100H35L32.5 81H21.5L19 100H0ZM27 28L31 65H23Z"/><path transform="translate(126)" d="M0 0H28Q48 0 48 20V36Q48 49 38 53Q48 57 48 70V100H29V70Q29 62 22 62H19V100H0ZM19 16H23Q29 16 29 22V40Q29 46 23 46H19Z"/><path transform="translate(180)" d="M0 0H19V83H39V100H0Z"/><path transform="translate(225)" d="M20 0H28Q48 0 48 20V80Q48 100 28 100H20Q0 100 0 80V20Q0 0 20 0ZM24 16Q19 16 19 22V78Q19 84 24 84T29 78V22Q29 16 24 16Z"/><path transform="translate(276)" d="M0 0H19L24 62L31 0H47L54 62L59 0H78L66 100H46L39 45L32 100H12Z"/><path transform="translate(357)" d="M0 0H28Q47 0 47 19V34Q47 46 38 49Q48 53 48 66V80Q48 100 28 100H0ZM19 16H23Q28 16 28 22V36Q28 42 23 42H19ZM19 57H23Q29 57 29 63V78Q29 84 23 84H19Z"/><path transform="translate(411)" d="M0 0H39V17H19V41H36V58H19V83H40V100H0Z"/><path transform="translate(457)" d="M0 0H19V83H39V100H0Z"/><path transform="translate(502)" d="M0 0H19V83H39V100H0Z"/></g></g></svg></span><span>An automated front desk for dental clinics</span></footer>
+
+<script>
+{
+// Fill in one of these before sharing the page. WhatsApp: country code and number, digits only.
+const CONTACT = { whatsapp: "", email: "" };
+
+const $ = (id) => document.getElementById(id);
+const rings = [
+  ["21:40, clinic closed", "Can I get a cleaning on Tuesday?", "Yes, 10:30 or 14:00 are free. Which suits you?"],
+  ["11:15, dentist with a patient", "I can't make it tomorrow, sorry", "No problem, that visit is cancelled. Want a new time?"],
+  ["07:50, before opening", "My tooth really hurts", "I'm sorry. I've marked this urgent so the team can call you."],
+  ["13:05, lunch break", "Are you open on Saturday?", "Yes, 09:00 to 13:00. Shall I find you a time?"],
+];
+let n = 0;
+$("ring").onclick = () => {
+  [$("when").textContent, $("q").textContent, $("r").textContent] = rings[++n % rings.length];
+  const b = $("ring");
+  b.classList.remove("dinging"); void b.offsetWidth; b.classList.add("dinging");
+};
+
+const taken = [0, 2, 3, 7, 8, 10, 13, 15, 16, 20, 21];
+$("week").innerHTML = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("") +
+  Array.from({ length: 24 }, (_, i) => `<i class="${i === 14 ? "new" : taken.includes(i) ? "x" : ""}"></i>`).join("");
+
+// Live demo: a small rule-based agent for a made-up clinic. It runs in the browser and sends nothing.
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const SERVICES = [["Check-up", 30, /check.?up|exam/], ["Cleaning", 30, /clean|polish/], ["Filling", 60, /filling|cavity/], ["Whitening", 60, /whiten/]];
+const MENU = ["Book a visit", "Cancel a visit", "Opening hours", "Talk to a person"];
+const hm = (m) => `${String(m / 60 | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+function createAgent(tell, now = () => new Date()) {
+  let service, day, time, step, visits = [], flagged = false;
+  const clear = () => { service = day = time = step = undefined; };
+  const dateOf = (offset) => { const d = now(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d; };
+  const label = (o) => o === 0 ? "Today" : o === 1 ? "Tomorrow" : `${DAYS[dateOf(o).getDay()]} ${dateOf(o).getDate()}`;
+  const said = (o) => o < 2 ? label(o).toLowerCase() : `on ${label(o)}`;
+  const free = (o, minutes) => {
+    const d = dateOf(o), end = [0, 1080, 1080, 1080, 1080, 1080, 780][d.getDay()], list = [];
+    const from = o === 0 ? now().getHours() * 60 + now().getMinutes() + 30 : 0;
+    const busy = (m) => (d.getDate() * 7 + m / 30 * 5) % 3 === 0 || visits.some((v) => v.day === o && m >= v.time && m < v.time + v.service[1]);
+    for (let m = 540; m + minutes <= end; m += 30) {
+      if (m >= from && !busy(m) && (minutes < 60 || !busy(m + 30))) list.push(m);
+    }
+    return list;
+  };
+  const openDays = (minutes) => [0, 1, 2, 3, 4, 5, 6].filter((o) => free(o, minutes).length);
+  const findDay = (t) => {
+    if (/\btoday\b/.test(t)) return 0;
+    if (/\b(tomorrow|tmrw)\b/.test(t)) return 1;
+    const m = t.match(/\b(sun|mon|tue|wed|thu|fri|sat)(s|r|rs|nes|ur)?(day)?s?\b/);
+    return m ? (DAYS.findIndex((d) => d.toLowerCase() === m[1]) - now().getDay() + 7) % 7 : undefined;
+  };
+  const findTime = (t) => {
+    const m = t.match(/\b(\d{1,2})[:.](\d{2})\s*(am|pm)?\b/) || t.match(/\b(\d{1,2})()\s*(am|pm)\b/) || t.match(/\bat (\d{1,2})()()\b/) || (step === "time" && t.match(/^(\d{1,2})()()$/));
+    if (!m) return undefined;
+    let h = +m[1];
+    if (m[3] === "pm" && h < 12) h += 12;
+    if (!m[3] && h < 8) h += 12;
+    return h < 24 && +m[2] < 60 ? h * 60 + +m[2] : undefined;
+  };
+  const spread = (list) => list.length < 5 ? list : [0, 1, 2, 3].map((i) => list[Math.round(i * (list.length - 1) / 3)]);
+
+  function next() { // ask for whatever is still missing
+    if (!service) { step = "service"; return ["What would you like to come in for?", SERVICES.map((s) => s[0])]; }
+    const what = service[0].toLowerCase(), days = openDays(service[1]).slice(0, 5).map(label);
+    if (day === undefined) { step = "day"; return [`Which day suits you for a ${what}?`, days]; }
+    const list = free(day, service[1]);
+    if (!list.length) {
+      const closed = dateOf(day).getDay() === 0, was = label(day); day = time = undefined; step = "day";
+      return [closed ? "We're closed on Sundays. Which other day suits you?" : `${was} has no free times left. Which other day suits you?`, days];
+    }
+    if (time === undefined) { step = "time"; return [`These times are free ${said(day)}. Which suits you?`, spread(list).map(hm)]; }
+    if (!list.includes(time)) {
+      const near = [...list].sort((a, b) => Math.abs(a - time) - Math.abs(b - time)).slice(0, 3).sort((a, b) => a - b), asked = hm(time);
+      time = undefined; step = "time";
+      return [`${asked} isn't free ${said(day)}. The closest times are ${near.map(hm).join(", ")}.`, near.map(hm)];
+    }
+    step = "name";
+    return [`${label(day)} at ${hm(time)} works for a ${what}. What name should I book it under?`, []];
+  }
+
+  function reply(text) {
+    const t = text.toLowerCase().trim();
+    const wantsOther = findTime(t) !== undefined || /\b(today|tomorrow|\w+day)\b/.test(t) || /\b(another|different|other) (day|time)\b/.test(t);
+    if (/\b(pain\w*|hurt\w*|ach(e|es|ing)|\w+ache|bleed\w*|swell\w*|swollen|emergency|broke\w*|knocked)\b/.test(t)) {
+      if (!flagged) tell("Urgent: call this patient", `"${text}"`, true);
+      flagged = true; clear(); service = SERVICES[0];
+      const first = openDays(30)[0], at = free(first, 30)[0];
+      return [`I'm sorry to hear that. I've marked this as urgent so the team can call you.\n\nIf you have trouble breathing or swallowing, or swelling that's spreading, contact emergency services now.\n\nThe earliest visit is ${said(first)} at ${hm(at)}. Would you like it?`, [`${label(first)} at ${hm(at)}`, "Another day", "Just call me"]];
+    }
+    if (/^(menu|start over|restart)\b/.test(t)) { clear(); return ["No problem. How can I help?", MENU]; }
+    if (step === "name" && !wantsOther) {
+      if (/^(no|stop|cancel|back|never ?mind)\b/.test(t)) { clear(); return ["No problem, I haven't booked anything. How can I help?", MENU]; }
+      const name = text.trim().replace(/^(my name is|my name's|i am|i'm|it's|this is|under)\s+/i, "").replace(/[.!]+$/, "").slice(0, 40);
+      if (!/\p{L}/u.test(name) || /\?/.test(name)) return ["What name should I put on the visit?", []];
+      const v = { service, day, time, name }; visits.push(v); clear();
+      tell(`New visit: ${label(v.day)}, ${hm(v.time)}`, `${name}, ${v.service[0].toLowerCase()}, ${v.service[1]} minutes`);
+      return [`You're booked, ${name}: ${v.service[0].toLowerCase()} ${said(v.day)} at ${hm(v.time)}. Message here if you need to change it.`, ["Cancel a visit", "Opening hours"]];
+    }
+    if (step === "cancel") {
+      const v = visits[visits.length - 1]; clear();
+      if (/^(yes|yeah|yep|ok|okay|sure|please|cancel)\b/.test(t)) {
+        visits.pop();
+        tell(`Cancelled: ${label(v.day)}, ${hm(v.time)}`, `${v.name}, ${v.service[0].toLowerCase()}. The time is free again.`);
+        return ["Done, it's cancelled. Would you like a new time?", ["Book a visit", "No, thanks"]];
+      }
+      if (/^(no|keep)\b/.test(t)) return ["Okay, nothing has changed. Anything else?", MENU];
+    }
+    if (/\b(person|human|someone|call me|call back|receptionist)\b/.test(t)) {
+      clear();
+      if (!flagged) tell("Please call back", `"${text}"`);
+      return [flagged ? "The team has your message and will call you." : "I've asked the team to call you. In the real one, they'd see your number.", MENU];
+    }
+    if (/\b(cancel\w*|resched\w*|change|move|can't (make|come)|cannot (make|come))\b/.test(t)) {
+      clear();
+      const v = visits[visits.length - 1];
+      if (!v) return ["You don't have a visit booked yet. Shall I find you a time?", MENU];
+      step = "cancel";
+      return [`You have a ${v.service[0].toLowerCase()} ${said(v.day)} at ${hm(v.time)}. Shall I cancel it?`, ["Yes, cancel it", "Keep it"]];
+    }
+    if (/\b(price\w*|cost\w*|how much|insurance|pay\w*)\b/.test(t)) {
+      tell("Question for the team", `"${text}"`);
+      return ["I don't want to guess a price, so I've passed your question to the team. Shall I find you a time while you wait?", ["Book a visit", "No, thanks"]];
+    }
+    if (/\b(antibiotic\w*|medicine\w*|painkiller\w*|ibuprofen|paracetamol|dose|diagnos\w*|infect\w*)\b/.test(t)) {
+      tell("Question for the dentist", `"${text}"`);
+      return ["I can't give medical advice, so I've passed this to the team. Would you like to see the dentist?", ["Book a visit", "Talk to a person"]];
+    }
+    if (/\b(hours?|open|close[sd]?|opening)\b/.test(t)) return ["We're open Monday to Friday 09:00 to 18:00, and Saturday 09:00 to 13:00. We're closed on Sunday.", ["Book a visit", "Talk to a person"]];
+    if (/^(no|no,? thanks?|thanks?|thank you|bye|that's all)\b/.test(t)) { clear(); return ["You're welcome. Message here any time.", MENU]; }
+
+    const s = SERVICES.find((x) => x[2].test(t)), d = findDay(t), h = findTime(t);
+    if (/\b(another|different|other) (day|time)\b/.test(t)) { time = undefined; if (/day/.test(t)) day = undefined; return next(); }
+    if (s || d !== undefined || h !== undefined || /\b(book\w*|appointment\w*|visit|slot|available|see (a|the) dentist)\b/.test(t)) {
+      if (s) service = s;
+      if (d !== undefined) { if (d !== day) time = undefined; day = d; }
+      if (h !== undefined) time = h;
+      return next();
+    }
+    if (step === "service" || step === "day" || step === "time") { const [q, o] = next(); return [`Sorry, I didn't catch that. ${q}`, o]; }
+    if (/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(t)) return ["Hello! How can I help?", MENU];
+    tell("Question for the team", `"${text}"`);
+    return ["I'm not sure about that one, so I've passed it to the team. Can I help with anything else?", MENU];
+  }
+  const seed = () => { const o = openDays(60).find((x) => x > 0); visits.push({ service: SERVICES[2], day: o, time: free(o, 60)[0], name: "Meera Nair" }); };
+  return { reply, seed };
+}
+
+let agent, turn = 0;
+function bubble(text, me) {
+  const d = document.createElement("div");
+  d.className = me ? "m me" : "m"; d.textContent = text;
+  $("talk").append(d); $("talk").scrollTop = $("talk").scrollHeight;
+  return d;
+}
+function options(list) {
+  $("opts").replaceChildren(...list.map((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o; b.onclick = () => { say(o); $("msg").focus({ preventScroll: true }); };
+    return b;
+  }));
+}
+function tell(title, detail, hot) {
+  $("sees").querySelector("p")?.remove();
+  const d = document.createElement("div"), b = document.createElement("b");
+  if (hot) d.className = "hot";
+  b.textContent = title; d.append(b, detail); $("sees").prepend(d);
+}
+function say(text) {
+  if (!text.trim()) return;
+  const mine = ++turn;
+  bubble(text, true); options([]);
+  const [answer, choices] = agent.reply(text), wait = bubble("Typing…");
+  setTimeout(() => {
+    wait.textContent = answer; $("talk").scrollTop = $("talk").scrollHeight;
+    if (mine === turn) options(choices);
+  }, 600);
+}
+function start(name, first) {
+  turn++;
+  for (const b of $("picks").children) b.setAttribute("aria-pressed", b.dataset.name === name);
+  $("talk").replaceChildren();
+  const empty = document.createElement("p"); empty.textContent = "Nothing yet. Book a visit and it appears here."; $("sees").replaceChildren(empty);
+  agent = createAgent(tell);
+  if (name === "Cancel a visit") agent.seed();
+  bubble("Hi, this is the automated front desk at Sample Dental Clinic. How can I help?");
+  first ? say(first) : options(MENU);
+}
+for (const [name, first] of [["Book a cleaning", "Hi, do you have anything for a cleaning this week?"], ["Cancel a visit", "I can't make it to my visit, sorry"], ["Tooth pain", "My tooth has been hurting since last night"]]) {
+  const b = document.createElement("button"), t = document.createElement("strong"), q = document.createElement("span");
+  b.type = "button"; b.dataset.name = name; t.textContent = name; q.textContent = first; b.append(t, q);
+  b.onclick = () => start(name, first); $("picks").append(b);
+}
+$("again").onclick = () => start();
+$("write").onsubmit = (e) => { e.preventDefault(); const t = $("msg").value; $("msg").value = ""; say(t); };
+start();
+
+$("form").onsubmit = (e) => {
+  e.preventDefault();
+  const text = encodeURIComponent(`Hi, I'd like to hear about the Marlowbell pilot. Clinic: ${$("clinic").value.trim()}, ${$("city").value.trim()}.`);
+  if (CONTACT.whatsapp) location.href = `https://wa.me/${CONTACT.whatsapp}?text=${text}`;
+  else if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=Marlowbell%20pilot&body=${text}`;
+  else $("status").textContent = "This page is a draft, so messages can't be sent yet.";
+};
+}
+</script>
+<script type="module">{const h=self.claude?.hot,f=["clinic","city"].map(i=>document.getElementById(i));addEventListener("input",()=>h?.snapshot(()=>f.map(e=>e.value)));h?.ready(d=>{if(Array.isArray(d))f.forEach((e,i)=>e.value||=d[i]??"")})}</script>
+</body>
+</html>

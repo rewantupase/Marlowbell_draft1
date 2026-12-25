@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marlowbell demo kit</title>
+<meta name="claude:search" content="Sales demo for Marlowbell, an automated front desk for clinics, coaching institutes and schools. The presenter holds a live voice call or WhatsApp-style chat with the agent in English or Hindi, and watches bookings, leads and follow-ups appear on the team's desk. Also has sample numbers, a savings calculator and a setup page. Black, burgundy and white with bold poster lettering.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#live" aria-label="Marlowbell, live demo"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
+  <nav aria-label="Sections"><a href="#live">Live demo</a><a href="#followups">Follow-ups</a><a href="#numbers">Numbers</a><a href="#value">Value</a><a href="#setup">Set up</a></nav>
+</header>
+<main>
+<section id="view-live" class="stage">
+  <svg class="word" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="300" font-size="349" textLength="1200" lengthAdjust="spacingAndGlyphs">ANSWERED</text></svg>
+  <div class="top">
+    <h1 id="biz"></h1>
+    <div class="seg" id="industry" role="group" aria-label="Type of business"></div>
+    <div class="seg" id="langs" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="hi" lang="hi">हिन्दी</button></div>
+    <button class="brain" id="brain"></button>
+  </div>
+  <div class="cols">
+    <div class="phonewrap">
+      <div class="seg wide" id="channel" role="group" aria-label="Channel"><button data-c="call">Phone call</button><button data-c="chat">WhatsApp</button></div>
+      <div class="phone" id="phone">
+        <div class="bar"><span class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H18Q8 96 8 86Z"/></svg></span><div><b id="who"></b><small id="status" role="status"></small></div></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="talk" id="talk" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+        <div class="opts" id="opts"></div>
+        <form id="write"><input id="msg" aria-label="Your message" maxlength="300" autocomplete="off"><button id="send">Send</button></form>
+        <div class="keys" id="keys"><button id="mic" type="button">Speak</button><button id="dial" type="button">Start call</button></div>
+      </div>
+      <p class="voice" id="voice" role="status"></p>
+    </div>
+    <div class="desk">
+      <div class="try"><h2>Try one</h2><div id="stories"></div></div>
+      <div class="card wine"><h2>What it understood</h2><dl id="caught"></dl></div>
+      <div class="two">
+        <div class="card white"><div class="h"><h2>Your team's desk</h2><button id="wipe" type="button">Clear</button></div><div id="tasks" aria-live="polite"></div></div>
+        <div class="card coal"><h2>What it did</h2><ol id="log"></ol></div>
+      </div>
+    </div>
+  </div>
+  <p class="fine">Sample diary. Nothing here calls or messages a real person.</p>
+</section>
+
+<section id="view-followups" hidden>
+  <h1>Follow-ups that send themselves</h1>
+  <p class="intro">Every booking and undecided enquiry gets its next messages planned. Move through the days to see what goes out.</p>
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+  <div id="due" class="slips"></div>
+  <div class="old"><div><h2>Wake up old enquiries</h2><p>One per line: name, what they wanted, what happened. Paste in only people who agreed to hear from the business.</p>
+    <label for="old" class="vh">Old enquiries</label><textarea id="old" rows="6" spellcheck="false"></textarea><p class="hush">Samples until you replace them. The text stays in this browser.</p></div>
+    <div id="oldout" class="slips"></div></div>
+</section>
+
+<section id="view-numbers" hidden>
+  <h1 id="numtitle"></h1>
+  <p class="intro">Sample month, invented for this demo. The real dashboard fills from the business's own calls and messages.</p>
+  <div class="funnel" id="funnel"></div>
+  <div class="half"><div><h2>When enquiries arrive</h2><div class="hours" id="hours" role="img"></div><p id="hourtext"></p></div>
+  <div><h2>Ask your numbers</h2><div id="asks" class="chips"></div><p id="asked" class="answer" role="status"></p></div></div>
+  <h2>By channel</h2><div id="channels"></div>
+  <p id="session" class="intro"></p>
+</section>
+
+<section id="view-value" hidden>
+  <h1>What missed enquiries cost</h1>
+  <p class="intro">Fill this in with the owner. It opens with sample figures, so replace every one with theirs.</p>
+  <div class="calc"><form id="calc"></form><div class="result" id="result" aria-live="polite"></div></div>
+</section>
+
+<section id="view-setup" hidden>
+  <h1>Make it theirs</h1>
+  <p class="intro">Fill this in before a meeting. The agent answers from it straight away, and it's saved in this browser.</p>
+  <form id="setup" class="setup"></form>
+</section>
+</main>
+<script src="packs.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
