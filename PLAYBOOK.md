@@ -47,7 +47,7 @@ Don't sell these yet. They need the customer's own records, so each one is an in
 |---|---|---|
 | 0 to 3 | Ask the five questions below | "Before I show anything, how does this work today?" |
 | 3 to 7 | Hand them the laptop. Let them call as a patient or parent, in Hindi if they prefer | "Try to book something. Ask it something awkward." |
-| 7 to 9 | Point at "Your team's desk" | "This is what your front desk sees. Nobody typed it." |
+| 7 to 9 | Point at the booking in the diary and the to-do list | "This is what your front desk sees. Nobody typed it." |
 | 9 to 10 | Run the urgent case or the complaint | "It knows when to stop and get a person." |
 | 10 to 11 | Open **Follow-ups** | "These would go out without anyone remembering." |
 | 11 to 14 | Open **Value** and type in their answers | "These are your figures, not mine." |

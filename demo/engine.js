@@ -55,12 +55,15 @@ function createDesk(pack, { now = () => new Date(), lang = "en", onChange = () =
   const closing = (d) => [0, pack.close, pack.close, pack.close, pack.close, pack.close, pack.satClose][d.getDay()] * 60;
   const offerBy = (name) => { const n = String(name || "").toLowerCase().trim(); return n ? offers.find((o) => o.name.toLowerCase() === n) || offers.find((o) => o.name.toLowerCase().includes(n) || n.includes(o.name.toLowerCase())) : undefined; };
 
+  // Sample diary: a repeatable pattern of taken half hours, different for each doctor. Real desks pass "blocked" instead.
+  const doctors = visits ? [...new Set(offers.map((o) => o.who).filter(Boolean))] : [];
+  const sample = (k, m, who) => { const d = fromKey(k); let h = d.getDate() * 73 + d.getMonth() * 179 + (m / 30 | 0) * 283 + (doctors.indexOf(who) + 1) * 419; h = Math.imul(h ^ h >>> 7, 2654435761) >>> 0; return (h >>> 9) % 10 < 3 ? (h >>> 13) + 1 : 0; };
+
   function freeTimes(k, minutes = 30, ignore, who) {
     const o = offsetOf(k), d = fromKey(k), out = [];
     if (!(o >= 0 && o <= 30)) return out;
     const n = now(), from = o === 0 ? n.getHours() * 60 + n.getMinutes() + 30 : 0;
-    // Sample diary: a repeatable pattern of taken half hours, plus whatever was booked in this demo.
-    const busy = (m) => blocked ? blocked(k, m, m + minutes, who) : (d.getDate() * 7 + d.getMonth() * 3 + m / 30 * 5) % 3 === 0;
+    const busy = (m) => blocked ? blocked(k, m, m + minutes, who) : Array.from({ length: Math.ceil(minutes / 30) }, (_, i) => m + i * 30).some((x) => who || !visits ? sample(k, x, who) : doctors.some((w) => sample(k, x, w)));
     for (let m = pack.open * 60; m + minutes <= closing(d); m += 30) {
       const clash = state.bookings.some((b) => b !== ignore && b.date === k && (!who || !b.who || b.who === who) && m < b.time + b.minutes && b.time < m + minutes);
       if (m >= from && !busy(m) && !clash) out.push(m);
@@ -164,9 +167,9 @@ function createDesk(pack, { now = () => new Date(), lang = "en", onChange = () =
     },
   };
 
-  const api = { pack, offers, faqs, state, tools, lang, bookings, freeTimes, nextFree, dayName, dateAt, key, offsetOf, offerBy, now };
+  const api = { pack, offers, faqs, state, tools, lang, bookings, doctors, sample, closing: (k) => closing(fromKey(k)), freeTimes, nextFree, dayName, dateAt, key, offsetOf, offerBy, now };
   api.newConversation = () => { state.captured = {}; lead = null; urgent = false; api.brain = scripted(api); onChange(); };
-  api.seedBooking = () => { if (state.bookings.length) return; const n = nextFree(30) && [1, 2, 3].map((o) => ({ date: key(dateAt(o)), t: freeTimes(key(dateAt(o)), 30) })).find((x) => x.t.length); if (n) { const b = { id: newId(), name: "Meera Nair", date: n.date, time: n.t[0], minutes: 30, offer: visits ? offers[0]?.name || "" : "", who: visits ? offers[0]?.who || "" : "", lang: api.lang }; state.bookings.push(b); plan(b); onChange(); } };
+  api.seedBooking = () => { if (state.bookings.length) return; const n = nextFree(30) && [1, 2, 3].map((o) => ({ date: key(dateAt(o)), t: freeTimes(key(dateAt(o)), 30, undefined, visits ? offers[0]?.who : undefined) })).find((x) => x.t.length); if (n) { const b = { id: newId(), name: "Meera Nair", date: n.date, time: n.t[0], minutes: 30, offer: visits ? offers[0]?.name || "" : "", who: visits ? offers[0]?.who || "" : "", lang: api.lang }; state.bookings.push(b); plan(b); onChange(); } };
   api.brain = scripted(api);
   return api;
 }

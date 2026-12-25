@@ -1,62 +1,117 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff desk</title>
+<link rel="stylesheet" href="/style.css">
 <style>
-:root{color-scheme:light;--wine:#6d001a;--lit:#a90a32;--mist:#efecec;--soft:#5c5457}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;padding:12px;font:400 16px/1.5 "Red Hat Text","Noto Sans Devanagari","Segoe UI",sans-serif;color:#000;background:#fff;overflow-wrap:anywhere}
-h1,h2{line-height:1.2;margin:0}h1{font-size:26px}h2{font-size:19px;margin-bottom:10px}small,.soft{color:var(--soft);font-size:14px}
-button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:0;padding:0 14px}button{background:var(--mist);cursor:pointer;font-weight:500}button.go{background:var(--wine);color:#fff}button:disabled{opacity:.5}input,select{border:1px solid #8b8184;background:#fff;width:100%}
-:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;align-items:start}
-ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #ddd6d8;display:flex;gap:10px;align-items:center;justify-content:space-between}li b{display:block;font-weight:600}li.urgent{background:#fff0f3;border-top:2px solid var(--lit);padding-inline:10px}
-.talk{height:320px;overflow-y:auto;background:#f7f5f5;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.m{max-width:85%;padding:8px 13px;border-radius:14px;background:#fff;align-self:flex-start;white-space:pre-line}.m.out{background:var(--wine);color:#fff;align-self:flex-end}
-form{display:flex;gap:8px;flex-wrap:wrap}form>input{flex:1 1 110px;width:auto}form label{flex:1 1 140px;font-size:14px}form button{align-self:end}label input,label select{display:block;font-size:16px}li button{flex:none;white-space:nowrap}summary{padding:12px 0;cursor:pointer}#blocks{margin-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}#note{position:fixed;inset:auto 12px 12px;background:#000;color:#fff;padding:12px 16px;border-radius:12px;max-width:460px}
+nav button{width:100%}.links{font-size:13px;color:var(--soft);padding:16px 12px 0}.links p:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9afb3;margin-right:8px}.links p.on:before{background:#1b8a5a}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.work .panel.dia{padding:0;overflow:hidden}.calbox{height:calc(100vh - 150px);min-height:420px}#tasks{max-height:calc(100vh - 150px)}
+.chatview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}#people{padding:6px;max-height:calc(100vh - 100px);overflow-y:auto}#people button{display:block;width:100%;text-align:left;border:0;padding:10px 12px;line-height:1.35}#people b{display:block;font-weight:600}#people small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#people [aria-current]{background:var(--tint)}
+.thread{padding:0;overflow:hidden}.thread .calbar button{min-height:36px}.thread .talk{height:calc(100vh - 250px);min-height:300px;background:var(--ground)}.thread .m{background:#fff;max-width:min(86%,520px);box-shadow:0 1px 1px #0001}.thread .m.out{background:var(--tint)}.thread form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.thread form button{flex:none}
+.try1{max-width:640px}.try1 .intro{margin:6px 0 14px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(460px,calc(100vw - 24px));box-shadow:0 20px 60px #0004}dialog::backdrop{background:#1f1a1d73}dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog h2{font-size:19px;grid-column:1/-1}dialog label{font-weight:500;font-size:14px}dialog input,dialog select{display:block;margin-top:4px;font-weight:400}dialog .full{grid-column:1/-1}dialog .end{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog .bad{grid-column:1/-1;color:#96101f}.end .left{margin-right:auto;color:#96101f}
+#note{position:fixed;inset:auto 16px 16px auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:min(420px,calc(100vw - 32px));z-index:9}
+@media(max-width:940px){nav button{width:auto}.links{display:flex;flex-wrap:wrap;gap:2px 14px;padding:4px 4px 0}.work,.chatview{grid-template-columns:minmax(0,1fr)}.work .rail{order:-1;grid-template-columns:minmax(0,1fr)}.calbox{height:460px}#tasks{max-height:260px}#people{max-height:230px}.thread .talk{height:380px}}
 </style>
-<header><h1 id="name">Staff desk</h1><span id="links" class="soft"></span></header>
+<header>
+  <a class="logo" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
+  <nav aria-label="Sections">
+    <button data-v="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4ZM4 10h16M8 3v4M16 3v4"/></svg>Diary <span class="n" id="n-tasks" hidden></span></button>
+    <button data-v="chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/></svg>Conversations</button>
+    <button data-v="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Try the agent</button>
+  </nav>
+  <div class="links"><p id="l-wa"></p><p id="l-voice"></p><p id="l-ai"></p></div>
+</header>
 <main>
-<section><h2>To do</h2><ul id="tasks"></ul></section>
-<section><h2>Bookings</h2><ul id="bookings"></ul>
- <details><summary>Add a booking</summary><form id="add"><label>Name<input name="name" required></label><label>Phone<input name="phone" inputmode="tel" required></label><label>For<select name="offer"></select></label><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" step="1800" required></label><button class="go">Add</button></form></details>
- <details><summary>Block time</summary><form id="block"><label>Date<input name="date" type="date" required></label><label>From<input name="from" type="time" required></label><label>To<input name="to" type="time" required></label><label id="whoBox">Who<select name="who"></select></label><button class="go">Block</button></form><ul id="blocks"></ul></details></section>
-<section><h2>Conversations</h2><ul id="people"></ul></section>
-<section id="open" hidden><h2 id="who"></h2><div class="row"><button id="pause"></button><button id="forget">Delete their data</button></div><div class="talk" id="chat" tabindex="0" aria-label="Conversation"></div><form id="reply"><input name="text" aria-label="Reply on WhatsApp" placeholder="Reply on WhatsApp" autocomplete="off"><button class="go">Send</button></form></section>
-<section><h2>Try the agent</h2><p class="soft">Nothing here is sent to a customer, but bookings are real. Cancel them when you finish.</p><div class="talk" id="test" aria-live="polite"></div><form id="try"><input name="text" aria-label="Your message" placeholder="Type as a customer" autocomplete="off"><button class="go">Send</button><button type="button" id="mic" hidden>Speak</button></form></section>
-</main><div id="note" role="status" hidden></div>
+<section id="v-diary">
+  <div class="top"><h1 id="name">Staff desk</h1><button id="off">Block time</button><button id="new" class="go">New booking</button></div>
+  <div class="work">
+    <div class="panel dia"><div class="calbar"><h2 id="caltitle"></h2><div class="step"><button id="back" aria-label="Earlier">‹</button><button id="today">Today</button><button id="next" aria-label="Later">›</button></div><div class="seg" id="span" role="group" aria-label="Diary view"><button data-w="day">Day</button><button data-w="week">Week</button></div></div><div class="calbox" id="calendar" tabindex="0" aria-label="Diary"></div></div>
+    <div class="rail"><div class="panel"><h2>To do</h2><div id="tasks" aria-live="polite"></div></div></div>
+  </div>
+</section>
+<section id="v-chats" hidden>
+  <div class="top"><h1>Conversations</h1></div>
+  <div class="chatview"><div class="panel" id="people"></div>
+    <div class="panel thread" id="open" hidden><div class="calbar"><h2 id="who"></h2><button id="pause"></button><button id="forget">Delete their data</button></div><div class="talk" id="chat" tabindex="0" aria-label="Conversation"></div><form id="reply"><input name="text" aria-label="Reply on WhatsApp" placeholder="Reply on WhatsApp" autocomplete="off"><button class="go">Send</button></form></div></div>
+</section>
+<section id="v-try" hidden>
+  <div class="try1"><h1>Try the agent</h1><p class="intro">Nothing here is sent to a customer, but bookings go in the real diary. Cancel them when you finish.</p>
+  <div class="panel thread"><div class="talk" id="test" aria-live="polite" tabindex="0" aria-label="Test conversation"></div><form id="try"><input name="text" aria-label="Your message" placeholder="Type as a customer" autocomplete="off"><button class="go">Send</button><button type="button" id="mic" hidden>Speak</button></form></div></div>
+</section>
+</main>
+<dialog id="d-book"><form id="add"><h2>New booking</h2><label>Name<input name="name" required maxlength="40" autocomplete="off"></label><label>Phone<input name="phone" inputmode="tel" required autocomplete="off"></label><label class="full">For<select name="offer"></select></label><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" step="1800" required></label><p class="bad" role="alert" hidden></p><div class="end"><button type="button" data-close>Close</button><button class="go">Book</button></div></form></dialog>
+<dialog id="d-block"><form id="block"><h2>Block time</h2><label class="full">Date<input name="date" type="date" required></label><label>From<input name="from" type="time" required></label><label>To<input name="to" type="time" required></label><label class="full" id="whoBox">Who<select name="who"></select></label><p class="bad" role="alert" hidden></p><div class="end"><button type="button" data-close>Close</button><button class="go">Block</button></div></form></dialog>
+<dialog id="d-item"><form id="item"><h2></h2><p class="full"></p><div class="end"><button type="button" class="left" id="drop"></button><button type="button" data-close>Close</button><button type="button" class="go" id="seeChat">See conversation</button></div></form></dialog>
+<div id="note" role="status" hidden></div>
+<script src="/calendar.js"></script>
 <script>
 const $ = (i) => document.getElementById(i), el = (t, d = {}, ...k) => { const e = Object.assign(document.createElement(t), d); e.append(...k); return e; };
-let data, chat = "", calm;
+let data, chat = "", calm, date = "", span = "day", known, busy = false;
 const note = (t) => { $("note").textContent = t; $("note").hidden = false; clearTimeout(calm); calm = setTimeout(() => $("note").hidden = true, 6000); };
 const ask = async (path, body, raw) => { const r = await fetch("/desk/" + path, body === undefined ? {} : { method: "POST", headers: { "x-desk": "1", ...(raw ? {} : { "content-type": "application/json" }) }, body: raw ? body : JSON.stringify(body) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "That didn't work. Try again."); return r; };
 const act = async (path, body, then) => { try { await ask(path, body); if (then) note(then); await load(); return true; } catch (e) { note(e.message); } };
-const at = (m) => { const h = m / 60 | 0; return `${h % 12 || 12}:${String(m % 60).padStart(2, 0)} ${h < 12 ? "AM" : "PM"}`; };
-const day = (k) => k === data.today ? "Today" : new Date(k + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
-const item = (title, more, ...k) => el("li", {}, el("div", {}, el("b", { textContent: title }), el("small", { textContent: more })), ...k);
-const btn = (text, onclick) => el("button", { type: "button", textContent: text, onclick });
-const fill = (id, list, none) => $(id).replaceChildren(...(list.length ? list : [el("li", { className: "soft", textContent: none })]));
-const phone = (c) => /^\d{11,}$/.test(c) ? "+" + c : c;
+const phone = (c) => /^\d{11,}$/.test(c) ? "+" + c : c === "test" ? "Test page" : c;
+const mins = (s) => { const [h, m = 0] = s.split(":").map(Number); return h * 60 + m; }, hm = (m) => `${String(m / 60 | 0).padStart(2, 0)}:${String(m % 60).padStart(2, 0)}`;
+const local = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); }, key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`;
+const plus = (k, n) => { const d = local(k); d.setDate(d.getDate() + n); return key(d); };
+const closes = (k) => { const w = local(k).getDay(); return data.holidays.includes(k) ? 0 : (w === 0 ? 0 : w === 6 ? data.satClose : data.close) * 60; };
+const openFrom = (k, step) => { for (let i = 0; i < 30 && !closes(k); i++) k = plus(k, step); return k; };
+const nice = (k, o) => local(k).toLocaleDateString("en-IN", o);
+
+function calendar(reveal) {
+  const week = span === "week" || !data.who.length, tone = (w) => Math.max(0, data.who.indexOf(w)) % 6, now = new Date(), days = [date];
+  if (week) for (let k = plus(date, 1), i = 0; days.length < 6 && i < 20; k = plus(k, 1), i++) if (closes(k)) days.push(k);
+  const day = (k) => ({ date: k, today: k === data.today, close: closes(k) });
+  const columns = week ? days.map((k) => ({ ...day(k), title: nice(k, { weekday: "short" }), sub: nice(k, { day: "numeric", month: "short" }) })) : data.who.map((w) => ({ ...day(date), title: w, sub: data.offers.find((o) => o.who === w)?.name, who: w, tone: tone(w) }));
+  const items = data.bookings.map((b) => ({ ...b, title: b.name, sub: `${Diary.label(b.time)}${b.offer ? ", " + b.offer : ""}`, tone: tone(b.who), fresh: reveal === b.id, onclick: () => details(b) }));
+  for (const b of data.blocks) items.push({ date: b.date, who: b.who, time: mins(b.from), minutes: mins(b.to) - mins(b.from), title: "Blocked", sub: week && b.who ? b.who : "", off: true, onclick: () => blocked(b) });
+  for (const c of columns) for (const b of data.breaks) if (!b.days || b.days.includes(local(c.date).getDay())) if (!c.who || !b.who || b.who === c.who) items.push({ date: c.date, who: c.who, time: mins(b.from), minutes: mins(b.to) - mins(b.from), title: "Break", off: true });
+  const done = new Set(), list = items.filter((i) => { const k = [i.title, i.date, i.who, i.time, i.id].join(); return !done.has(k) && done.add(k); });
+  $("caltitle").textContent = week ? `${nice(days[0], { day: "numeric", month: "short" })} to ${nice(days.at(-1), { day: "numeric", month: "short" })}` : nice(date, { weekday: "long", day: "numeric", month: "long" });
+  $("span").hidden = !data.who.length; for (const b of $("span").children) b.setAttribute("aria-pressed", (b.dataset.w === "week") === week); $("back").disabled = date <= data.today;
+  Diary.draw($("calendar"), { id: [date, week].join(), columns, items: list, open: data.open, close: Math.max(data.close, data.satClose), now: now.getHours() * 60 + now.getMinutes(), reveal: !!reveal, onslot: (c, m) => booking({ date: c.date, time: hm(m), offer: data.offers.find((o) => o.who === c.who)?.name }) });
+}
+const go = (k) => { date = k; calendar(); };
+$("today").onclick = () => go(openFrom(data.today, 1)); $("next").onclick = () => go(openFrom(plus(date, span === "week" ? 7 : 1), 1)); $("back").onclick = () => { const k = openFrom(plus(date, span === "week" ? -7 : -1), -1); go(k < data.today ? openFrom(data.today, 1) : k); };
+for (const b of $("span").children) b.onclick = () => { span = b.dataset.w; calendar(); };
+
+function show(id, values) { const d = $(id), f = d.querySelector("form"), bad = f.querySelector(".bad"); f.reset(); if (bad) bad.hidden = true; for (const [k, v] of Object.entries(values)) if (v && f.elements[k]) f.elements[k].value = v; d.showModal(); }
+const booking = (v = {}) => show("d-book", { date, ...v }), item = (title, text, drop, fn, who) => { const f = $("item"); f.querySelector("h2").textContent = title; f.querySelector("p").textContent = text; $("drop").textContent = drop; $("drop").onclick = async () => { $("d-item").close(); await fn(); }; $("seeChat").hidden = !who || !data.conversations.some((c) => c.id === who); $("seeChat").onclick = () => { $("d-item").close(); chat = who; view("chats"); }; $("d-item").showModal(); };
+const details = (b) => item(b.name, [`${nice(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${Diary.label(b.time)}`, b.offer, b.who, b.customer && phone(b.customer)].filter(Boolean).join(" · "), "Cancel booking", () => confirm(`Cancel ${b.name}'s booking?`) && act("cancel", { id: b.id }, "Cancelled. Let them know if they weren't told."), b.customer);
+const blocked = (b) => item("Blocked time", `${nice(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${Diary.label(mins(b.from))} to ${Diary.label(mins(b.to))}, ${b.who || "everyone"}`, "Open this time again", () => act("unblock", { id: b.id }, "Open again."));
+$("new").onclick = () => booking(); $("off").onclick = () => show("d-block", { date });
+for (const b of document.querySelectorAll("[data-close]")) b.onclick = () => b.closest("dialog").close();
+const inDialog = (id, path, done) => $(id).onsubmit = async (e) => { e.preventDefault(); const f = e.target, bad = f.querySelector(".bad"), d = Object.fromEntries(new FormData(f)); try { await ask(path, d); f.closest("dialog").close(); date = d.date; note(done); await load(); } catch (x) { bad.textContent = x.message.replace("Check free times and offer one of those.", "Pick an empty slot in the diary."); bad.hidden = false; } };
+inDialog("add", "book", "Booked."); inDialog("block", "block", "Blocked.");
+
 async function load() {
-  data = await (await ask("data")).json(); const c = data.connected;
-  $("name").textContent = data.business; document.title = `${data.business}, staff desk`; $("mic").hidden = !c.voice;
-  $("links").textContent = `WhatsApp ${c.whatsapp ? "connected" : "not connected"}. Voice ${c.voice ? "connected" : "not connected"}. ${c.model ? "AI model on." : "Scripted answers only, no AI model."}`;
-  fill("tasks", [...data.tasks].sort((a, b) => (b.type === "urgent") - (a.type === "urgent")).map((t) => { const l = item(t.title, [t.detail, t.customer && phone(t.customer)].filter(Boolean).join(" · "), btn("Done", () => act("done", { id: t.id }))); if (t.type === "urgent") l.className = "urgent"; return l; }), "Nothing waiting.");
-  fill("bookings", data.bookings.map((b) => item(`${day(b.date)}, ${at(b.time)}: ${b.name}`, [b.offer, b.who, b.customer && phone(b.customer)].filter(Boolean).join(" · "), btn("Cancel", () => confirm(`Cancel ${b.name}?`) && act("cancel", { id: b.id }, "Cancelled. Let them know if they weren't told.")))), "No bookings yet.");
-  fill("blocks", data.blocks.map((b) => item(`${day(b.date)}, ${b.from} to ${b.to}`, b.who || "Everyone", btn("Remove", () => act("unblock", { id: b.id })))), "No blocked time.");
-  fill("people", data.conversations.map((p) => item(`${p.name || phone(p.id)}${p.paused ? " (you're replying)" : ""}`, p.last.slice(0, 90), btn("Open", () => { chat = p.id; show(); $("open").scrollIntoView({ block: "nearest" }); }))), "No conversations yet.");
-  const sel = (f, l) => { const s = document.querySelector(f); if (s.length !== l.length) s.replaceChildren(...l.map(([v, t]) => el("option", { value: v, textContent: t }))); };
-  sel("#add select", data.offers.map((o) => [o, o])); sel("#block select", [["", "Everyone"], ...data.who.map((w) => [w, w])]); $("whoBox").hidden = !data.who.length;
-  if (chat) await show();
+  if (busy) return; busy = true;
+  try {
+    data = await (await ask("data")).json(); const c = data.connected; date ||= openFrom(data.today, 1);
+    $("name").textContent = data.business; document.title = `${data.business}, staff desk`; $("mic").hidden = !c.voice;
+    for (const [id, on, yes, no] of [["l-wa", c.whatsapp, "WhatsApp connected", "WhatsApp not connected"], ["l-voice", c.voice, "Voice connected", "Voice not connected"], ["l-ai", c.model, "AI model on", "Scripted answers only"]]) { $(id).textContent = on ? yes : no; $(id).className = on ? "on" : ""; }
+    const urgent = data.tasks.filter((t) => t.type === "urgent").length; $("n-tasks").hidden = !urgent; $("n-tasks").textContent = `${urgent} urgent`;
+    const tasks = [...data.tasks].sort((a, b) => (b.type === "urgent") - (a.type === "urgent")).map((t) => el("div", { className: "t " + t.type }, el("div", {}, el("b", { textContent: t.title }), el("span", { textContent: [t.detail, t.customer && phone(t.customer)].filter(Boolean).join(" · ") })), el("button", { type: "button", textContent: "Done", onclick: () => act("done", { id: t.id }) })));
+    $("tasks").replaceChildren(...(tasks.length ? tasks : [el("p", { textContent: "Nothing waiting." })]));
+    $("people").replaceChildren(...(data.conversations.length ? data.conversations.map((p) => { const b = el("button", { type: "button", onclick: () => { chat = p.id; load(); } }, el("b", { textContent: `${p.name || phone(p.id)}${p.paused ? " (you're replying)" : ""}` }), el("small", { textContent: p.last })); if (p.id === chat) b.setAttribute("aria-current", "true"); return b; }) : [el("p", { className: "soft", style: "padding:12px", textContent: "No conversations yet." })]));
+    const sel = (f, l) => { const s = document.querySelector(f); if (s.length !== l.length) s.replaceChildren(...l.map(([v, t]) => el("option", { value: v, textContent: t }))); };
+    sel("#add select", data.offers.map((o) => [o.name, o.who ? `${o.name}, ${o.who}` : o.name])); sel("#block select", [["", "Everyone"], ...data.who.map((w) => [w, w])]); $("whoBox").hidden = !data.who.length;
+    const fresh = known && data.bookings.find((b) => !known.has(b.id)); known = new Set(data.bookings.map((b) => b.id)); if (fresh) date = span === "week" && fresh.date >= date && fresh.date < plus(date, 7) ? date : fresh.date; calendar(fresh?.id);
+    if (chat) await thread();
+  } finally { busy = false; }
 }
-async function show() {
+async function thread() {
   const p = data.conversations.find((x) => x.id === chat); $("open").hidden = !p; if (!p) return chat = "";
-  $("who").textContent = p.name ? `${p.name}, ${phone(p.id)}` : phone(p.id); $("reply").hidden = p.channel !== "whatsapp";
+  $("who").textContent = p.name ? `${p.name}, ${phone(p.id)}` : phone(p.id); $("reply").hidden = p.channel !== "whatsapp"; $("pause").hidden = p.channel !== "whatsapp";
   $("pause").textContent = p.paused ? "Let the agent answer again" : "Answer them yourself"; $("pause").onclick = () => act("pause", { customer: p.id, on: !p.paused });
-  const list = await (await ask("chat?customer=" + encodeURIComponent(p.id))).json(), box = $("chat"), low = box.scrollHeight - box.scrollTop - box.clientHeight < 40 || !box.childElementCount;
-  box.replaceChildren(...list.map((m) => el("div", { className: "m" + (m.role === "user" ? "" : " out"), textContent: m.text }))); if (low) box.scrollTop = box.scrollHeight;
+  const list = await (await ask("chat?customer=" + encodeURIComponent(p.id))).json(), box = $("chat"), low = box.dataset.for !== p.id || box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  box.replaceChildren(...list.map((m) => el("div", { className: "m" + (m.role === "user" ? "" : " out"), textContent: m.text }))); if (low) box.scrollTop = box.scrollHeight; box.dataset.for = p.id;
 }
+function view(v) { for (const b of document.querySelectorAll("nav button")) { const on = b.dataset.v === v; $("v-" + b.dataset.v).hidden = !on; on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); } if (v === "chats" && !chat && data?.conversations.length && innerWidth > 940) chat = data.conversations[0].id; load().catch((e) => note(e.message)); }
+for (const b of document.querySelectorAll("nav button")) b.onclick = () => view(b.dataset.v);
 $("forget").onclick = () => confirm("Delete this customer's messages, bookings and tasks? This can't be undone.") && act("forget", { customer: chat }, "Deleted.");
-const form = (id, path, then) => $(id).onsubmit = async (e) => { e.preventDefault(); if (await act(path, { ...Object.fromEntries(new FormData(e.target)), customer: chat }, then)) e.target.reset(); };
-form("add", "book", "Booked."); form("block", "block", "Blocked."); form("reply", "reply");
+$("reply").onsubmit = async (e) => { e.preventDefault(); if (await act("reply", { customer: chat, text: e.target.text.value })) e.target.reset(); };
 const line = (t, out) => { const m = el("div", { className: "m" + (out ? " out" : ""), textContent: t }); $("test").append(m); $("test").scrollTop = 1e9; return m; };
-async function say(text, aloud) { line(text); const w = line("…", true); try { const r = await (await ask("test", { text })).json(); w.textContent = r.reply || "(no reply)"; if (aloud && r.reply) { const u = URL.createObjectURL(await (await ask("speak", { text: r.reply })).blob()), a = new Audio(u); a.onended = () => URL.revokeObjectURL(u); await a.play(); } load(); } catch (e) { w.textContent = e.message; } }
+async function say(text, aloud) { line(text); const w = line("…", true); try { const r = await (await ask("test", { text })).json(); w.textContent = r.reply || "(no reply)"; if (aloud && r.reply) { const u = URL.createObjectURL(await (await ask("speak", { text: r.reply })).blob()), a = new Audio(u); a.onended = () => URL.revokeObjectURL(u); await a.play(); } load(); } catch (e) { w.textContent = e.message; } $("test").scrollTop = 1e9; }
 $("try").onsubmit = (e) => { e.preventDefault(); const t = e.target.text.value.trim(); if (t) { e.target.reset(); say(t); } };
 let rec; $("mic").onclick = async () => { if (rec) return rec.stop(); try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = []; rec = new MediaRecorder(s); rec.ondataavailable = (e) => parts.push(e.data); rec.onstop = async () => { rec = null; s.getTracks().forEach((t) => t.stop()); $("mic").textContent = "Speak"; try { const { text } = await (await ask("listen", new Blob(parts), true)).json(); text ? say(text, true) : note("I didn't hear anything. Try again."); } catch (e) { note(e.message); } }; rec.start(); $("mic").textContent = "Stop and send"; } catch { note("The microphone isn't available. Allow it in the browser, and open this page over https or on this computer."); } };
-load().catch((e) => note(e.message)); setInterval(() => document.hidden || load().catch(() => {}), 5000);
+view("diary"); setInterval(() => document.hidden || document.querySelector("dialog[open]") || load().catch(() => {}), 5000);
 </script></html>

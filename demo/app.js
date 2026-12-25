@@ -116,12 +116,37 @@ function draw() {
   const list = [...s.tasks].sort((a, b) => rank(a) - rank(b) || b.id - a.id);
   $("tasks").replaceChildren(...(list.length ? list.map((t) => el("div", { className: `t ${t.type} ${t.done ? "done" : ""}` }, el("div", {}, el("b", { textContent: t.title }), el("span", { textContent: t.detail })), el("button", { type: "button", textContent: t.done ? "Undo" : "Done", onclick: () => { t.done = !t.done; draw(); } }))) : [el("p", { textContent: "Bookings, call-backs and urgent messages land here." })]));
   $("log").replaceChildren(...(s.log.length ? [...s.log].reverse().slice(0, 40).map((x) => el("li", { textContent: x.text })) : [el("li", { textContent: "Each action it takes is listed here." })]));
-  drawDue(); drawSession();
+  drawDue(); drawSession(); drawCal();
 }
+
+/* ---- the diary ---- */
+let from = 0, view = "day", known = new Set(); // days ahead of today, day or week
+const PEOPLE = ["Sunita Joshi", "Aman Verma", "Leela Pillai", "Rohit Shah", "Nisha Gupta", "Karan Mehta", "Divya Rao", "Sameer Khan", "Pooja Iyer", "Vivek Das", "Anita Kulkarni", "Harish Nair", "Zoya Ansari", "Mohan Lal"];
+const wide = () => desk.pack.kind !== "visits" || !desk.doctors.length || view === "week";
+function drawCal() {
+  const p = desk.pack, week = wide(), shut = (o) => !desk.closing(desk.key(desk.dateAt(o))), days = [from], start = from, tone = (w) => Math.max(0, desk.doctors.indexOf(w)) % 6, at = new Date();
+  if (week) for (let o = from + 1; days.length < 6 && o < from + 9; o++) if (!shut(o)) days.push(o); // the next six open days
+  const fresh = desk.state.bookings.filter((b) => !known.has(b.id + b.date + b.time));
+  if (fresh.length) { const o = desk.offsetOf(fresh.at(-1).date); if (!days.includes(o)) { from = o; return drawCal(); } desk.state.bookings.forEach((b) => known.add(b.id + b.date + b.time)); }
+  const day = (o) => ({ date: desk.key(desk.dateAt(o)), today: o === 0, close: desk.closing(desk.key(desk.dateAt(o))) });
+  const columns = week ? days.map((o) => { const d = desk.dateAt(o); return { ...day(o), title: d.toLocaleDateString("en-IN", { weekday: "short" }), sub: String(d.getDate()) }; }) : desk.doctors.map((w) => ({ ...day(from), title: w, sub: desk.offers.find((o) => o.who === w)?.name, who: w, tone: tone(w) }));
+  const items = desk.state.bookings.map((b) => ({ ...b, title: b.name, sub: `${clock(b.time)}${b.offer ? ", " + b.offer : ""}`, fresh: true, tone: tone(b.who) }));
+  for (const c of columns) for (const w of c.who ? [c.who] : desk.doctors.length ? desk.doctors : [undefined]) for (let m = p.open * 60; m < c.close; m += 30) { const n = desk.sample(c.date, m, w); if (n && !desk.state.bookings.some((b) => b.date === c.date && (!w || b.who === w) && b.time < m + 30 && m < b.time + b.minutes)) items.push({ date: c.date, who: w, time: m, minutes: 30, title: PEOPLE[(n + m / 30) % PEOPLE.length], tone: tone(w) }); }
+  $("caltitle").textContent = week ? `${desk.dateAt(start).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} to ${desk.dateAt(days.at(-1)).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : desk.dateAt(from).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  $("cardtitle").textContent = p.person[0].toUpperCase() + p.person.slice(1) + " details"; $("span").hidden = p.kind !== "visits" || !desk.doctors.length; press($("span"), (b) => (b.dataset.v === "week") === week);
+  $("back").disabled = start <= 0;
+  Diary.draw($("calendar"), { id: [kind, p.name, week, start].join(), columns, items, open: p.open, close: Math.max(p.close, p.satClose), now: at.getHours() * 60 + at.getMinutes(), reveal: fresh.length > 0 });
+}
+const openDay = (o) => { from = o; while (desk.closing(desk.key(desk.dateAt(from))) === 0) from++; };
+$("today").onclick = () => { openDay(0); drawCal(); };
+$("next").onclick = () => { openDay(Math.min(30, from + (wide() ? 7 : 1))); drawCal(); };
+$("back").onclick = () => { from = Math.max(0, from - (wide() ? 7 : 1)); if (desk.closing(desk.key(desk.dateAt(from))) === 0) from = from ? from - 1 : 1; drawCal(); };
+for (const b of $("span").children) b.onclick = () => { view = b.dataset.v; drawCal(); };
 $("wipe").onclick = () => { build(); };
 function build() { // apply the business details
   const pack = packNow();
   desk = createDesk(pack, { lang, onChange: () => draw() });
+  known = new Set(); openDay(new Date().getHours() >= pack.close ? 1 : 0);
   $("biz").textContent = pack.name;
   press($("industry"), (b) => b.dataset.k === kind); press($("langs"), (b) => b.dataset.l === lang); press($("channel"), (b) => b.dataset.c === channel);
   $("stories").replaceChildren(...pack.stories.map(([name, en, hi]) => el("button", { type: "button", textContent: name, onclick: () => { reset(); if (/Changes/.test(name)) desk.seedBooking(); say(L(en, hi)); } })));
@@ -151,7 +176,7 @@ function drawNumbers() {
   $("funnel").replaceChildren(...p.stages.map((s, i) => { const bar = el("i"); bar.style.width = `calc((100% - 95px) * ${sum[i] / sum[0]})`; return el("div", {}, s, el("span", {}, bar, el("span", { className: "big", textContent: num(sum[i]) }))); }));
   const out = (i) => { const h = (8 + i * 2) % 24; return h < p.open || h >= p.close; }, late = SHARE.reduce((a, x, i) => a + (out(i) ? x : 0), 0);
   $("hours").replaceChildren(...SHARE.map((x, i) => { const b = el("i"); b.style.height = `${x / 17 * 82}%`; return el("div", { className: out(i) ? "out" : "" }, b, `${((8 + i * 2 + 11) % 12) + 1}${(8 + i * 2) % 24 < 12 ? "a" : "p"}`); }));
-  $("hourtext").textContent = `About ${late}% arrive while you're closed, shown in red.`; $("hours").setAttribute("aria-label", $("hourtext").textContent);
+  $("hourtext").textContent = `About ${late}% arrive while you're closed, shown in burgundy.`; $("hours").setAttribute("aria-label", $("hourtext").textContent);
   const by = (f) => rows.map(([n, r]) => [n, f(r)]).sort((a, b) => b[1] - a[1]), drops = [1, 2, 3].map((i) => [p.stages[i - 1], p.stages[i], sum[i - 1] - sum[i]]).sort((a, b) => b[2] - a[2])[0];
   const best = by((r) => r[3] / r[0]), most = by((r) => r[3]), qs = [
     ["Which channel brings the most?", `${most[0][0]}, with ${num(most[0][1])} ${p.stages[3].toLowerCase()}. ${most[1][0]} follows with ${num(most[1][1])}.`],
@@ -185,7 +210,7 @@ function drawSetup() {
   const set = (k, x) => { ((saved.packs ||= {})[kind] ||= {})[k] = x; save(); build(); };
   const area = (k, title, help, rows) => el("label", { className: "full", htmlFor: "s-" + k }, title, el("small", { textContent: help }), el("textarea", { id: "s-" + k, rows, value: p[k], spellcheck: false, onchange: (e) => set(k, e.target.value) }));
   $("setup").replaceChildren(
-    el("label", { htmlFor: "s-kind" }, "Type of business", (() => { const s = el("select", { id: "s-kind", style: "min-height:48px;border:1px solid #756d70;border-radius:99px;padding:0 16px;background:#fff;font-weight:400", onchange: () => { kind = saved.kind = s.value; save(); build(); drawCalc(); drawSetup(); } }, ...Object.entries(PACKS).map(([k, x]) => el("option", { value: k, textContent: x.label }))); s.value = kind; return s; })()),
+    el("label", { htmlFor: "s-kind" }, "Type of business", (() => { const s = el("select", { id: "s-kind", style: "font-weight:400", onchange: () => { kind = saved.kind = s.value; save(); build(); drawCalc(); drawSetup(); } }, ...Object.entries(PACKS).map(([k, x]) => el("option", { value: k, textContent: x.label }))); s.value = kind; return s; })()),
     ...F.map(([k, t, n]) => el("label", { htmlFor: "s-" + k }, t, el("input", { id: "s-" + k, type: n ? "number" : "text", min: 0, max: 23, maxLength: 60, value: p[k], onchange: (e) => { const x = n ? Math.min(23, Math.max(0, Math.round(+e.target.value) || 0)) : e.target.value.trim(); if (x === "") { e.target.value = p[k]; return; } e.target.value = x; set(k, x); } }))),
     area("offers", v ? "Doctors and services" : "Courses", v ? "One per line: service | doctor | minutes | fee | words patients use for it" : "One per line: course | who it's for | timings | yearly fee | words people use, including class numbers", 7),
     area("faqs", "Common questions", "One per line: words to listen for | answer in English | answer in Hindi", 6),

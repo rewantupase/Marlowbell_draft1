@@ -20,6 +20,7 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 - `packs.js` holds each industry's sample business. Add an industry by adding an entry.
 - `engine.js` holds the actions the agent can take, the scripted version, and the instructions Claude gets. Both versions use the same actions.
 - `app.js` is the screen, voice and saved settings.
+- `calendar.js` draws the diary and `style.css` is the look. The real staff desk uses both, so keep `demo/` beside `agent/` when you install it.
 
 ## Test
 
