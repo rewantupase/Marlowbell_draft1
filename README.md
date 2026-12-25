@@ -26,6 +26,10 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 
 Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and share the same sample data, kept in the browser. `gym-core.js` holds the rules and `gym.js` draws the screens. It is a demo: a real one needs a server, member logins and online payment.
 
+## Student app for coaching and schools
+
+Open `demo/campus.html` and switch between Coaching and School at the top. Staff use the dashboard for attendance, tests, classwork, fees and admissions. The phone beside it shows the student's app or the parent's. `campus-core.js` holds the rules and `campus.js` draws the screens. Like the gym app it is a demo that keeps its data in the browser.
+
 ## Client deck
 
 `decks/Marlowbell-for-clinics.pptx` has speaker notes. The PDF is the same deck for sending. Add your name and phone number to the last slide first.
@@ -35,5 +39,6 @@ Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and
     node tests/engine.test.mjs
     node --no-warnings tests/agent.test.mjs
     node tests/gym.test.mjs
+    node tests/campus.test.mjs
 
 The website's enquiry form can't send yet. Fill in `CONTACT` near the bottom of `site/index.html` first.

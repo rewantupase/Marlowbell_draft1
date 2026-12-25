@@ -1,0 +1,14 @@
+import test from "node:test"; import assert from "node:assert/strict"; import "../demo/campus-core.js";
+const C = globalThis.Campus, T = "2027-02-05";
+const S = (o = {}) => ({ id: 1, name: "A", group: "g", att: {}, fees: [], work: {}, ...o });
+const exam = (id, date, marks) => ({ id, group: "g", name: "T" + id, date, max: 100, subjects: ["X", "Y"], marks });
+test("Sunday shows Saturday's classes", () => { assert.equal(C.classDay("2027-02-07"), "2027-02-06"); assert.equal(C.classDay("2027-02-06"), "2027-02-06"); });
+test("late counts as present, and absences in a row are counted from the latest day", () => { const a = C.attendance(S({ att: { "2027-02-01": "p", "2027-02-02": "l", "2027-02-03": "a", "2027-02-04": "a" } }), T); assert.deepEqual([a.pct, a.row, a.days], [50, 2, 4]); assert.equal(C.attendance(S(), T).pct, null); });
+test("ranks share ties, and a student with a missing subject isn't ranked", () => { const t = exam(1, "2027-01-01", { 1: { X: 50, Y: 50 }, 2: { X: 60, Y: 40 }, 3: { X: 10, Y: 10 }, 4: { X: 90 } }), D = { students: [1, 2, 3, 4].map((id) => S({ id })), tests: [t] }, r = C.standing(D, t); assert.deepEqual([1, 2, 3, 4].map(r.rank), [1, 1, 3, null]); assert.equal(r.of, 3); });
+test("students who need help are listed with every reason, and left alone after a message", () => {
+  const bad = S({ att: { "2027-02-02": "a", "2027-02-03": "a", "2027-02-04": "a" }, fees: [{ due: "2027-02-04", amount: 5, paid: "" }] }), fell = S({ id: 2, name: "B" }), fine = S({ id: 3, fees: [{ due: T, amount: 5, paid: "" }] });
+  const D = { students: [fine, fell, bad], tests: [exam(1, "2027-01-01", { 2: { X: 80, Y: 80 } }), exam(2, "2027-02-01", { 2: { X: 70, Y: 70 } })] };
+  assert.deepEqual(C.attention(D, T).map((x) => [x.s.id, x.why.map((y) => y.k).join()]), [[1, "row,fee"], [2, "drop"]]); bad.messaged = "2027-02-04"; assert.deepEqual(C.attention(D, T).map((x) => x.s.id), [2]);
+});
+test("marks outside the range are refused and an empty box clears one", () => { const t = exam(1, T, {}); assert.ok(C.setMark(t, 1, "X", "0")); assert.equal(C.setMark(t, 1, "X", "101"), false); assert.equal(C.setMark(t, 1, "Y", "abc"), false); assert.equal(t.marks[1].X, 0); assert.ok(C.setMark(t, 1, "X", "")); assert.deepEqual(t.marks, {}); });
+test("the samples hold together on any weekday", () => { for (const kind of ["coaching", "school"]) for (let i = 0; i < 7; i++) { const t = C.plus("2027-02-01", i), D = C.sample(kind, t); assert.equal(D.students.length, 24); assert.equal(new Set(D.students.map((s) => s.name)).size, 24); assert.ok(D.homework.every((h) => h.due >= t)); const n = C.attention(D, t); assert.ok(n.length >= 4 && n.length <= 8, `${kind} ${t} ${n.length}`); assert.deepEqual(new Set(n.flatMap((x) => x.why.map((y) => y.k))), new Set(["row", "low", "drop", "fee"])); } });

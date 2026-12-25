@@ -27,7 +27,7 @@ The real versions are in `agent/` and `voice/`. They need a WhatsApp Business nu
 ### Later tools, once a customer asks
 
 - **Clinic:** no-show waiting list, report-ready messages, review requests, repeat-visit reminders.
-- **Coaching:** absence messages to parents, fee reminders, test-result messages, doubt routing to the right teacher.
+- **Coaching:** absence messages to parents, fee reminders, test-result messages, doubt routing to the right teacher. A clickable demo of the student app, parent app and dashboard is in `demo/campus.html`, for coaching and schools. The real one needs a server, logins, payments and a parent's consent for students under 18.
 - **Gym:** a member app with check-in, workout plans, progress and renewals. A clickable demo is in `demo/gym.html`. The real one needs a server, member logins and payments.
 - **School:** document checklists, bus and event notices, fee reminders.
 
