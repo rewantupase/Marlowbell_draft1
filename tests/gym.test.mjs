@@ -1,0 +1,13 @@
+import test from "node:test"; import assert from "node:assert/strict"; import "../demo/gym-core.js";
+const G = globalThis.Gym, T = "2027-01-31", m = (o = {}) => ({ joined: "2026-10-01", paidTill: "2027-03-01", visits: ["2027-01-30"], logs: {}, ...o });
+test("months end on a real day", () => { assert.equal(G.addMonths("2027-01-31", 1), "2027-02-28"); assert.equal(G.addMonths("2026-12-15", 3), "2027-03-15"); });
+test("quiet, due and expired members are listed once, most pressing first", () => {
+  const list = [m({ id: 1, visits: ["2027-01-21"] }), m({ id: 2, visits: ["2027-01-22"] }), m({ id: 3, paidTill: "2027-02-07" }), m({ id: 4, paidTill: "2027-01-30", visits: [] }), m({ id: 5, visits: ["2027-01-01"], messaged: "2027-01-30" })];
+  assert.deepEqual(G.attention(list, T).map((x) => [x.m.id, x.why]), [[4, "expired"], [3, "due"], [1, "away"]]);
+});
+test("a new member who never came counts from the joining day", () => assert.equal(G.status(m({ joined: "2027-01-28", visits: [] }), T).away, false));
+test("check-in counts once a day and needs a paid membership", () => { const a = m(); assert.equal(G.checkIn(a, T), "ok"); assert.equal(G.checkIn(a, T), "already"); assert.equal(a.visits.length, 2); assert.equal(G.checkIn(m({ paidTill: "2027-01-30" }), T), "expired"); assert.equal(G.checkIn(m({ paidTill: T }), T), "ok"); });
+test("renewing early keeps the days left, renewing late starts today", () => { const p = { id: "m1", months: 1 }, a = m({ paidTill: "2027-02-10" }), b = m({ paidTill: "2027-01-10" }); G.renew(a, p, T); G.renew(b, p, T); assert.equal(a.paidTill, "2027-03-10"); assert.equal(b.paidTill, "2027-02-28"); });
+test("logging again the same day corrects the entry, and bad numbers are refused", () => { const a = m(); assert.ok(G.log(a, "Squat", 40, 8, T)); assert.ok(G.log(a, "Squat", 45, 6, T)); assert.deepEqual(a.logs.Squat, [{ d: T, kg: 45, reps: 6 }]); assert.equal(G.log(a, "Squat", 40, 0, T), false); assert.equal(G.log(a, "Squat", -5, 5, T), false); });
+test("plans read and write the same, and say what they couldn't read", () => { const t = "Push: Bench press 4x6, Push-up 3x10\nLegs: Squat 4x6"; const r = G.readPlan(t); assert.equal(G.writePlan(r.days), t); assert.deepEqual(G.readPlan("Push: Bench press").bad, ["Bench press"]); });
+test("the sample is consistent", () => { const s = G.sample(T); for (const x of s.members) { assert.ok(x.visits.every((v, i, a) => v >= x.joined && v <= T && (!i || a[i - 1] < v)), x.name); assert.ok(s.plans.some((p) => p.id === x.plan) && s.passes.some((p) => p.id === x.pass)); } assert.equal(G.attention(s.members, T).length, 4); });

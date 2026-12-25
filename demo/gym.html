@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gym member app</title>
+<meta name="claude:search" content="Demo of a gym management and member app by Marlowbell. The owner's desk shows who checked in, who stopped coming and whose membership is ending, and adds members and workout plans. Beside it, a member's phone checks in, logs each exercise and shows progress. White panels, a side menu and burgundy accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:18px;align-items:start}nav [data-v=phone]{display:none}section:not(#view-live){max-width:none}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;margin-bottom:14px}.counts button{border:0;border-left:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:13px 16px;line-height:1.3;font-weight:400;color:var(--soft)}.counts button:first-child{border:0}.counts b{display:block;font-size:30px;line-height:1.15;color:var(--ink)}.counts .hot b{color:var(--wine)}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}.panel h2{margin-bottom:8px}.soft{color:var(--soft)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.row:first-of-type{border:0}.row b{display:block;font-weight:600;line-height:1.3}.row span{display:block;color:var(--soft);font-size:14px}.row>div:first-child{flex:1}.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.act button{font-size:14px;padding:0 11px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tools input{flex:1 1 200px;width:auto}.tools .seg{flex-wrap:wrap}
+.list{padding:0;overflow:hidden}.list table td,.list table th{text-align:left;padding:10px 12px}.list tbody tr{cursor:pointer}.list tbody tr:hover,.list tr.on{background:var(--tint)}.list td button{border:0;background:none;padding:0;min-height:0;font-weight:600;text-align:left}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:500;background:#e8f3e4;color:#27491f;white-space:nowrap}.tag.away{background:#fbf0da;color:#694205}.tag.due,.tag.expired{background:#fde8ea;color:#96101f}.tag.new{background:#e8ebfa;color:#27357c}
+#detail{margin-top:14px}.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 16px;margin:12px 0 18px}.weeks{display:flex;gap:6px;height:104px;align-items:flex-end}.weeks div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;gap:3px}.weeks i{width:100%;background:var(--wine);border-radius:4px 4px 0 0;min-height:2px}.weeks small{color:var(--soft);font-size:13px;white-space:nowrap}
+.lift svg{display:block;width:100%;height:120px;overflow:visible}.lift select{margin-bottom:8px}textarea.note{min-height:70px}.field{display:block;font-weight:500;margin-top:14px}.field>*{margin-top:5px;font-weight:400}
+.plan{margin-bottom:12px}.plan .days2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin:8px 0 12px}.plan li{display:flex;justify-content:space-between;gap:8px;color:var(--soft)}.plan li span:last-child{white-space:nowrap}.pass{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px;gap:8px;margin-bottom:8px}.bad{color:#96101f}
+.gymphone{position:sticky;top:16px}.gymphone .phone{height:min(700px,calc(100vh - 160px));min-height:520px}.gymphone .body{flex:1;overflow-y:auto;padding:14px}.gymphone label.as{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.tabs button{border:0;border-radius:0;min-height:52px;color:var(--soft)}.tabs [aria-pressed=true]{color:var(--wine);background:var(--tint)}
+.big1{width:100%;min-height:52px;font-weight:600;margin-bottom:12px}.done1{background:#e8f3e4;color:#27491f;border-radius:9px;padding:13px 14px;font-weight:600;margin-bottom:12px}.move{border-top:1px solid var(--line);padding:11px 0}.move b{font-weight:600}.move small{color:var(--soft);font-size:14px;display:block}.move form{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:7px;align-items:end}.move label{font-size:13px;color:var(--soft)}.move.ok form button{background:#e8f3e4;color:#27491f;border-color:#b9d6b0}.body .stat{font-size:40px;font-weight:700;line-height:1.1;color:var(--wine)}.body h2{margin:16px 0 8px}.body h2:first-child{margin-top:0}
+dialog{border:0;border-radius:16px;padding:22px;width:min(470px,calc(100vw - 24px));box-shadow:0 20px 60px #0004;color:var(--ink)}dialog::backdrop{background:#1f1a1d73}dialog form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}dialog h2{font-size:19px}dialog label{font-weight:500;font-size:14px}dialog input,dialog select{margin-top:4px;font-weight:400}.full{grid-column:1/-1}.end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#note{position:fixed;inset:auto auto 16px 50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:calc(100vw - 32px);z-index:9}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr)}nav [data-v=phone]{display:flex}.gymphone{position:static;max-width:400px;margin:0 auto;width:100%}.app:not(.p) .gymphone,.app.p>section{display:none}}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.counts button:nth-child(3){border-left:0}.counts button:nth-child(n+3){border-top:1px solid var(--line)}.list .wide{display:none}.list table td,.list table th{padding:10px 8px}.pass{grid-template-columns:minmax(0,1fr) 64px 96px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#today" aria-label="Marlowbell, today"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
+  <nav aria-label="Sections"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4ZM4 10h16M8 3v4M16 3v4"/></svg><span>Today</span></a><a href="#members" data-v="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg><span>Members</span></a><a href="#plans" data-v="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><span>Plans</span></a><a href="#phone" data-v="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></svg><span>Member app</span></a></nav>
+</header>
+<main>
+<div class="top"><h1 id="gym"></h1><button id="reset" type="button">Reset sample</button><button id="add" class="go" type="button">Add member</button></div>
+<div class="app" id="app">
+  <section id="v-today">
+    <div class="panel counts" id="counts"></div>
+    <div class="split"><div class="panel"><h2>Needs attention</h2><div id="attention"></div></div><div class="panel"><h2>In the gym today</h2><div id="here"></div></div></div>
+  </section>
+  <section id="v-members" hidden>
+    <div class="tools"><input id="find" type="search" placeholder="Find a member" aria-label="Find a member"><div class="seg" id="filter" role="group" aria-label="Show"></div></div>
+    <div class="panel list" id="list"></div>
+    <div class="panel" id="detail" hidden></div>
+  </section>
+  <section id="v-plans" hidden>
+    <div class="h" style="align-items:center;margin-bottom:10px"><h2>Workout plans</h2><button id="newplan" type="button" style="margin:0;border:1px solid var(--line)">New plan</button></div><div id="plans"></div>
+    <div class="panel"><h2>Memberships</h2><p class="soft" style="margin-bottom:10px">Name, months and price in ₹. Changes apply to new sign-ups and renewals.</p><div id="passes"></div></div>
+  </section>
+  <div class="gymphone"><label class="as">Member's phone, showing<select id="who"></select></label>
+    <div class="phone"><div class="bar"><span class="face"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></span><div><b id="p-name"></b><small id="p-sub"></small></div></div>
+    <div class="body" id="body"></div><div class="tabs" id="tabs" role="group" aria-label="App pages"><button type="button" data-t="workout">Workout</button><button type="button" data-t="progress">Progress</button><button type="button" data-t="pass">Membership</button></div></div></div>
+</div>
+<p class="fine">Sample gym with made-up members. Changes stay in this browser and no message is sent.</p>
+</main>
+<dialog id="d-add"><form id="f-add"><h2 class="full">Add member</h2><label>Name<input name="name" required maxlength="40" autocomplete="off"></label><label>Phone<input name="phone" inputmode="tel" autocomplete="off" maxlength="16"></label><label class="full">Goal<select name="goal"><option>General fitness</option><option>Lose weight</option><option>Build strength</option></select></label><label>Membership<select name="pass"></select></label><label>Trainer<select name="trainer"></select></label><label class="full">Workout plan<select name="plan"></select></label><div class="full end"><button type="button" data-close>Close</button><button class="go">Add member</button></div></form></dialog>
+<dialog id="d-msg"><div><h2 id="m-title"></h2><p class="soft" style="margin:4px 0 10px">Change anything, then copy it into WhatsApp.</p><textarea id="m-text" rows="5" aria-label="Message"></textarea><div class="end" style="margin-top:12px"><button type="button" data-close>Close</button><button type="button" class="go" id="m-copy">Copy and mark as messaged</button></div></div></dialog>
+<div id="note" role="status" hidden></div>
+<script src="gym-core.js"></script>
+<script src="gym.js"></script>
+</body>
+</html>

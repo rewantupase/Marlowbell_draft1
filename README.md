@@ -22,9 +22,18 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 - `app.js` is the screen, voice and saved settings.
 - `calendar.js` draws the diary and `style.css` is the look. The real staff desk uses both, so keep `demo/` beside `agent/` when you install it.
 
+## Gym member app
+
+Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and share the same sample data, kept in the browser. `gym-core.js` holds the rules and `gym.js` draws the screens. It is a demo: a real one needs a server, member logins and online payment.
+
+## Client deck
+
+`decks/Marlowbell-for-clinics.pptx` has speaker notes. The PDF is the same deck for sending. Add your name and phone number to the last slide first.
+
 ## Test
 
     node tests/engine.test.mjs
     node --no-warnings tests/agent.test.mjs
+    node tests/gym.test.mjs
 
 The website's enquiry form can't send yet. Fill in `CONTACT` near the bottom of `site/index.html` first.

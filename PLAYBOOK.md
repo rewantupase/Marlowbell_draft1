@@ -28,6 +28,7 @@ The real versions are in `agent/` and `voice/`. They need a WhatsApp Business nu
 
 - **Clinic:** no-show waiting list, report-ready messages, review requests, repeat-visit reminders.
 - **Coaching:** absence messages to parents, fee reminders, test-result messages, doubt routing to the right teacher.
+- **Gym:** a member app with check-in, workout plans, progress and renewals. A clickable demo is in `demo/gym.html`. The real one needs a server, member logins and payments.
 - **School:** document checklists, bus and event notices, fee reminders.
 
 Don't sell these yet. They need the customer's own records, so each one is an integration.
