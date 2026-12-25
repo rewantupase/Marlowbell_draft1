@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff desk</title>
+<style>
+:root{color-scheme:light;--wine:#6d001a;--lit:#a90a32;--mist:#efecec;--soft:#5c5457}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;padding:12px;font:400 16px/1.5 "Red Hat Text","Noto Sans Devanagari","Segoe UI",sans-serif;color:#000;background:#fff;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;margin:0}h1{font-size:26px}h2{font-size:19px;margin-bottom:10px}small,.soft{color:var(--soft);font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:0;padding:0 14px}button{background:var(--mist);cursor:pointer;font-weight:500}button.go{background:var(--wine);color:#fff}button:disabled{opacity:.5}input,select{border:1px solid #8b8184;background:#fff;width:100%}
+:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;align-items:start}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #ddd6d8;display:flex;gap:10px;align-items:center;justify-content:space-between}li b{display:block;font-weight:600}li.urgent{background:#fff0f3;border-top:2px solid var(--lit);padding-inline:10px}
+.talk{height:320px;overflow-y:auto;background:#f7f5f5;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.m{max-width:85%;padding:8px 13px;border-radius:14px;background:#fff;align-self:flex-start;white-space:pre-line}.m.out{background:var(--wine);color:#fff;align-self:flex-end}
+form{display:flex;gap:8px;flex-wrap:wrap}form>input{flex:1 1 110px;width:auto}form label{flex:1 1 140px;font-size:14px}form button{align-self:end}label input,label select{display:block;font-size:16px}li button{flex:none;white-space:nowrap}summary{padding:12px 0;cursor:pointer}#blocks{margin-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}#note{position:fixed;inset:auto 12px 12px;background:#000;color:#fff;padding:12px 16px;border-radius:12px;max-width:460px}
+</style>
+<header><h1 id="name">Staff desk</h1><span id="links" class="soft"></span></header>
+<main>
+<section><h2>To do</h2><ul id="tasks"></ul></section>
+<section><h2>Bookings</h2><ul id="bookings"></ul>
+ <details><summary>Add a booking</summary><form id="add"><label>Name<input name="name" required></label><label>Phone<input name="phone" inputmode="tel" required></label><label>For<select name="offer"></select></label><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" step="1800" required></label><button class="go">Add</button></form></details>
+ <details><summary>Block time</summary><form id="block"><label>Date<input name="date" type="date" required></label><label>From<input name="from" type="time" required></label><label>To<input name="to" type="time" required></label><label id="whoBox">Who<select name="who"></select></label><button class="go">Block</button></form><ul id="blocks"></ul></details></section>
+<section><h2>Conversations</h2><ul id="people"></ul></section>
+<section id="open" hidden><h2 id="who"></h2><div class="row"><button id="pause"></button><button id="forget">Delete their data</button></div><div class="talk" id="chat" tabindex="0" aria-label="Conversation"></div><form id="reply"><input name="text" aria-label="Reply on WhatsApp" placeholder="Reply on WhatsApp" autocomplete="off"><button class="go">Send</button></form></section>
+<section><h2>Try the agent</h2><p class="soft">Nothing here is sent to a customer, but bookings are real. Cancel them when you finish.</p><div class="talk" id="test" aria-live="polite"></div><form id="try"><input name="text" aria-label="Your message" placeholder="Type as a customer" autocomplete="off"><button class="go">Send</button><button type="button" id="mic" hidden>Speak</button></form></section>
+</main><div id="note" role="status" hidden></div>
+<script>
+const $ = (i) => document.getElementById(i), el = (t, d = {}, ...k) => { const e = Object.assign(document.createElement(t), d); e.append(...k); return e; };
+let data, chat = "", calm;
+const note = (t) => { $("note").textContent = t; $("note").hidden = false; clearTimeout(calm); calm = setTimeout(() => $("note").hidden = true, 6000); };
+const ask = async (path, body, raw) => { const r = await fetch("/desk/" + path, body === undefined ? {} : { method: "POST", headers: { "x-desk": "1", ...(raw ? {} : { "content-type": "application/json" }) }, body: raw ? body : JSON.stringify(body) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "That didn't work. Try again."); return r; };
+const act = async (path, body, then) => { try { await ask(path, body); if (then) note(then); await load(); return true; } catch (e) { note(e.message); } };
+const at = (m) => { const h = m / 60 | 0; return `${h % 12 || 12}:${String(m % 60).padStart(2, 0)} ${h < 12 ? "AM" : "PM"}`; };
+const day = (k) => k === data.today ? "Today" : new Date(k + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+const item = (title, more, ...k) => el("li", {}, el("div", {}, el("b", { textContent: title }), el("small", { textContent: more })), ...k);
+const btn = (text, onclick) => el("button", { type: "button", textContent: text, onclick });
+const fill = (id, list, none) => $(id).replaceChildren(...(list.length ? list : [el("li", { className: "soft", textContent: none })]));
+const phone = (c) => /^\d{11,}$/.test(c) ? "+" + c : c;
+async function load() {
+  data = await (await ask("data")).json(); const c = data.connected;
+  $("name").textContent = data.business; document.title = `${data.business}, staff desk`; $("mic").hidden = !c.voice;
+  $("links").textContent = `WhatsApp ${c.whatsapp ? "connected" : "not connected"}. Voice ${c.voice ? "connected" : "not connected"}. ${c.model ? "AI model on." : "Scripted answers only, no AI model."}`;
+  fill("tasks", [...data.tasks].sort((a, b) => (b.type === "urgent") - (a.type === "urgent")).map((t) => { const l = item(t.title, [t.detail, t.customer && phone(t.customer)].filter(Boolean).join(" · "), btn("Done", () => act("done", { id: t.id }))); if (t.type === "urgent") l.className = "urgent"; return l; }), "Nothing waiting.");
+  fill("bookings", data.bookings.map((b) => item(`${day(b.date)}, ${at(b.time)}: ${b.name}`, [b.offer, b.who, b.customer && phone(b.customer)].filter(Boolean).join(" · "), btn("Cancel", () => confirm(`Cancel ${b.name}?`) && act("cancel", { id: b.id }, "Cancelled. Let them know if they weren't told.")))), "No bookings yet.");
+  fill("blocks", data.blocks.map((b) => item(`${day(b.date)}, ${b.from} to ${b.to}`, b.who || "Everyone", btn("Remove", () => act("unblock", { id: b.id })))), "No blocked time.");
+  fill("people", data.conversations.map((p) => item(`${p.name || phone(p.id)}${p.paused ? " (you're replying)" : ""}`, p.last.slice(0, 90), btn("Open", () => { chat = p.id; show(); $("open").scrollIntoView({ block: "nearest" }); }))), "No conversations yet.");
+  const sel = (f, l) => { const s = document.querySelector(f); if (s.length !== l.length) s.replaceChildren(...l.map(([v, t]) => el("option", { value: v, textContent: t }))); };
+  sel("#add select", data.offers.map((o) => [o, o])); sel("#block select", [["", "Everyone"], ...data.who.map((w) => [w, w])]); $("whoBox").hidden = !data.who.length;
+  if (chat) await show();
+}
+async function show() {
+  const p = data.conversations.find((x) => x.id === chat); $("open").hidden = !p; if (!p) return chat = "";
+  $("who").textContent = p.name ? `${p.name}, ${phone(p.id)}` : phone(p.id); $("reply").hidden = p.channel !== "whatsapp";
+  $("pause").textContent = p.paused ? "Let the agent answer again" : "Answer them yourself"; $("pause").onclick = () => act("pause", { customer: p.id, on: !p.paused });
+  const list = await (await ask("chat?customer=" + encodeURIComponent(p.id))).json(), box = $("chat"), low = box.scrollHeight - box.scrollTop - box.clientHeight < 40 || !box.childElementCount;
+  box.replaceChildren(...list.map((m) => el("div", { className: "m" + (m.role === "user" ? "" : " out"), textContent: m.text }))); if (low) box.scrollTop = box.scrollHeight;
+}
+$("forget").onclick = () => confirm("Delete this customer's messages, bookings and tasks? This can't be undone.") && act("forget", { customer: chat }, "Deleted.");
+const form = (id, path, then) => $(id).onsubmit = async (e) => { e.preventDefault(); if (await act(path, { ...Object.fromEntries(new FormData(e.target)), customer: chat }, then)) e.target.reset(); };
+form("add", "book", "Booked."); form("block", "block", "Blocked."); form("reply", "reply");
+const line = (t, out) => { const m = el("div", { className: "m" + (out ? " out" : ""), textContent: t }); $("test").append(m); $("test").scrollTop = 1e9; return m; };
+async function say(text, aloud) { line(text); const w = line("…", true); try { const r = await (await ask("test", { text })).json(); w.textContent = r.reply || "(no reply)"; if (aloud && r.reply) { const u = URL.createObjectURL(await (await ask("speak", { text: r.reply })).blob()), a = new Audio(u); a.onended = () => URL.revokeObjectURL(u); await a.play(); } load(); } catch (e) { w.textContent = e.message; } }
+$("try").onsubmit = (e) => { e.preventDefault(); const t = e.target.text.value.trim(); if (t) { e.target.reset(); say(t); } };
+let rec; $("mic").onclick = async () => { if (rec) return rec.stop(); try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = []; rec = new MediaRecorder(s); rec.ondataavailable = (e) => parts.push(e.data); rec.onstop = async () => { rec = null; s.getTracks().forEach((t) => t.stop()); $("mic").textContent = "Speak"; try { const { text } = await (await ask("listen", new Blob(parts), true)).json(); text ? say(text, true) : note("I didn't hear anything. Try again."); } catch (e) { note(e.message); } }; rec.start(); $("mic").textContent = "Stop and send"; } catch { note("The microphone isn't available. Allow it in the browser, and open this page over https or on this computer."); } };
+load().catch((e) => note(e.message)); setInterval(() => document.hidden || load().catch(() => {}), 5000);
+</script></html>

@@ -1,6 +1,9 @@
 # Marlowbell
 
 - `demo/` is the sales demo: voice call, WhatsApp-style chat, team desk, follow-ups, numbers, value calculator and set-up page.
+- `agent/` is the real agent: WhatsApp, saved bookings and the staff desk. Start with [agent/README.md](agent/README.md).
+- `voice/` gives it ears, a voice and a phone line.
+- `train/` turns an open model into our own. See [train/README.md](train/README.md).
 - `site/` is the landing page for clinics.
 - `PLAYBOOK.md` covers what we sell, the demo script, pricing, the build plan and the rules to check.
 
@@ -21,5 +24,6 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 ## Test
 
     node tests/engine.test.mjs
+    node --no-warnings tests/agent.test.mjs
 
 The website's enquiry form can't send yet. Fill in `CONTACT` near the bottom of `site/index.html` first.

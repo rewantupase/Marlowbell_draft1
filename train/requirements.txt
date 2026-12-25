@@ -1,0 +1,8 @@
+torch>=2.6
+transformers>=5.27,<6
+trl>=1.20,<2
+peft>=0.22
+datasets>=5.2
+accelerate
+gguf
+sentencepiece

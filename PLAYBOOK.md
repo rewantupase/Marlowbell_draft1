@@ -14,13 +14,15 @@ One engine runs every industry. Only the business details change.
 
 | Tool | Clinic | Coaching institute | School or college | In the demo today |
 |---|---|---|---|---|
-| Voice agent | Books, moves and cancels visits | Answers courses and fees, books counselling | Answers admissions, books campus visits | Works in the browser, English and Hindi. No phone number yet |
-| WhatsApp agent | Same, by chat | Same, by chat | Same, by chat | Works in a simulated chat. Not on WhatsApp yet |
+| Voice agent | Books, moves and cancels visits | Answers courses and fees, books counselling | Answers admissions, books campus visits | Works in the browser, English and Hindi |
+| WhatsApp agent | Same, by chat | Same, by chat | Same, by chat | Works in a simulated chat |
 | Hand-over to a person | Pain and urgent cases first, with 112 advice | High-interest students, complaints | Complaints, safety concerns | Works |
 | Follow-ups | Reminder the day before, message the day after | Days 1, 3, 7 and 14 | Days 1, 3, 7 and 14 | Messages are written and planned. Nothing is sent |
 | Old enquiries | Patients due for a return visit | Enquired, met, or stopped replying | Same | Writes a message for each pasted name |
 | Numbers | Enquiries to visits | Enquiries to admissions | Enquiries to admissions | Sample month |
 | Value calculator | Yes | Yes | Yes | Works with the owner's figures |
+
+The real versions are in `agent/` and `voice/`. They need a WhatsApp Business number and a phone provider before a customer can reach them. [agent/README.md](agent/README.md) lists what is tested and what isn't.
 
 ### Later tools, once a customer asks
 
@@ -85,23 +87,44 @@ Charge a set-up fee, a monthly price with a fixed allowance of minutes and messa
 
 ## Building the real one
 
-| Step | What | Done when |
+| Step | What | Status |
 |---|---|---|
-| 1 | Server with the same actions as `demo/engine.js`, a database and logins per business | A booking made by the agent survives a restart |
-| 2 | WhatsApp Business number and approved message templates | A real message gets a real reply |
-| 3 | Google Calendar, or the customer's diary | No double bookings in a week of testing |
-| 4 | Team desk on a phone, with an alert for urgent cases | The front desk sees an urgent case within a minute |
-| 5 | Phone number, speech in, speech out | 20 test calls in Hindi and English on a noisy line |
-| 6 | Real numbers page | It matches a hand count for one week |
+| 1 | Server with saved bookings, private to each customer | Built and tested |
+| 2 | WhatsApp agent: text, buttons, voice notes, reminders | Built, tested against a stand-in for Meta. Needs a real number |
+| 3 | Diary | Its own diary works, with breaks, holidays and blocked time. Google Calendar is not connected |
+| 4 | Staff desk | Built. It has no phone alert for urgent cases yet, so someone must keep it open |
+| 5 | Phone agent | Built, tested with simulated calls. Needs a phone provider and a GPU |
+| 6 | Real numbers page | Not started |
 
-Do WhatsApp before voice. It costs less, mistakes are easier to spot, and the pilot can start sooner. Use the voice demo to win the meeting.
+Do WhatsApp before voice. It costs less, mistakes are easier to spot, and the pilot can start sooner. Before the first clinic goes live, add the urgent-case alert.
+
+## Our own model
+
+We don't train a model from nothing: that takes a research team and a very large budget. We take an open model, teach it our work, and keep the result. The base model stays under its open licence. The training data, the tuned model and the checks around it are ours, and it runs on our server, so no AI company sees customers' messages.
+
+| Part | Open model we use | Licence |
+|---|---|---|
+| Thinking | Qwen3.5 4B, then tuned by us | Apache 2.0 |
+| Hearing | Whisper large-v3 turbo | MIT |
+| Speaking | Kokoro 82M, English and Hindi | Apache 2.0 |
+
+All three allow commercial use. Keep their licence notices with the product. **Don't swap in just any free voice.** The Hindi Piper voices "priyamvada" and "pratham" are marked non-commercial, so we can't sell with them.
+
+**Stages**
+
+1. **Now:** use the open model as it is, with our checks. `train/` already makes practice conversations from made-up businesses.
+2. **First GPU:** run the tuning in `train/`, and use the tuned model only if it beats the original in `train/test_model.mjs`.
+3. **After the first pilots:** add real conversations. Get written permission from the business and notice to its customers, remove names and numbers, and have a person correct each one. This data is what competitors can't copy.
+4. **Later:** record a voice actor, with a contract that covers AI use, for a Marlowbell voice.
+
+Don't train on another AI company's answers. Most of their terms forbid using them to build a competing model.
 
 ## Rules to check in India
 
 This is a starting list, not legal advice. Have a lawyer review the first contract.
 
 - **Privacy law (DPDP).** The Rules were notified in November 2025, and [most duties are reported to apply from May 2027](https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025). Anyone under 18 counts as a child, which covers most coaching students. Plan for a parent's consent. The exemptions for schools and clinics have conditions.
-- **Outgoing calls.** Promotional calls must use 140-series numbers and respect the do-not-disturb list. TRAI opened the 1601 series for service calls to [more sectors, including hospitals, in November 2026](https://www.businessworld.in/article/trai-expands-1601-series-calling-framework-to-retail-ecommerce-healthcare-sectors-635584), for large companies. We found no confirmation for coaching or schools. Ask the phone provider in writing. Start with **incoming** calls only.
+- **Outgoing calls.** Start with **incoming** calls only. Promotional calls must use 140-series numbers and respect the do-not-disturb list. [TRAI's direction of 27 November 2026](https://www.trai.gov.in/sites/default/files/2026-11/Direction_27112026.pdf) extends the 1601 series for service calls to hospitals, diagnostic labs and other listed sectors, but only for companies with a turnover of ₹500 crore or more. Small clinics don't qualify, and coaching institutes and schools aren't on the list. 1601 can't be used for promotion. Ask the phone provider in writing what a small business may use.
 - **WhatsApp.** Meta [bars general-purpose chatbots](https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform) but reports say customer-service bots are still allowed. Keep the agent to the business's own topics. Message only people who agreed to it.
 - **Medical limits.** No diagnosis and no medicine advice. Urgent cases go to a person.
 - **Recording.** Tell callers at the start if calls are recorded, and agree how long recordings are kept.
@@ -118,5 +141,5 @@ This is a starting list, not legal advice. Have a lawyer review the first contra
 
 1. Pick one industry and one city. Clinics are the better start: bookings show results within days, while admissions take months.
 2. Show the demo to five owners you can reach through someone you know. Write down every question it couldn't answer.
-3. Build steps 1 to 4 for the first one who says yes.
+3. Apply for a WhatsApp Business number now, because Meta checks the business first. Connect it for the first one who says yes.
 4. Run the pilot and use its numbers, with permission, in the next pitch.

@@ -72,3 +72,8 @@ test("sample figures add up and briefing names no undefined", () => {
   for (const p in PACKS) for (const c of ["call", "chat"]) assert.doesNotMatch(Marlow.briefing(desk(p), c), /undefined|NaN/);
 });
 test("savings", () => { const s = Marlow.savings({ enquiries: 60, missed: 12, book: 50, come: 50, value: 1000, minutes: 5, handled: 60, wage: 120, price: 9000 }); assert.equal(Math.round(s.income), 13000); assert.equal(s.cover, 18); assert.equal(Math.round(s.hours), 13); });
+
+test("Hindi and Hinglish clock times", () => {
+  for (const [a, b] of [["साढ़े दस बजे", "10:30 बजे"], ["सुबह सवा ग्यारह बजे", "सुबह 11:15 बजे"], ["पौने एक बजे", "12:45 बजे"], ["ढाई बजे", "2:30 बजे"], ["kal saade char baje", "kal 4:30 baje"], ["तीन बजे", "3 बजे"], ["10 बजे", "10 बजे"], ["एक अपॉइंटमेंट", "एक अपॉइंटमेंट"]]) assert.equal(Marlow.hindiTimes(a), b);
+  const d = desk("clinic", "hi"); d.pack.close = 21; d.talk("मंगलवार को त्वचा के डॉक्टर को दिखाना है"); const t = d.freeTimes("2026-12-29", 30, undefined, "Dr. Rao").find((m) => m >= 1080); d.talk(Marlow.clock(t, true), "आशा"); assert.equal(d.state.bookings[0]?.time, t);
+});

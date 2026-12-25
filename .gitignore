@@ -1,0 +1,10 @@
+agent/.env
+agent/business.json
+agent/data/
+voice/models/
+train/data/
+train/out/
+*.gguf
+__pycache__/
+.venv/
+node_modules/

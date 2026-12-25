@@ -1,0 +1,15 @@
+{
+  "name": "Your Clinic", "city": "Pune", "kind": "visits", "lang": "en",
+  "person": "patient", "people": "patients", "staff": "front desk", "unit": "visit", "unitHi": "अपॉइंटमेंट",
+  "open": 10, "close": 19, "satClose": 14,
+  "breaks": [{ "days": [1, 2, 3, 4, 5, 6], "from": "13:00", "to": "14:00" }],
+  "holidays": ["2027-01-26"],
+  "offers": [
+    "General consultation | Dr. A | 30 | 500 | general, fever, cough, checkup, bukhar, बुखार",
+    "Skin consultation | Dr. B | 30 | 700 | skin, acne, rash, twacha, त्वचा"
+  ],
+  "faqs": [
+    "parking, पार्किंग | Yes, there is parking behind the building. | हाँ, बिल्डिंग के पीछे पार्किंग है।"
+  ],
+  "reminderTemplate": { "name": "visit_reminder", "language": "en" }
+}
