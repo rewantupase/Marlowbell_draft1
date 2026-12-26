@@ -28,7 +28,7 @@ Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and
 
 ## The look
 
-`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Red Hat fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
+`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, in royal purple and near-black with a little gold (red is only for things that need action now), with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Red Hat fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
 
 ## Student app for coaching and schools
 
