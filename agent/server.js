@@ -13,6 +13,9 @@ const PORT = +(env.PORT || 8080), HOST = env.HOST || "127.0.0.1";
 const log = (what, d = {}) => console.log(JSON.stringify({ at: new Date().toISOString(), what, ...d })); // never logs what customers wrote
 const stop = (why) => { console.error(why); process.exit(1); };
 
+// The look the staff desk shares with the demo, and nothing else from that folder
+const LOOK = { "/style.css": "text/css; charset=utf-8", "/calendar.js": "text/javascript; charset=utf-8", "/glass.js": "text/javascript; charset=utf-8", "/backdrop.webp": "image/webp" };
+for (const f of ["display", "text"]) for (const x of ["latin", "latin-ext"]) LOOK[`/fonts/red-hat-${f}-${x}-wght-normal.woff2`] = "font/woff2";
 const pack = env.BUSINESS_FILE ? JSON.parse(readFileSync(resolve(env.BUSINESS_FILE), "utf8")) : { ...globalThis.PACKS.clinic, lang: "en" };
 for (const k of ["name", "city", "kind", "offers", "faqs", "open", "close", "satClose", "person", "people", "staff", "unit", "unitHi"]) if (pack[k] === undefined) stop(`The business file is missing "${k}".`);
 for (const k of ["offers", "faqs"]) if (Array.isArray(pack[k])) pack[k] = pack[k].join("\n");
@@ -101,8 +104,8 @@ createServer(async (req, res) => {
     // everything below is for staff
     const [, given = ""] = Buffer.from((req.headers.authorization || "").replace(/^Basic /, ""), "base64").toString().match(/^[^:]*:([\s\S]*)$/) || [];
     if (!same(given, env.STAFF_PASSWORD)) { await new Promise((f) => setTimeout(f, 300)); return send(401, "Staff only", "text/plain", { "www-authenticate": 'Basic realm="Staff desk"' }); }
-    if (path === "/" && req.method === "GET") return send(200, readFileSync(`${here}/desk.html`), "text/html; charset=utf-8", { "content-security-policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'" });
-    if (["/style.css", "/calendar.js"].includes(path)) return send(200, readFileSync(`${here}/../demo${path}`), path.endsWith("css") ? "text/css; charset=utf-8" : "text/javascript; charset=utf-8");
+    if (path === "/" && req.method === "GET") return send(200, readFileSync(`${here}/desk.html`), "text/html; charset=utf-8", { "content-security-policy": "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'" });
+    if (LOOK[path]) return send(200, readFileSync(`${here}/../demo${path}`), LOOK[path]);
     if (path === "/desk/data") { const d = agent.deskFor("staff"), s = store.state; return send(200, { business: pack.name, unit: pack.unit, who: [...new Set(d.offers.map((o) => pack.kind === "visits" ? o.who : "").filter(Boolean))], visits: pack.kind === "visits", person: pack.person, offers: d.offers.map((o) => ({ name: o.name, who: pack.kind === "visits" ? o.who : "" })), open: pack.open, close: pack.close, satClose: pack.satClose, breaks: pack.breaks || [], holidays: pack.holidays || [], today: d.key(new Date()), connected: { model: !!model, whatsapp: !!wa, voice: !!VOICE }, tasks: s.tasks.filter((t) => !t.done).reverse(), bookings: s.bookings.filter((b) => b.date >= d.key(new Date())).sort((a, b) => a.date.localeCompare(b.date) || a.time - b.time), blocks: s.blocks.filter((b) => b.date >= d.key(new Date())), conversations: store.conversations() }); }
     if (path === "/desk/chat") return send(200, store.history(url.searchParams.get("customer") || "", 200));
     if (req.method === "POST" && path.startsWith("/desk/")) {

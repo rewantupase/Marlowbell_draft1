@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Marlowbell demo kit</title>
-<meta name="claude:search" content="Sales demo for Marlowbell, an automated front desk for clinics, coaching institutes and schools. The presenter holds a live voice call or WhatsApp-style chat with the agent in English or Hindi, and watches bookings land in the day's diary, with one coloured column per doctor, beside the team's to-do list. Also has follow-ups, sample numbers, a savings calculator and a setup page. Looks like clinic software: white panels, a side menu, burgundy accents.">
+<meta name="claude:search" content="Sales demo for Marlowbell, an automated front desk for clinics, coaching institutes and schools. The presenter holds a live voice call or WhatsApp-style chat with the agent in English or Hindi, and watches bookings land in the day's diary, with one coloured column per doctor, beside the team's to-do list. Also has follow-ups, sample numbers, a savings calculator and a setup page. Frosted glass panels over a soft 3D scene, black feature cards and burgundy accents.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,7 +44,7 @@
     </div>
     <div class="rail">
       <div class="panel"><h2 id="cardtitle"></h2><dl id="caught"></dl></div>
-      <div class="panel grow"><div class="h"><h2>To do</h2><button id="wipe" type="button">Clear</button></div><div id="tasks" aria-live="polite"></div></div>
+      <div class="panel grow dark"><div class="h"><h2>To do</h2><button id="wipe" type="button">Clear</button></div><div id="tasks" aria-live="polite"></div></div>
       <div class="panel"><h2>What the agent did</h2><ol id="log"></ol></div>
     </div>
   </div>
@@ -64,7 +64,7 @@
 <section id="view-numbers" hidden>
   <h1 id="numtitle"></h1>
   <p class="intro">Sample month, invented for this demo. The real dashboard fills from the business's own calls and messages.</p>
-  <div class="funnel panel" id="funnel"></div>
+  <div class="funnel panel dark" id="funnel"></div>
   <div class="half"><div><h2>When enquiries arrive</h2><div class="hours" id="hours" role="img"></div><p id="hourtext"></p></div>
   <div><h2>Ask your numbers</h2><div id="asks" class="chips"></div><p id="asked" class="answer" role="status"></p></div></div>
   <div class="panel"><h2>By channel</h2><div id="channels"></div></div>
@@ -83,6 +83,7 @@
   <form id="setup" class="setup"></form>
 </section>
 </main>
+<script src="glass.js"></script>
 <script src="packs.js"></script>
 <script src="engine.js"></script>
 <script src="calendar.js"></script>

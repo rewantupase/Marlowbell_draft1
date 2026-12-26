@@ -199,7 +199,7 @@ function drawCalc() {
     $("result").replaceChildren(
       el("div", {}, "Lost to missed enquiries each month, about", el("span", { className: "big", textContent: rupees(r.income) }), `${one(r.missed)} missed, ${one(r.booked)} would have booked, ${one(r.won)} would have ${v ? "come in" : "joined"}.`),
       el("div", {}, "Staff time on enquiries it could take", el("span", { className: "mid", textContent: `${one(r.hours)} hours a month` }), `Worth about ${rupees(r.wages)}.`),
-      r.cover ? el("div", {}, "To cover our price you need", el("span", { className: "mid", textContent: `${num(r.cover)} extra ${v ? "visit" : "admission"}${r.cover > 1 ? "s" : ""} booked a month` }), v && Number(vals.come) < 100 ? "Allows for the ones who don't come in." : "") : null,
+      r.cover ? el("div", {}, "To cover our price you need", el("span", { className: "mid", textContent: `${num(r.cover)} extra ${v ? "visit" : "admission"}${r.cover > 1 ? "s" : ""} booked a month` }), v && Number(vals.come) < 100 ? "Allows for the ones who don't come in." : "") : "",
       el("small", { textContent: "An estimate of income, not profit, from the figures on this page. Not a promise. The pilot measures the real ones." })); };
   $("calc").onsubmit = (e) => e.preventDefault(); show();
 }
@@ -219,7 +219,7 @@ function drawSetup() {
 
 /* ---- pages ---- */
 const VIEWS = ["live", "followups", "numbers", "value", "setup"];
-function route() { const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "live"; for (const x of VIEWS) $("view-" + x).hidden = x !== v; for (const a of document.querySelectorAll("nav a")) a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (v !== "live" && calling) endCall(); scrollTo(0, 0); }
+function route() { const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "live"; for (const x of VIEWS) $("view-" + x).hidden = x !== v; for (const a of document.querySelectorAll("nav a")) a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (v !== "live" && calling) endCall(); if (innerWidth <= 940) scrollTo(0, 0); }
 addEventListener("hashchange", route);
 build(); drawCalc(); drawSetup(); brainLabel(); route();
 

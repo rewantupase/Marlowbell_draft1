@@ -2,13 +2,13 @@
 <link rel="stylesheet" href="/style.css">
 <style>
 nav button{width:100%}.links{font-size:13px;color:var(--soft);padding:16px 12px 0}.links p:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9afb3;margin-right:8px}.links p.on:before{background:#1b8a5a}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.work .rail{grid-column:auto;grid-template-columns:minmax(0,1fr)}.work .panel.dia{padding:0;overflow:hidden}.calbox{height:calc(100vh - 150px);min-height:420px}#tasks{max-height:calc(100vh - 150px)}
-.chatview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}#people{padding:6px;max-height:calc(100vh - 100px);overflow-y:auto}#people button{display:block;width:100%;text-align:left;border:0;padding:10px 12px;line-height:1.35}#people b{display:block;font-weight:600}#people small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#people [aria-current]{background:var(--tint)}
-.thread{padding:0;overflow:hidden}.thread .calbar button{min-height:36px}.thread .talk{height:calc(100vh - 250px);min-height:300px;background:var(--ground)}.thread .m{background:#fff;max-width:min(86%,520px);box-shadow:0 1px 1px #0001}.thread .m.out{background:var(--tint)}.thread form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.thread form button{flex:none}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.work .rail{grid-column:auto;grid-template-columns:minmax(0,1fr)}.work .panel.dia{padding:0;overflow:hidden}.calbox{height:calc(100dvh - 214px);min-height:420px}#tasks{max-height:calc(100dvh - 214px)}
+.chatview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}#people{padding:6px;max-height:calc(100dvh - 160px);overflow-y:auto}#people button{display:block;width:100%;text-align:left;border:0;padding:10px 12px;line-height:1.35}#people b{display:block;font-weight:600}#people small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#people [aria-current]{background:var(--tint)}
+.thread{padding:0;overflow:hidden}.thread .calbar button{min-height:36px}.thread .talk{border-radius:0;height:calc(100dvh - 300px);min-height:300px;background:#1c101608}.thread .m{background:#fff;max-width:min(86%,520px);box-shadow:0 1px 1px #0001}.thread .m.out{background:var(--tint)}.thread form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.thread form button{flex:none}
 .try1{max-width:640px}.try1 .intro{margin:6px 0 14px}
-dialog{border:0;border-radius:16px;padding:22px;width:min(460px,calc(100vw - 24px));box-shadow:0 20px 60px #0004}dialog::backdrop{background:#1f1a1d73}dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog h2{font-size:19px;grid-column:1/-1}dialog label{font-weight:500;font-size:14px}dialog input,dialog select{display:block;margin-top:4px;font-weight:400}dialog .full{grid-column:1/-1}dialog .end{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog .bad{grid-column:1/-1;color:#96101f}.end .left{margin-right:auto;color:#96101f}
+dialog{width:min(480px,calc(100vw - 24px))}dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog h2{font-size:19px;grid-column:1/-1}dialog label{font-weight:500;font-size:14px}dialog input,dialog select{display:block;margin-top:4px;font-weight:400}dialog .full{grid-column:1/-1}dialog .end{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog .bad{grid-column:1/-1;color:#96101f}.end .left{margin-right:auto;color:#96101f}
 #note{position:fixed;inset:auto 16px 16px auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:min(420px,calc(100vw - 32px));z-index:9}
-@media(max-width:940px){nav button{width:auto}.links{display:flex;flex-wrap:wrap;gap:2px 14px;padding:4px 4px 0}.work,.chatview{grid-template-columns:minmax(0,1fr)}.work .rail{order:-1}.calbox{height:460px}#tasks{max-height:260px}#people{max-height:230px}.thread .talk{height:380px}}
+@media(max-width:940px){nav button{width:auto}.links{display:flex;flex-wrap:wrap;gap:2px 14px;padding:4px 4px 0}.work,.chatview{grid-template-columns:minmax(0,1fr)}.work .rail{order:-1}.calbox{height:460px}#tasks{max-height:260px}#people{max-height:230px}.thread .talk{border-radius:0;height:380px}}
 </style>
 <header>
   <a class="logo" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
@@ -24,7 +24,7 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(460px,calc(100vw - 24p
   <div class="top"><h1 id="name">Staff desk</h1><button id="off">Block time</button><button id="new" class="go">New booking</button></div>
   <div class="work">
     <div class="panel dia"><div class="calbar"><h2 id="caltitle"></h2><div class="step"><button id="back" aria-label="Earlier">‹</button><button id="today">Today</button><button id="next" aria-label="Later">›</button></div><div class="seg" id="span" role="group" aria-label="Diary view"><button data-w="day">Day</button><button data-w="week">Week</button></div></div><div class="calbox" id="calendar" tabindex="0" aria-label="Diary"></div></div>
-    <div class="rail"><div class="panel"><h2>To do</h2><div id="tasks" aria-live="polite"></div></div></div>
+    <div class="rail"><div class="panel dark"><h2>To do</h2><div id="tasks" aria-live="polite"></div></div></div>
   </div>
 </section>
 <section id="v-chats" hidden>
@@ -41,6 +41,7 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(460px,calc(100vw - 24p
 <dialog id="d-block"><form id="block"><h2>Block time</h2><label class="full">Date<input name="date" type="date" required></label><label>From<input name="from" type="time" required></label><label>To<input name="to" type="time" required></label><label class="full" id="whoBox">Who<select name="who"></select></label><p class="bad" role="alert" hidden></p><div class="end"><button type="button" data-close>Close</button><button class="go">Block</button></div></form></dialog>
 <dialog id="d-item"><form id="item"><h2></h2><p class="full"></p><div class="end"><button type="button" class="left" id="drop"></button><button type="button" data-close>Close</button><button type="button" class="go" id="seeChat">See conversation</button></div></form></dialog>
 <div id="note" role="status" hidden></div>
+<script src="/glass.js"></script>
 <script src="/calendar.js"></script>
 <script>
 const $ = (i) => document.getElementById(i), el = (t, d = {}, ...k) => { const e = Object.assign(document.createElement(t), d); e.append(...k); return e; };

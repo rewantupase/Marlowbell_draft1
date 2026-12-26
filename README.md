@@ -26,6 +26,10 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 
 Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and share the same sample data, kept in the browser. `gym-core.js` holds the rules and `gym.js` draws the screens. It is a demo: a real one needs a server, member logins and online payment.
 
+## The look
+
+`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Red Hat fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
+
 ## Student app for coaching and schools
 
 Open `demo/campus.html` and switch between Coaching and School at the top. Staff use the dashboard for attendance, tests, classwork, fees and admissions. The phone beside it shows the student's app or the parent's. `campus-core.js` holds the rules and `campus.js` draws the screens. Like the gym app it is a demo that keeps its data in the browser.
