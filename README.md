@@ -26,9 +26,13 @@ There it uses the scripted version. The copy on claude.ai can also use Claude, a
 
 Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and share the same sample data, kept in the browser. `gym-core.js` holds the rules and `gym.js` draws the screens. It is a demo: a real one needs a server, member logins and online payment.
 
+## Website
+
+Open `site/index.html`. Put your WhatsApp number or email in `CONTACT` near the bottom of that file, or the contact form can't send. The pictures in `site/img` are 3D renders made by `site/render.py` with Blender's Python package: `pip install bpy==5.3.1`, then for example `python site/render.py hero out.png 1500 1500 110`. The scenes are hero, wide, wall, dark, clinic, study and gym. Gloock and Hanken Grotesk are in `site/fonts` under the SIL Open Font License.
+
 ## The look
 
-`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, in royal purple and near-black with a little gold (red is only for things that need action now), with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Red Hat fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
+`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, in warm stone and black with a little brass (red is only for things that need action now), with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Hanken Grotesk and Gloock fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
 
 ## Student app for coaching and schools
 

@@ -176,7 +176,7 @@ function drawNumbers() {
   $("funnel").replaceChildren(...p.stages.map((s, i) => { const bar = el("i"); bar.style.width = `calc((100% - 95px) * ${sum[i] / sum[0]})`; return el("div", {}, s, el("span", {}, bar, el("span", { className: "big", textContent: num(sum[i]) }))); }));
   const out = (i) => { const h = (8 + i * 2) % 24; return h < p.open || h >= p.close; }, late = SHARE.reduce((a, x, i) => a + (out(i) ? x : 0), 0);
   $("hours").replaceChildren(...SHARE.map((x, i) => { const b = el("i"); b.style.height = `${x / 17 * 82}%`; return el("div", { className: out(i) ? "out" : "" }, b, `${((8 + i * 2 + 11) % 12) + 1}${(8 + i * 2) % 24 < 12 ? "a" : "p"}`); }));
-  $("hourtext").textContent = `About ${late}% arrive while you're closed, shown in purple.`; $("hours").setAttribute("aria-label", $("hourtext").textContent);
+  $("hourtext").textContent = `About ${late}% arrive while you're closed, shown in brass.`; $("hours").setAttribute("aria-label", $("hourtext").textContent);
   const by = (f) => rows.map(([n, r]) => [n, f(r)]).sort((a, b) => b[1] - a[1]), drops = [1, 2, 3].map((i) => [p.stages[i - 1], p.stages[i], sum[i - 1] - sum[i]]).sort((a, b) => b[2] - a[2])[0];
   const best = by((r) => r[3] / r[0]), most = by((r) => r[3]), qs = [
     ["Which channel brings the most?", `${most[0][0]}, with ${num(most[0][1])} ${p.stages[3].toLowerCase()}. ${most[1][0]} follows with ${num(most[1][1])}.`],
