@@ -28,11 +28,13 @@ Open `demo/gym.html`. The owner's desk and a member's phone sit side by side and
 
 ## Website
 
-Open `site/index.html`. Put your WhatsApp number or email in `CONTACT` near the bottom of that file, or the contact form can't send. The pictures in `site/img` are 3D renders made by `site/render.py` with Blender's Python package: `pip install bpy==5.3.1`, then for example `python site/render.py hero out.png 1500 1500 110`. The scenes are hero, wide, wall, dark, clinic, study and gym. Gloock and Hanken Grotesk are in `site/fonts` under the SIL Open Font License.
+Open `site/index.html`. Put your WhatsApp number or email in `CONTACT` at the top of `site/chat.js`, or the contact form can't send. `chat.js` is the sample chat and `motion.js` is everything that moves: the lake, the river of stars, the bell coming apart, the rain, the sideways gallery, the pointer and the page changes. Motion switches off for people whose device asks for that.
+
+The pictures in `site/img` are 3D renders made by `site/render.py` with Blender's Python package: `pip install bpy==5.3.1`, then for example `python site/render.py wide out.png 2000 1000 110`. The scenes are back and front (the lake and the bell on its rock), wide (the rainy street), wall, clinic, study, gym and hero. `python site/render.py parts outdir 760 950 60 0 39` makes the 40 frames of the bell coming apart. Pictures named `app-` and `phone-` are screenshots of the demos, so take new ones when a demo changes. Gloock and Hanken Grotesk are in `site/fonts` under the SIL Open Font License.
 
 ## The look
 
-`demo/style.css` styles every screen, the staff desk included: one frosted glass window over `demo/backdrop.webp`, in warm stone and black with a little brass (red is only for things that need action now), with black feature cards (add the class `dark` to a panel). `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Hanken Grotesk and Gloock fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
+`demo/style.css` holds the layout of every screen, the staff desk included, and `demo/night.css` gives it the matte black colours over `demo/backdrop.webp`. Red is only for things that need action now. `demo/wa.css` makes chats look like WhatsApp on a phone in dark mode. The website has its own copy, `site/wa.css`, so change both. `demo/glass.js` adds the pointer light, the opening motion and the initials badges. The Hanken Grotesk and Gloock fonts are in `demo/fonts` under the SIL Open Font License. Motion and see-through panels switch off for people whose device asks for that.
 
 ## Student app for coaching and schools
 
@@ -49,4 +51,4 @@ Open `demo/campus.html` and switch between Coaching and School at the top. Staff
     node tests/gym.test.mjs
     node tests/campus.test.mjs
 
-The website's enquiry form can't send yet. Fill in `CONTACT` near the bottom of `site/index.html` first.
+The website's enquiry form can't send yet. Fill in `CONTACT` at the top of `site/chat.js` first.

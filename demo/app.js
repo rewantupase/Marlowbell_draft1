@@ -20,23 +20,25 @@ let calling = false, began = 0, rec = null, micDead = false;
 /* ---- conversation ---- */
 const mood = (m) => { $("phone").classList.toggle("speaking", m === "speaking"); $("phone").classList.toggle("listening", m === "listening"); if (channel === "call") $("status").textContent = !calling ? "Ready" : { speaking: "Speaking", listening: "Listening", thinking: "Checking" }[m] || "On the call"; };
 function bubble(text, me, extra = "") {
+  if (!me) for (const x of $("talk").querySelectorAll(".me")) x.classList.add("read");
   const d = el("div", { className: `m ${me ? "me" : ""} ${extra}` }, el("span", { textContent: text }), el("time", { textContent: clock(new Date().getHours() * 60 + new Date().getMinutes()) }));
   $("talk").append(d); $("talk").scrollTop = $("talk").scrollHeight; return d;
 }
 const setText = (d, t) => { d.firstChild.textContent = t; $("talk").scrollTop = $("talk").scrollHeight; };
-function options(list) { $("opts").replaceChildren(...list.map((o) => el("button", { type: "button", textContent: o, onclick: () => say(o) }))); $("opts").scrollLeft = 0; }
+const OPTS = $("opts");   // sits under the last message on WhatsApp, and under the whole conversation on a call
+function options(list) { if (channel === "chat") $("talk").append(OPTS); else $("write").before(OPTS); OPTS.className = "opts" + (list.length > 3 ? " two" : ""); OPTS.replaceChildren(...list.map((o) => el("button", { type: "button", textContent: o, onclick: () => say(o) }))); OPTS.scrollLeft = 0; $("talk").scrollTop = $("talk").scrollHeight; }
 const greeting = () => { const p = desk.pack; return L(`Hello, this is the automated ${p.staff} at ${p.name}. How can I help?`, `नमस्ते, मैं ${p.name} की ऑटोमेटेड असिस्टेंट हूँ। मैं आपकी कैसे मदद कर सकती हूँ?`); };
 
 function reset() { // new conversation, same desk
   turn++; stop?.abort(); quiet(); calling = false; history = [];
   desk.lang = lang; desk.newConversation();
   $("talk").replaceChildren(); options([]);
-  $("phone").classList.toggle("chat", channel === "chat"); $("who").textContent = desk.pack.name;
+  $("phone").classList.toggle("chat", channel === "chat"); $("phone").classList.toggle("wa", channel === "chat"); $("who").textContent = $("wa-who").textContent = desk.pack.name; $("wa-state").textContent = "online";
   $("dial").textContent = "Start call"; $("dial").className = ""; $("mic").disabled = true;
   $("msg").placeholder = channel === "call" ? "Or type what the caller says" : "Message";
   if (channel === "chat") { $("status").textContent = "Automated front desk"; opening(); } else { mood(); $("talk").append(el("p", { textContent: L("Start the call, then speak or type.", "कॉल शुरू करें, फिर बोलें या लिखें।"), style: "text-align:center;opacity:.8" })); }
 }
-function opening() { $("talk").replaceChildren(); const g = greeting(); history = [{ role: "assistant", content: g }]; bubble(g); return g; }
+function opening() { $("talk").replaceChildren(...(channel === "chat" ? [el("p", { className: "day", textContent: L("Today", "आज") })] : [])); const g = greeting(); history = [{ role: "assistant", content: g }]; bubble(g); return g; }
 async function startCall() { calling = true; began = Date.now(); $("dial").textContent = "End call"; $("dial").className = "end"; const g = opening(), mine = ++turn; await speak(g, mine); listen(mine); }
 function endCall() { const s = Math.round((Date.now() - began) / 1000); turn++; stop?.abort(); quiet(); calling = false; $("dial").textContent = "Start call"; $("dial").className = ""; $("mic").disabled = true; options([]); mood(); $("status").textContent = `Call ended, ${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; desk.state.log.push({ text: "Call ended. Summary left on the desk", at: new Date() }); draw(); }
 
@@ -61,8 +63,9 @@ async function say(text) {
   if (channel === "call" && !calling) { calling = true; began = Date.now(); opening(); $("dial").textContent = "End call"; $("dial").className = "end"; }
   const mine = ++turn; stop?.abort(); quiet();
   $("talk").querySelector(".live")?.remove(); bubble(text, true); options([]); history.push({ role: "user", content: text });
-  const wait = bubble("…", false, "live"); mood("thinking");
+  const wait = bubble("…", false, "live"); mood("thinking"); $("wa-state").textContent = L("typing…", "लिख रहे हैं…");
   const got = await think(text, mine);
+  if (mine === turn) $("wa-state").textContent = "online";
   if (mine !== turn || !got) { wait.remove(); return; }
   history.push({ role: "assistant", content: got[0] }); wait.classList.remove("live"); setText(wait, got[0]); options(got[1]);
   if (channel === "call") { await speak(got[0], mine); listen(mine); }

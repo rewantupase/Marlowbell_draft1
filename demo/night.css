@@ -1,0 +1,36 @@
+/* Matte black. Loaded last, so it recolours everything in style.css and in each page's own styles.
+   Black does the work, bone white marks what is chosen, brass stays on the bell and the one figure that matters, red means act now. */
+:root{color-scheme:dark;--brand:#f0ede6;--gold:#d9b877;--alert:#ff7d90;--deep:#0b0b0c;--tint:#ffffff14;--ink:#f0eeea;--soft:#a8a6a2;--line:#ffffff17;--edge:#ffffff14;--card:#1a1a1c;--btn:#ffffff12;--field:#ffffff0d;--field-line:#77757280;--well:#0000004d;
+ --lift:0 20px 40px -26px #000;--shine:inset 0 1px 0 #ffffff12;--black:linear-gradient(160deg,#2b2b2e,#212123);--rich:linear-gradient(160deg,#2f2f32,#1f1f21)}
+html{background:#0b0b0c}
+body{background:linear-gradient(135deg,#141415eb,#0f0f10f2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 0 #ffffff24,inset 0 0 0 1px #ffffff12,0 40px 90px -20px #000}
+::selection{background:#d9b87766}:focus-visible{outline-color:#d9b877}
+button:hover:enabled{background:#ffffff24;box-shadow:inset 0 1px 0 #ffffff1f}
+.go,#send,#dial,.go:hover:enabled,#send:hover:enabled,#dial:hover:enabled,.dark .go,.dark .go:hover:enabled{background:#f0ede6;color:#111112;border-color:transparent;box-shadow:none}.go:hover:enabled,#send:hover:enabled,#dial:hover:enabled{background:#fff;filter:none}
+input:focus,textarea:focus,select:focus{background:#232325;color:#fff;border-color:#d9b877}option,optgroup{background:#1a1a1c;color:#f0eeea}
+main,.talk,.calbox,#tasks,#log,.body{scrollbar-color:#ffffff33 transparent}
+header{background:#0000003d;border-color:#ffffff12;box-shadow:none}
+.logo svg{background:linear-gradient(160deg,#333336,#1b1b1d);box-shadow:inset 0 1px 0 #ffffff2e}
+nav a,nav button,.seg button,.intro,.hush,.fine{color:#b5b3ae}nav a:hover,nav button:hover:enabled{background:#ffffff12}
+nav a[aria-current],nav a[aria-current]:hover,nav button[aria-current],nav button[aria-current]:hover:enabled{background:#f0ede6;color:#111112;box-shadow:none}
+.panel,.slip,.half>div,.calc form,.setup,.counts button{background:linear-gradient(165deg,#1f1f21,#18181a)}.counts button:hover:enabled{background:#262628;box-shadow:var(--shine),var(--lift)}
+.dark,.counts button.key,.counts button[aria-pressed=true]{--soft:#bab8b3;background:var(--black);box-shadow:inset 0 1px 0 #ffffff24}
+.panel:after{background:radial-gradient(340px circle at var(--mx,50%) var(--my,0),#ffffff12,transparent 70%)}
+.seg{box-shadow:inset 0 0 0 1px #ffffff12}.seg button:hover:enabled{background:#ffffff14}.seg button[aria-pressed=true]{background:#f0ede6;color:#111112;box-shadow:none}.mark .seg button:hover:enabled{color:#fff}.mark .seg button[aria-pressed=true]:hover:enabled{color:#fff}
+.av,.av.a3{background:#3a3a3d;box-shadow:inset 0 1px 0 #ffffff33}.av.a1{background:#6b5432}.av.a2{background:#d8d4ca;color:#1a1a1c}
+.phone{background:#141415;border-color:#050506;box-shadow:0 0 0 1.5px #55555a,0 0 0 2.5px #1a1a1c,0 40px 60px -26px #000}.wave i{background:#d9b877}
+.m{background:#2a2a2d}.m.me,.m.out{background:#f0ede6;color:#111112}.opts button{color:#f0eeea}
+.cal-corner,.cal-head,.cal-hours{background:#1c1c1e}.cal-col{background:repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),#ffffff08 0 var(--row),transparent 0 calc(var(--row)*2 - 1px),#ffffff14 0 calc(var(--row)*2))}.cal-slot:hover:enabled{background:#ffffff14}
+.cal-item{background:var(--f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}.cal-item.fresh{background:#f0ede6;color:#111112;box-shadow:0 0 0 3px #d9b87759}.cal-item.off,button.cal-item.off:hover:enabled{color:#a8a6a2;background:repeating-linear-gradient(135deg,#ffffff12 0 6px,#ffffff08 6px 12px)}.cal-shut{background:#0000004d}.cal-now{border-color:#ff5d74}
+.tone0{--c:#4fa3aa;--f:#17383b;--k:#bfe9ec}.tone1{--c:#7f91e6;--f:#232a4f;--k:#d3d9ff}.tone2{--c:#d59a3d;--f:#40300f;--k:#ffdf9f}.tone3{--c:#a97ad0;--f:#36244a;--k:#ead4ff}.tone4{--c:#74ad66;--f:#213a1b;--k:#cdebc4}.tone5{--c:#d97a65;--f:#4a2119;--k:#ffd3c8}
+.days button[aria-pressed=true],.chips button[aria-pressed=true]{background:#f0ede6;color:#111112;box-shadow:none}.days button[aria-pressed=true] small{color:#55534f}
+.empty{background:#ffffff08;border-color:#ffffff40}.hours i{background:#48484c}.hours .out i{background:linear-gradient(#d9b877,#a57f45)}
+.result{background:var(--black);box-shadow:inset 0 1px 0 #ffffff24}.bar{background:linear-gradient(160deg,#2b2b2e,#1d1d1f)}.t.urgent{background:#a8173a}
+dialog{background:#1c1c1e;box-shadow:inset 0 1px 0 #ffffff24,0 0 0 1px #ffffff14,0 50px 100px -20px #000}dialog::backdrop{background:#000000a6}#note{background:#f0ede6!important;color:#111112!important;box-shadow:0 20px 40px -12px #000}
+/* gym and student pages, staff desk */
+.tag,.row span.tag,.done1,.ans,.move.ok form button{background:#1d3320;color:#b7e3b9;border-color:transparent}.tag.away,.tag.warn,.row span.warn{background:#3d2f12;color:#f6d592}.tag.due,.tag.expired,.tag.hot,.row span.hot{background:#48161f;color:#ffc2cb}.tag.new,.tag.info,.row span.info{background:#242b4d;color:#ccd4ff}
+.bad,dialog .bad,.end .left{color:#ff9aa8}.trend i{background:#48484c}.trend div:last-child i,.weeks i{background:linear-gradient(#d9b877,#a57f45)}.bars u{background:#ffffff17}
+.thread .m{background:#202c33}.thread .m.out{background:#005c4b;color:#e9edef}.thread .talk{background:#0b141a}   /* WhatsApp colours */
+@media(max-width:940px){header{background:#121213f5;border-color:#ffffff17;box-shadow:none}}
+@media(prefers-reduced-transparency:reduce){body{background:#121213}.panel,.slip,.half>div,.calc form,.setup{background:#1c1c1e}.dark{background:#29292c}}
+.seg button[aria-pressed=true]:hover:enabled,.days button[aria-pressed=true]:hover:enabled,.chips button[aria-pressed=true]:hover:enabled{background:#fff;color:#111112}.mark .seg button[data-a=p][aria-pressed=true]:hover:enabled{background:#2f6b3a;color:#fff}.mark .seg button[data-a=a][aria-pressed=true]:hover:enabled{background:#c21f2f;color:#fff}.mark .seg button[data-a=l][aria-pressed=true]:hover:enabled{background:#8a5a08;color:#fff}

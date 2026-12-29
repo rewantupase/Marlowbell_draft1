@@ -4,352 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marlowbell</title>
-<meta name="claude:search" content="Landing page for Marlowbell, an automated front desk for clinics, coaching institutes, schools and gyms. Visitors ring a brass reception bell, chat with a sample clinic desk and ask for a free pilot. Warm stone and black, with a giant serif wordmark behind a rendered bell on rock.">
+<meta name="claude:search" content="Website for Marlowbell, an automated front desk for clinics, coaching institutes, schools and gyms. Matte black, with a rendered reception bell on a lake at night, a swirling field of stars and a rainy street. Visitors scroll the bell apart, open a page for their kind of business, chat with a sample clinic in a WhatsApp-like phone and ask for a free pilot.">
 <meta name="description" content="Marlowbell answers your customers' messages, books visits into free times and tells you who needs a call.">
+<meta name="theme-color" content="#0e0e0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20role%3D%22img%22%20aria-label%3D%22Marlowbell%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2248%22%20fill%3D%22%2311100E%22/%3E%3Cg%20transform%3D%22translate%2834%2032%29%20scale%281.1%29%22%20fill%3D%22%23FFFFFF%22%3E%3Crect%20x%3D%2241%22%20y%3D%2210%22%20width%3D%2238%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2084C8%2050%2030%2029%2060%2029S112%2050%20112%2084V86Q112%2096%20102%2096H56L36%20114Q32%20117%2032%20111V96H18Q8%2096%208%2086ZM30%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200ZM52%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200ZM74%2069a8%208%200%201%200%2016%200a8%208%200%201%200-16%200Z%22/%3E%3C/g%3E%3C/svg%3E">
-<style>
-@font-face{font-family:Gloock;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Hanken;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
-/* Stone, black and one brass bell. Brass is the only accent, and the photographs carry the rest. */
-:root{color-scheme:light;--bone:#ece8dd;--paper:#f7f4ed;--stone:#d3cbbc;--taupe:#7c6f5f;--ink:#11100e;--soft:#574f45;--brass:#c9a870;--pad:max(24px,5.6vw)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bone);color:var(--ink);font:400 17px/1.55 Hanken,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p{margin:0}h2{font-weight:400;font-size:clamp(36px,4.9vw,72px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance}h3{font-weight:500;font-size:21px;line-height:1.25;letter-spacing:-.012em}
-a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}::selection{background:var(--brass);color:#000}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;text-decoration:none;transition:background .25s,color .25s}.btn:hover{background:#3b352d}
-.dark .btn{background:var(--paper);color:var(--ink)}.dark .btn:hover{background:var(--brass)}
-.go{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;display:inline-flex;min-height:44px;align-items:center}.go:hover{color:var(--brass)}
-.dark{background:var(--ink);color:#f3efe6}
-
-.bar{background:var(--taupe);background:#6a5e50;color:#fff;font-size:14px;text-align:center;padding:9px 20px}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad);position:relative;z-index:5}.top nav{display:flex;gap:28px;font-size:16px}.top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}.top nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.top nav:last-child{justify-content:flex-end}
-.brand{display:flex;align-items:center;gap:10px;font:400 27px/1 Gloock,Georgia,serif;letter-spacing:-.01em;text-decoration:none}.brand svg{width:29px;fill:currentColor}.brand rect{fill:#a57f45}
-
-.hero{position:relative;height:clamp(600px,calc(100svh - 110px),940px);overflow:hidden;container-type:size}
-.word{position:absolute;inset:1.5cqh 0 auto;text-align:center;font:400 min(19.6cqw,46cqh)/1 Gloock,Georgia,serif;letter-spacing:-.035em;white-space:nowrap;user-select:none}
-#ring{position:absolute;left:50%;bottom:-12cqh;height:102cqh;aspect-ratio:1;transform:translateX(-50%);border:0;padding:0;background:none}#ring img{width:100%;height:100%;display:block;filter:drop-shadow(0 22px 34px #3b2f1f3d)}
-#ring:focus-visible{outline:0}#ring:focus-visible img{filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000)}
-#ring i{position:absolute;left:50%;top:21%;width:46%;aspect-ratio:2.6;margin-left:-23%;border:1.5px solid #8a6a3c;border-radius:50%;opacity:0;pointer-events:none}
-.dinging i{animation:wave 1.3s ease-out}.dinging i+i{animation-delay:.16s!important}.dinging img{animation:ding .5s}@keyframes wave{0%{opacity:.8;transform:scale(.35)}100%{opacity:0;transform:scale(1.9)}}@keyframes ding{25%{transform:translateY(2px)}50%{transform:translateY(-1px)}}
-.side{position:absolute;bottom:9cqh;width:min(25cqw,330px)}.l{left:var(--pad)}.r{right:var(--pad)}
-.l h1{font-weight:400;font-size:clamp(25px,2.35cqw,36px);line-height:1.14;letter-spacing:-.025em;margin-bottom:24px;text-wrap:balance}
-.r small{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}.r p{padding:12px 16px;border-radius:16px 16px 16px 3px;background:var(--paper);width:fit-content;font-size:16px;line-height:1.4}.r p+p{margin:8px 0 0 auto;background:var(--ink);color:#fff;border-radius:16px 16px 3px}.r em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:14px}
-
-.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);padding:44px var(--pad)}.kinds div{display:grid;grid-template-columns:minmax(96px,132px) 1fr;gap:22px;align-items:center}.kinds img{width:100%;aspect-ratio:.86;object-fit:cover;display:block}.kinds p{color:#c5bdb0;font-size:16px;line-height:1.45;margin:5px 0 6px}
-
-.scene{position:relative;min-height:min(50vw,760px);display:flex;align-items:center;padding:70px var(--pad);overflow:hidden;background:#a89a88}.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}.scene>div{position:relative;max-width:36%}.scene p{margin:20px 0 30px;font-size:19px;max-width:34ch}
-
-.does{position:relative;padding:clamp(80px,10vw,150px) var(--pad) clamp(70px,8vw,120px);overflow:hidden}
-.chrome{position:absolute;right:-3%;top:-20px;width:min(64%,1000px);-webkit-mask:radial-gradient(48% 48% at 50% 50%,#000 45%,transparent);mask:radial-gradient(48% 48% at 50% 50%,#000 45%,transparent)}
-.metal{background:linear-gradient(105deg,#fff 20%,#a39b8f 72%,#6d655a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.does>h2,.does>p{position:relative;max-width:11.5em}.does>p{max-width:42ch;color:#c5bdb0;margin-top:22px;font-size:19px}
-.bento{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:clamp(56px,7vw,100px)}
-.tile{border-radius:14px;padding:28px;min-height:350px;display:flex;flex-direction:column;background:linear-gradient(155deg,#2b2824,#1a1815 46%,#141210);box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #ffffff0f}.tile p{color:#c5bdb0;margin-top:9px;max-width:44ch}.art{margin-top:auto;padding-top:30px}
-.w7{grid-column:span 7}.w5{grid-column:span 5}
-.week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-size:14px;color:#c5bdb0}.week i{height:30px;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff2b}.week i.x{background:#47413a;box-shadow:none}.week i.new{background:linear-gradient(120deg,#e8d3a6,#b48d52);box-shadow:0 0 34px #c9a87066}
-.key{display:flex;gap:20px;font-size:14px;margin-top:14px;color:#c5bdb0}.key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;box-shadow:inset 0 0 0 1px #ffffff66;vertical-align:-1px}.key .x:before{background:#47413a;box-shadow:none}.key .n:before{background:#c9a870;box-shadow:none}
-.slip{background:linear-gradient(#fff,#eae5da);color:var(--ink);border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;gap:14px;box-shadow:0 18px 34px #000a}.tilt .slip:nth-child(1){transform:rotate(-2.4deg)}.tilt .slip:nth-child(2){transform:rotate(1.6deg) translateX(8px);margin-top:12px}.tilt{padding-right:12px}.slip.off{background:#2e2a25;color:#c5bdb0}.slip s{text-decoration-thickness:1px}.slip.msg{display:block;transform:rotate(-1.5deg);max-width:430px;line-height:1.45}.slip.msg small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
-
-.try{padding:clamp(80px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.6fr);gap:clamp(28px,4vw,64px);align-items:start}.try .say{margin:20px 0 28px;font-size:19px;color:var(--soft)}
-.picks{display:grid;border-top:1px solid #11100e33}.picks button{background:none;border:0;border-bottom:1px solid #11100e33;padding:18px 4px;text-align:left;display:grid;gap:3px;transition:padding .3s}.picks button:hover,.picks button[aria-pressed=true]{padding-left:16px}.picks button[aria-pressed=true]{background:var(--ink);color:#fff}.picks strong{font-weight:500;font-size:20px}.picks span{color:var(--soft);font-size:15px}.picks [aria-pressed=true] span{color:#c5bdb0}
-.phone{background:var(--paper);border:9px solid #0e0d0b;border-radius:44px;height:640px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1.5px #6f665a,0 50px 70px -30px #3b2f1f99;width:100%;max-width:410px;justify-self:center}
-.ph{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:18px 18px 16px}.ph svg{width:26px;fill:#fff;flex:none}.ph rect{fill:var(--brass)}.ph b{font-weight:500;flex:1;line-height:1.25}.ph button{border:1px solid #ffffff4d;background:none;color:#fff;border-radius:99px;min-height:44px;padding:0 15px;font-size:15px;white-space:nowrap}
-#talk{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:8px}.m{max-width:85%;align-self:flex-start;background:#e6e0d3;padding:10px 15px;border-radius:17px 17px 17px 4px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.42;font-size:16px}.m.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:17px 17px 4px}
-#opts{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px}#opts button{min-height:44px;border:1px solid #11100e59;border-radius:99px;background:none;padding:0 15px;font-size:15px}#opts button:hover{background:var(--ink);color:#fff}
-#write{display:flex;gap:8px;padding:6px 14px 18px}#write input{border-radius:99px;min-height:46px}#write .btn{border-radius:99px;min-height:46px;padding:0 20px}
-.team h3{margin-bottom:16px}#sees{display:grid;gap:10px}#sees>p{color:var(--soft)}#sees div{background:var(--paper);border-radius:10px;padding:15px 18px;box-shadow:0 14px 26px -18px #3b2f1f80;overflow-wrap:anywhere}#sees b{display:block;font-weight:600}#sees .hot{background:#8f1d1d;color:#fff}.note{font-size:14px;color:var(--soft);margin-top:20px}
-
-.pilot{background:var(--stone);padding:clamp(76px,8vw,120px) var(--pad)}.pilot>p{font-size:19px;margin-top:16px}.steps{list-style:none;margin:clamp(44px,5vw,76px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,48px)}.steps li{border-top:1px solid var(--ink);padding-top:18px}.steps p{margin-top:8px;color:#443d34}
-.faq{padding:clamp(80px,9vw,140px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:48px}
-.qs{display:grid;gap:8px;align-content:start}details{border-radius:10px;padding:19px 24px;background:linear-gradient(155deg,#2b2824,#1a1815 60%);box-shadow:inset 0 1px 0 #ffffff1f}details[open]{background:var(--paper);color:var(--ink)}summary{list-style:none;cursor:pointer;font-weight:500;font-size:18px;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:25px;line-height:1;font-weight:300}details[open] summary:after{content:"\2212"}details p{padding-top:9px;color:var(--soft);max-width:62ch}
-.contact{position:relative;padding:clamp(80px,9vw,130px) var(--pad);display:grid;grid-template-columns:1fr minmax(0,460px);gap:48px 80px;align-items:center;background:#a89a88 url(img/wall.webp) 0 30%/150% auto}.contact p{font-size:19px;margin-top:20px;max-width:36ch}
-form.card{background:var(--paper);padding:34px;display:grid;gap:20px;box-shadow:0 50px 70px -34px #2a2015b3}label{display:grid;gap:8px;font-weight:500}input{width:100%;min-height:52px;border:1px solid #857a6b;border-radius:2px;background:#fff;padding:0 16px;font-size:16px;font-weight:400}#status:empty{display:none}#status{font-size:16px!important;margin:0!important}
-footer{padding:54px var(--pad) 0;overflow:hidden}footer>div:first-child{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;color:#c5bdb0}footer .out{font:400 19.4vw/.86 Gloock,Georgia,serif;letter-spacing:-.035em;text-align:center;white-space:nowrap;margin:40px calc(var(--pad)*-1) -5.2vw;user-select:none;background:linear-gradient(#5b5348,#1a1815 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tile,.steps li,.kinds div,.scene>div,.phone,.does>h2{animation:up linear both;animation-timeline:view();animation-range:entry 0 entry 55%}@keyframes up{from{opacity:0;transform:translateY(46px)}}.scene>img{animation:pan linear both;animation-timeline:view()}@keyframes pan{from{transform:scale(1.1) translateY(-3%)}to{transform:scale(1.1) translateY(3%)}}}}
-@media(max-width:1080px){.try{grid-template-columns:1fr 1fr}.try>div:first-child{grid-column:1/-1}.kinds div{grid-template-columns:1fr}.kinds img{aspect-ratio:1.3}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:1000px),(max-aspect-ratio:11/10){
- .hero{height:auto;container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;padding-bottom:56px}.word{position:static;grid-column:1/-1;font-size:19.6cqw;margin-top:16px}
- #ring{position:relative;bottom:auto;height:auto;width:min(112%,680px);grid-column:1/-1;margin-top:-13cqw;margin-bottom:36px;aspect-ratio:1/.93;overflow:hidden}#ring img{height:auto;aspect-ratio:1;margin-top:-8%;filter:none}
- .side{position:static;width:auto}.l{padding-left:var(--pad)}.r{padding-right:var(--pad)}.l h1{font-size:33px}
-}
-@media(max-width:760px){
- .hero{grid-template-columns:minmax(0,1fr);padding-bottom:44px}#ring{margin-top:-19cqw;margin-bottom:28px}.side{padding:0 var(--pad)}.r{margin-top:36px}
- .top{grid-template-columns:auto 1fr}.top nav:first-child{display:none}.top .btn{min-height:44px;padding:0 18px;font-size:15px}
- .kinds{grid-template-columns:1fr;gap:28px}.kinds div{grid-template-columns:104px 1fr}.kinds img{aspect-ratio:.86}
- .scene{display:block;padding:54px var(--pad) 78vw;min-height:0}.scene>div{max-width:none}.scene>img{top:auto;height:auto;aspect-ratio:1.02;object-position:84% 50%}
- .chrome{width:120%;right:-30%;top:-10px;opacity:.9}.does{padding-top:78vw}.w7,.w5{grid-column:1/-1}.tile{min-height:0;padding:24px 20px}
- .try{grid-template-columns:minmax(0,1fr)}.phone{height:600px}.steps,.faq,.contact{grid-template-columns:minmax(0,1fr)}.contact{background-size:cover}form.card{padding:24px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wa.css">
 </head>
 <body>
-<p class="bar">We're choosing our first pilot businesses now</p>
-<header>
- <div class="top"><nav aria-label="Main"><a href="#does">What it does</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav>
-  <a class="brand" href="#" aria-label="Marlowbell"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
-  <nav aria-label="Get started"><a class="btn" href="#contact">Free pilot</a></nav></div>
-</header>
+<div id="prog"></div>
+<header class="top" id="top"><nav aria-label="Main"><a href="#how">How it works</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav>
+ <a class="brand" href="#home" aria-label="Marlowbell, home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><span>Marlowbell</span></a>
+ <nav aria-label="Get started"><a class="btn" href="#contact" data-t="Free pilot" data-mag><span>Free pilot</span></a></nav></header>
 <main>
-<section class="hero">
- <div class="word" aria-hidden="true">Marlowbell</div>
- <button id="ring" aria-label="Ring the bell for another customer message"><img src="img/bell.webp" width="1500" height="1500" alt="" fetchpriority="high"><i></i><i></i></button>
- <div class="side l"><h1>The front desk that answers when your hands are full</h1><a class="btn" href="#try">Try it now</a></div>
- <div class="side r" aria-live="polite"><small id="when">21:40, clinic closed</small><p id="q">Can I get a cleaning on Tuesday?</p><p id="r">Yes, 10:30 or 14:00 are free. Which suits you?</p><em>Ring the bell for the next one</em></div>
+<div class="view" id="v-home">
+<section class="hero"><div class="stage" id="stage">
+ <div class="layer" data-d="-10"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/lake-tall.webp"><img src="img/lake.webp" width="2000" height="1125" alt="" fetchpriority="high"></picture></div>
+ <div class="mist"></div>
+ <div class="word" aria-hidden="true"><i style="--i:0">M</i><i style="--i:1">a</i><i style="--i:2">r</i><i style="--i:3">l</i><i style="--i:4">o</i><i style="--i:5">w</i><i style="--i:6">b</i><i style="--i:7">e</i><i style="--i:8">l</i><i style="--i:9">l</i></div>
+ <div class="layer" data-d="16"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/lake-bell-tall.webp"><img src="img/lake-bell.webp" width="2000" height="1125" alt="" fetchpriority="high"></picture></div>
+ <button id="ring" data-cur="Ring" aria-label="Ring the bell for another customer message"><i></i><i></i></button>
+ <div class="side l"><h1>The front desk that answers when your hands are full</h1><a class="btn" href="#try" data-t="Try it now" data-mag><span>Try it now</span></a></div>
+ <div class="side r" aria-live="polite"><small id="when">21:40, clinic closed</small><div class="wa chat"><p class="m" id="q">Can I get a cleaning on Tuesday?</p><p class="m me" id="r">Yes, 10:30 or 14:00 are free. Which suits you?</p></div><em>Ring the bell for the next one</em></div>
+</div></section>
+
+<section class="sheet river" id="river"><div class="hold"><canvas id="stars" aria-hidden="true"></canvas><img id="tiny" src="img/parts/00.webp" alt="" loading="lazy">
+ <p class="say" id="say">Messages come in all day and into the night. While you're with a patient, teaching a class or closing up, one desk answers them.</p></div></section>
+
+<section class="sheet parts" id="how"><div class="pin"><div><ol class="caps" id="caps">
+  <li class="on"><small>The button</small><h2>Someone gets in touch</h2><p class="lede">It replies at any hour, says it's automated, and answers in the words your business uses.</p></li>
+  <li><small>The dome</small><h2>It finds a free time</h2><p class="lede">It checks your hours, how long the visit takes and who is free before it offers anything.</p></li>
+  <li><small>The striker</small><h2>It knows when to call you</h2><p class="lede">Pain, worry or a question it can't answer goes to the top of your team's list.</p></li>
+  <li><small>The base</small><h2>Your team sees it all</h2><p class="lede">Bookings, cancellations and call-backs sit in one diary, ready for the morning.</p></li></ol>
+  <div class="rail" id="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><canvas id="bell" role="img" aria-label="A reception bell coming apart into its button, dome, striker and base"></canvas></div></section>
+
+<section class="sheet coal pad" id="who"><h2>Made for places where people walk in</h2>
+ <div class="kinds"><a href="#clinics" data-cur="Open"><img src="img/clinic.webp" alt="" width="1400" height="875" loading="lazy" data-pic="clinics"><span><h3>Clinics</h3><p>Visits booked, urgent patients passed on</p></span></a><a href="#coaching" data-cur="Open"><img src="img/study.webp" alt="" width="1400" height="875" loading="lazy" data-pic="coaching"><span><h3>Coaching and schools</h3><p>Attendance, results and fees, for students and parents</p></span></a><a href="#gyms" data-cur="Open"><img src="img/gym.webp" alt="" width="1400" height="875" loading="lazy" data-pic="gyms"><span><h3>Gyms</h3><p>A member app with plans, progress and renewals</p></span></a></div></section>
+
+<section class="grow" id="grow"><div><figure><img src="img/night.webp" alt="" loading="lazy" width="2000" height="1000"><canvas id="rain" aria-hidden="true"></canvas></figure><div class="txt"><h2>Closed for the day. Still answering.</h2><p class="lede">Marlowbell replies through the evening and leaves you a short list for the morning.</p><a class="btn" href="#contact" data-t="Ask for a free pilot" data-mag><span>Ask for a free pilot</span></a></div></div></section>
+
+<section class="sheet reel" id="reel"><div><header><h2>The real screens</h2><p>Working demos with made-up people. Open one with us and press every button.</p></header>
+ <div class="track" id="track" data-cur="Scroll"><figure class="shot"><div><img src="img/app-desk.webp" width="1366" height="820" alt="The clinic front desk" loading="lazy"></div><figcaption><h3>The clinic front desk</h3><span>A chat on the left, the day filling up on the right</span></figcaption></figure><figure class="shot"><div><img src="img/app-campus.webp" width="1366" height="820" alt="The coaching dashboard" loading="lazy"></div><figcaption><h3>The coaching dashboard</h3><span>Who came, who needs help and which fees are due</span></figcaption></figure><figure class="shot"><div><img src="img/app-gym.webp" width="1366" height="820" alt="The gym desk" loading="lazy"></div><figcaption><h3>The gym desk</h3><span>Who trains, who stopped coming and who should renew</span></figcaption></figure><figure class="shot"><div><img src="img/app-numbers.webp" width="1366" height="820" alt="The month in numbers" loading="lazy"></div><figcaption><h3>The month in numbers</h3><span>From first message to visit, with the hours people write</span></figcaption></figure><figure class="shot"><div><img src="img/app-value.webp" width="1366" height="820" alt="What missed messages cost" loading="lazy"></div><figcaption><h3>What missed messages cost</h3><span>Fill it in with your own figures</span></figcaption></figure></div></div></section>
+
+<section class="sheet coal pad try" id="try">
+ <div><h2>Try it yourself</h2><p class="lede">Write to it as if you were a patient, or pick a start.</p><div class="picks" id="picks" role="group" aria-label="Start with an example"></div><button type="button" class="reset" id="again">Start again</button></div>
+ <div class="handset wa"><div class="wa-sys" aria-hidden="true"><span>21:40</span><svg viewBox="0 0 18 12"><path d="M0 9h3v3H0zM5 6h3v6H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg><svg viewBox="0 0 26 12"><path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m0 1.500v9h20v-9zM3 2.500h14v7H3zM25 4v4z"/></svg></div>
+  <div class="wa-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H18Q8 96 8 86Z"/></svg></span><div><b>Sample Dental Clinic</b><small id="state">online</small></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.500" width="12" height="11" rx="2.500"/><path d="M15 11l6-3.500v9L15 13"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3.4"><path d="M12 5.500v.01M12 12v.01M12 18.500v.01"/></svg></div>
+  <div class="talk" id="talk" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+  <form id="write"><span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 14.500c1.800 2.300 5.200 2.300 7 0M9 9.500v.01M15 9.500v.01"/></svg><input id="msg" aria-label="Your message" placeholder="Message" maxlength="200" autocomplete="off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500l6-6a3 3 0 0 1 4.300 4.300l-8 8a5 5 0 0 1-7-7L11 4"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></span><button id="send" aria-label="Send">Send<svg class="i mike" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><svg class="i plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg></button></form></div>
+ <div class="team"><h3>What your team sees</h3><div id="sees" aria-live="polite"></div><p class="note">This is a sample clinic with simple built-in answers. It isn't connected to WhatsApp, and nothing you type leaves this page.</p></div>
 </section>
 
-<section class="dark kinds" aria-label="Who it's for">
- <div><img src="img/clinic.webp" alt="" loading="lazy"><span><h3>Clinics</h3><p>Visits booked, urgent patients passed on</p><a class="go" href="#try">Try the clinic desk</a></span></div>
- <div><img src="img/study.webp" alt="" loading="lazy"><span><h3>Coaching and schools</h3><p>Attendance, results and fees, for students and parents</p><a class="go" href="#contact">Ask about it</a></span></div>
- <div><img src="img/gym.webp" alt="" loading="lazy"><span><h3>Gyms</h3><p>A member app with plans, progress and renewals</p><a class="go" href="#contact">Ask about it</a></span></div>
-</section>
+<section class="sheet pad" id="pilot"><h2>Two weeks free</h2><p class="lede">Then decide on your own numbers.</p>
+ <ol class="rows steps" id="steps"><li><h3>Before</h3><p>We count a normal week with you: messages, bookings and no-shows. We agree the price up front.</p></li><li><h3>During the two weeks</h3><p>We set it up with your hours and services. We go through the conversations with you and fix what goes wrong.</p></li><li><h3>Last day</h3><p>We compare the two weeks with your normal week.</p></li><li><h3>After</h3><p>Keep it at the agreed price, or stop and owe nothing.</p></li></ol></section>
 
-<section class="scene"><img src="img/wide.webp" alt="" loading="lazy"><div><h2>Closed for the day. Still answering.</h2><p>People write after dinner, at lunch and while you're with someone. Marlowbell replies, books the time and leaves you a short list for the morning.</p><a class="btn" href="#contact">Ask for a free pilot</a></div></section>
+<section class="sheet ash pad faq" id="questions"><h2>Fair questions</h2><div class="qs"><div class=open><h3><button type="button" aria-expanded="true" aria-controls="a0">Is it already used by other businesses?</button></h3><section id="a0"><p>Not yet. We're choosing our first pilots now, so you'd get close attention and a say in what we build.</p></section></div><div><h3><button type="button" aria-expanded="false" aria-controls="a1">Is everything ready today?</button></h3><section id="a1"><p>The clinic desk is furthest along. The student and gym apps are working demos, and we'll finish them with the first institute and the first gym.</p></section></div><div><h3><button type="button" aria-expanded="false" aria-controls="a2">Will people know it's automated?</button></h3><section id="a2"><p>Yes. It introduces itself as an automated front desk, and anyone can ask for a person at any time.</p></section></div><div><h3><button type="button" aria-expanded="false" aria-controls="a3">What if it can't answer?</button></h3><section id="a3"><p>It says so and adds the person to your call-back list with their question.</p></section></div><div><h3><button type="button" aria-expanded="false" aria-controls="a4">Does it work with WhatsApp and our calendar?</button></h3><section id="a4"><p>The WhatsApp connection is built, and we'll test it on your number before any customer uses it. It keeps its own diary today. Tell us which calendar you use and we'll look at linking it.</p></section></div><div><h3><button type="button" aria-expanded="false" aria-controls="a5">What happens to personal information?</button></h3><section id="a5"><p>Before any real customer uses it, we'll agree in writing what is stored, where, for how long and who can see it.</p></section></div></div></section>
+</div>
 
-<section class="dark does" id="does">
- <img class="chrome" src="img/dark.webp" alt="" loading="lazy">
- <h2 class="metal">The work that piles up, handled</h2><p>Here's what it does in a clinic. The same desk learns your own hours, services and prices.</p>
- <div class="bento">
+<div class="view" id="v-clinics" hidden><section class="cover"><img src="img/clinic.webp" alt="" width="1400" height="875" data-pic="clinics"><div><h1>Clinics</h1><p class="lede">Patients write when the desk is busy or closed. Marlowbell books them in and tells you who needs a call.</p></div></section>
+ <section class="sheet pad"><div class="bento">
   <article class="tile w7"><h3>Books into free chairs only</h3><p>It checks your hours, the length of the visit and how many chairs you have before it offers a time.</p><div class="art" aria-hidden="true"><div class="week" id="week"></div><div class="key"><span>Free</span><span class="x">Taken</span><span class="n">New booking</span></div></div></article>
   <article class="tile w5"><h3>Passes pain to a person</h3><p>It doesn't diagnose or suggest medicines. Pain, swelling and bleeding go to the top of your call-back list.</p><div class="art tilt" aria-hidden="true"><div class="slip"><b>Urgent</b><span>Swelling since morning</span></div><div class="slip off"><span>Question</span><span>Price of whitening</span></div></div></article>
   <article class="tile w5"><h3>Frees the slot when plans change</h3><p>Patients cancel in the chat, and the time opens up for someone else.</p><div class="art tilt" aria-hidden="true"><div class="slip off"><s>11:00 Filling</s><span>Cancelled</span></div><div class="slip"><b>11:00</b><b>Free again</b></div></div></article>
-  <article class="tile w7"><h3>Gets tomorrow's reminders ready</h3><p>Each patient gets the day, the time and an easy way to say they can't come.</p><div class="art" aria-hidden="true"><p class="slip msg" style="color:var(--ink)"><small>To Meera, for tomorrow</small>Hi Meera, a reminder of your check-up tomorrow at 09:30. Reply CANCEL if you can't make it.</p></div></article>
- </div>
-</section>
+  <article class="tile w7"><h3>Gets tomorrow's reminders ready</h3><p>Each patient gets the day, the time and an easy way to say they can't come.</p><div class="art wa" style="background:none" aria-hidden="true"><p class="m" style="margin-left:8px;color:var(--wa-text)">Hi Meera, a reminder of your check-up tomorrow at 09:30. Reply CANCEL if you can't make it.<time>18:00</time></p></div></article></div>
+  <p style="margin-top:44px"><a class="btn" href="#try" data-t="Try the clinic desk" data-mag><span>Try the clinic desk</span></a></p></section>
+ <a class="nextup sheet" href="#coaching" data-cur="Open"><img src="img/study.webp" alt="" loading="lazy"><span><small>Next</small><b>Coaching and schools</b></span></a></div>
 
-<section class="try" id="try">
- <div><h2>Try it yourself</h2><p class="say">Write to it as if you were a patient, or pick a start.</p><div class="picks" id="picks" role="group" aria-label="Start with an example"></div></div>
- <div class="phone"><div class="ph"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="41" y="10" width="38" height="14" rx="7"/><path fill-rule="evenodd" d="M8 84C8 50 30 29 60 29S112 50 112 84V86Q112 96 102 96H56L36 114Q32 117 32 111V96H18Q8 96 8 86ZM30 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM52 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM74 69a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z"/></svg><b>Sample Dental Clinic</b><button type="button" id="again">Start again</button></div>
-  <div id="talk" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div id="opts"></div>
-  <form id="write"><input id="msg" aria-label="Your message" placeholder="Type a message" maxlength="200" autocomplete="off"><button class="btn">Send</button></form></div>
- <div class="team"><h3>What your team sees</h3><div id="sees" aria-live="polite"></div><p class="note">This is a sample clinic with simple built-in answers. Nothing you type leaves this page.</p></div>
-</section>
+<div class="view" id="v-coaching" hidden><section class="cover"><img src="img/study.webp" alt="" width="1400" height="875" data-pic="coaching"><div><h1>Coaching and schools</h1><p class="lede">One dashboard for the office, and an app for every student and parent.</p></div></section>
+ <section class="sheet pad"><div class="duo"><img src="img/app-campus.webp" alt="The coaching dashboard" loading="lazy" width="1366" height="820"><img src="img/phone-campus.webp" alt="The student app" loading="lazy" width="340" height="560"></div>
+ <ul class="rows"><li><h3>Attendance in a minute</h3><p>Mark the class present, then change the one or two who are late or away. Parents see it in their app.</p></li><li><h3>Tests and results</h3><p>Enter marks once. The trend shows who is improving and who is slipping.</p></li><li><h3>Homework and questions</h3><p>Students see what is due, tick it off and send a doubt to their teacher.</p></li><li><h3>Fees without awkward calls</h3><p>See what is due and what is late, with a message ready for the parent.</p></li><li><h3>Admissions that move</h3><p>Every enquiry has a next step, from first call to joining.</p></li><li><h3>Students who need help</h3><p>Absences, falling marks and late fees rise to the top of the day.</p></li></ul>
+ <p class="note">The student app is a working demo today. We'll finish it with the first institute.</p></section>
+ <a class="nextup sheet" href="#gyms" data-cur="Open"><img src="img/gym.webp" alt="" loading="lazy"><span><small>Next</small><b>Gyms</b></span></a></div>
 
-<section class="pilot" id="pilot"><h2>Two weeks free</h2><p>Then decide on your own numbers.</p>
- <ol class="steps"><li><h3>Before</h3><p>We count a normal week with you: messages, bookings and no-shows. We agree the price up front.</p></li><li><h3>During the two weeks</h3><p>We set it up with your hours and services. We go through the conversations with you and fix what goes wrong.</p></li><li><h3>Last day</h3><p>We compare the two weeks with your normal week.</p></li><li><h3>After</h3><p>Keep it at the agreed price, or stop and owe nothing.</p></li></ol></section>
+<div class="view" id="v-gyms" hidden><section class="cover"><img src="img/gym.webp" alt="" width="1400" height="875" data-pic="gyms"><div><h1>Gyms</h1><p class="lede">Members see their plan and progress. You see who stopped coming before they leave.</p></div></section>
+ <section class="sheet pad"><div class="duo"><img src="img/app-gym.webp" alt="The gym desk" loading="lazy" width="1366" height="820"><img src="img/phone-gym.webp" alt="The member app" loading="lazy" width="340" height="560"></div>
+ <ul class="rows"><li><h3>A plan in their pocket</h3><p>Each member opens the day they are on, with sets, reps and what they lifted last time.</p></li><li><h3>Progress they can see</h3><p>Weights and visits build into a simple chart, week by week.</p></li><li><h3>Members going quiet</h3><p>Anyone away for ten days or more is listed with a message ready to send.</p></li><li><h3>Renewals on time</h3><p>See whose membership is ending and renew it from the same row.</p></li><li><h3>New members in one form</h3><p>Name, plan, trainer and end date. The app is ready for them after that.</p></li><li><h3>Trainers and plans</h3><p>Write a workout once and give it to as many members as you like.</p></li></ul>
+ <p class="note">The member app is a working demo today. We'll finish it with the first gym.</p></section>
+ <a class="nextup sheet" href="#clinics" data-cur="Open"><img src="img/clinic.webp" alt="" loading="lazy"><span><small>Next</small><b>Clinics</b></span></a></div>
 
-<section class="dark faq" id="questions"><h2 class="metal">Fair questions</h2><div class="qs">
- <details open><summary>Is it already used by other businesses?</summary><p>Not yet. We're choosing our first pilots now, so you'd get close attention and a say in what we build.</p></details>
- <details><summary>Is everything ready today?</summary><p>The clinic desk is furthest along. The student and gym apps are working demos, and we'll finish them with the first institute and the first gym.</p></details>
- <details><summary>Will people know it's automated?</summary><p>Yes. It introduces itself as an automated front desk, and anyone can ask for a person at any time.</p></details>
- <details><summary>What if it can't answer?</summary><p>It says so and adds the person to your call-back list with their question.</p></details>
- <details><summary>Does it work with WhatsApp and our calendar?</summary><p>Those connections come next, and we'll start with what the pilot businesses use. Tell us what you have today.</p></details>
- <details><summary>What happens to personal information?</summary><p>Before any real customer uses it, we'll agree in writing what is stored, where, for how long and who can see it.</p></details>
-</div></section>
-
-<section class="contact" id="contact"><div><h2>Tell us about your business</h2><p>We'll ask five questions about how bookings work today. It takes about ten minutes.</p></div>
- <form id="form" class="card"><label for="clinic">Business name<input id="clinic" required maxlength="80" autocomplete="organization"></label><label for="city">City<input id="city" required maxlength="60" autocomplete="address-level2"></label><button class="btn">Write the message</button><p id="status" role="status"></p></form></section>
+<section class="sheet pad contact" id="contact"><img src="img/street.webp" alt="" loading="lazy" id="street"><div><h2>Tell us about your business</h2><p class="lede">We'll ask five questions about how bookings work today. It takes about ten minutes.</p></div>
+ <form id="form" class="card"><label for="clinic">Business name<input id="clinic" required maxlength="80" autocomplete="organization"></label><label for="city">City<input id="city" required maxlength="60" autocomplete="address-level2"></label><button class="btn" data-t="Write the message" data-mag><span>Write the message</span></button><p id="status" role="status"></p></form></section>
 </main>
-<footer class="dark"><div><span>An automated front desk for clinics, coaching institutes, schools and gyms</span><a class="go" href="#contact">Ask for a free pilot</a></div><div class="out" aria-hidden="true">Marlowbell</div></footer>
-
-<script>
-{
-// Fill in one of these before sharing the page. WhatsApp: country code and number, digits only.
-const CONTACT = { whatsapp: "", email: "" };
-
-const $ = (id) => document.getElementById(id);
-const rings = [
-  ["21:40, clinic closed", "Can I get a cleaning on Tuesday?", "Yes, 10:30 or 14:00 are free. Which suits you?"],
-  ["11:15, dentist with a patient", "I can't make it tomorrow, sorry", "No problem, that visit is cancelled. Want a new time?"],
-  ["07:50, before opening", "My tooth really hurts", "I'm sorry. I've marked this urgent so the team can call you."],
-  ["13:05, lunch break", "Are you open on Saturday?", "Yes, 09:00 to 13:00. Shall I find you a time?"],
-];
-let n = 0;
-$("ring").onclick = () => {
-  [$("when").textContent, $("q").textContent, $("r").textContent] = rings[++n % rings.length];
-  const b = $("ring");
-  b.classList.remove("dinging"); void b.offsetWidth; b.classList.add("dinging");
-};
-
-const taken = [0, 2, 3, 7, 8, 10, 13, 15, 16, 20, 21];
-$("week").innerHTML = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("") +
-  Array.from({ length: 24 }, (_, i) => `<i class="${i === 14 ? "new" : taken.includes(i) ? "x" : ""}"></i>`).join("");
-
-// Live demo: a small rule-based agent for a made-up clinic. It runs in the browser and sends nothing.
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const SERVICES = [["Check-up", 30, /check.?up|exam/], ["Cleaning", 30, /clean|polish/], ["Filling", 60, /filling|cavity/], ["Whitening", 60, /whiten/]];
-const MENU = ["Book a visit", "Cancel a visit", "Opening hours", "Talk to a person"];
-const hm = (m) => `${String(m / 60 | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-
-function createAgent(tell, now = () => new Date()) {
-  let service, day, time, step, visits = [], flagged = false;
-  const clear = () => { service = day = time = step = undefined; };
-  const dateOf = (offset) => { const d = now(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d; };
-  const label = (o) => o === 0 ? "Today" : o === 1 ? "Tomorrow" : `${DAYS[dateOf(o).getDay()]} ${dateOf(o).getDate()}`;
-  const said = (o) => o < 2 ? label(o).toLowerCase() : `on ${label(o)}`;
-  const free = (o, minutes) => {
-    const d = dateOf(o), end = [0, 1080, 1080, 1080, 1080, 1080, 780][d.getDay()], list = [];
-    const from = o === 0 ? now().getHours() * 60 + now().getMinutes() + 30 : 0;
-    const busy = (m) => (d.getDate() * 7 + m / 30 * 5) % 3 === 0 || visits.some((v) => v.day === o && m >= v.time && m < v.time + v.service[1]);
-    for (let m = 540; m + minutes <= end; m += 30) {
-      if (m >= from && !busy(m) && (minutes < 60 || !busy(m + 30))) list.push(m);
-    }
-    return list;
-  };
-  const openDays = (minutes) => [0, 1, 2, 3, 4, 5, 6].filter((o) => free(o, minutes).length);
-  const findDay = (t) => {
-    if (/\btoday\b/.test(t)) return 0;
-    if (/\b(tomorrow|tmrw)\b/.test(t)) return 1;
-    const m = t.match(/\b(sun|mon|tue|wed|thu|fri|sat)(s|r|rs|nes|ur)?(day)?s?\b/);
-    return m ? (DAYS.findIndex((d) => d.toLowerCase() === m[1]) - now().getDay() + 7) % 7 : undefined;
-  };
-  const findTime = (t) => {
-    const m = t.match(/\b(\d{1,2})[:.](\d{2})\s*(am|pm)?\b/) || t.match(/\b(\d{1,2})()\s*(am|pm)\b/) || t.match(/\bat (\d{1,2})()()\b/) || (step === "time" && t.match(/^(\d{1,2})()()$/));
-    if (!m) return undefined;
-    let h = +m[1];
-    if (m[3] === "pm" && h < 12) h += 12;
-    if (!m[3] && h < 8) h += 12;
-    return h < 24 && +m[2] < 60 ? h * 60 + +m[2] : undefined;
-  };
-  const spread = (list) => list.length < 5 ? list : [0, 1, 2, 3].map((i) => list[Math.round(i * (list.length - 1) / 3)]);
-
-  function next() { // ask for whatever is still missing
-    if (!service) { step = "service"; return ["What would you like to come in for?", SERVICES.map((s) => s[0])]; }
-    const what = service[0].toLowerCase(), days = openDays(service[1]).slice(0, 5).map(label);
-    if (day === undefined) { step = "day"; return [`Which day suits you for a ${what}?`, days]; }
-    const list = free(day, service[1]);
-    if (!list.length) {
-      const closed = dateOf(day).getDay() === 0, was = label(day); day = time = undefined; step = "day";
-      return [closed ? "We're closed on Sundays. Which other day suits you?" : `${was} has no free times left. Which other day suits you?`, days];
-    }
-    if (time === undefined) { step = "time"; return [`These times are free ${said(day)}. Which suits you?`, spread(list).map(hm)]; }
-    if (!list.includes(time)) {
-      const near = [...list].sort((a, b) => Math.abs(a - time) - Math.abs(b - time)).slice(0, 3).sort((a, b) => a - b), asked = hm(time);
-      time = undefined; step = "time";
-      return [`${asked} isn't free ${said(day)}. The closest times are ${near.map(hm).join(", ")}.`, near.map(hm)];
-    }
-    step = "name";
-    return [`${label(day)} at ${hm(time)} works for a ${what}. What name should I book it under?`, []];
-  }
-
-  function reply(text) {
-    const t = text.toLowerCase().trim();
-    const wantsOther = findTime(t) !== undefined || /\b(today|tomorrow|\w+day)\b/.test(t) || /\b(another|different|other) (day|time)\b/.test(t);
-    if (/\b(pain\w*|hurt\w*|ach(e|es|ing)|\w+ache|bleed\w*|swell\w*|swollen|emergency|broke\w*|knocked)\b/.test(t)) {
-      if (!flagged) tell("Urgent: call this patient", `"${text}"`, true);
-      flagged = true; clear(); service = SERVICES[0];
-      const first = openDays(30)[0], at = free(first, 30)[0];
-      return [`I'm sorry to hear that. I've marked this as urgent so the team can call you.\n\nIf you have trouble breathing or swallowing, or swelling that's spreading, contact emergency services now.\n\nThe earliest visit is ${said(first)} at ${hm(at)}. Would you like it?`, [`${label(first)} at ${hm(at)}`, "Another day", "Just call me"]];
-    }
-    if (/^(menu|start over|restart)\b/.test(t)) { clear(); return ["No problem. How can I help?", MENU]; }
-    if (step === "name" && !wantsOther) {
-      if (/^(no|stop|cancel|back|never ?mind)\b/.test(t)) { clear(); return ["No problem, I haven't booked anything. How can I help?", MENU]; }
-      const name = text.trim().replace(/^(my name is|my name's|i am|i'm|it's|this is|under)\s+/i, "").replace(/[.!]+$/, "").slice(0, 40);
-      if (!/\p{L}/u.test(name) || /\?/.test(name)) return ["What name should I put on the visit?", []];
-      const v = { service, day, time, name }; visits.push(v); clear();
-      tell(`New visit: ${label(v.day)}, ${hm(v.time)}`, `${name}, ${v.service[0].toLowerCase()}, ${v.service[1]} minutes`);
-      return [`You're booked, ${name}: ${v.service[0].toLowerCase()} ${said(v.day)} at ${hm(v.time)}. Message here if you need to change it.`, ["Cancel a visit", "Opening hours"]];
-    }
-    if (step === "cancel") {
-      const v = visits[visits.length - 1]; clear();
-      if (/^(yes|yeah|yep|ok|okay|sure|please|cancel)\b/.test(t)) {
-        visits.pop();
-        tell(`Cancelled: ${label(v.day)}, ${hm(v.time)}`, `${v.name}, ${v.service[0].toLowerCase()}. The time is free again.`);
-        return ["Done, it's cancelled. Would you like a new time?", ["Book a visit", "No, thanks"]];
-      }
-      if (/^(no|keep)\b/.test(t)) return ["Okay, nothing has changed. Anything else?", MENU];
-    }
-    if (/\b(person|human|someone|call me|call back|receptionist)\b/.test(t)) {
-      clear();
-      if (!flagged) tell("Please call back", `"${text}"`);
-      return [flagged ? "The team has your message and will call you." : "I've asked the team to call you. In the real one, they'd see your number.", MENU];
-    }
-    if (/\b(cancel\w*|resched\w*|change|move|can't (make|come)|cannot (make|come))\b/.test(t)) {
-      clear();
-      const v = visits[visits.length - 1];
-      if (!v) return ["You don't have a visit booked yet. Shall I find you a time?", MENU];
-      step = "cancel";
-      return [`You have a ${v.service[0].toLowerCase()} ${said(v.day)} at ${hm(v.time)}. Shall I cancel it?`, ["Yes, cancel it", "Keep it"]];
-    }
-    if (/\b(price\w*|cost\w*|how much|insurance|pay\w*)\b/.test(t)) {
-      tell("Question for the team", `"${text}"`);
-      return ["I don't want to guess a price, so I've passed your question to the team. Shall I find you a time while you wait?", ["Book a visit", "No, thanks"]];
-    }
-    if (/\b(antibiotic\w*|medicine\w*|painkiller\w*|ibuprofen|paracetamol|dose|diagnos\w*|infect\w*)\b/.test(t)) {
-      tell("Question for the dentist", `"${text}"`);
-      return ["I can't give medical advice, so I've passed this to the team. Would you like to see the dentist?", ["Book a visit", "Talk to a person"]];
-    }
-    if (/\b(hours?|open|close[sd]?|opening)\b/.test(t)) return ["We're open Monday to Friday 09:00 to 18:00, and Saturday 09:00 to 13:00. We're closed on Sunday.", ["Book a visit", "Talk to a person"]];
-    if (/^(no|no,? thanks?|thanks?|thank you|bye|that's all)\b/.test(t)) { clear(); return ["You're welcome. Message here any time.", MENU]; }
-
-    const s = SERVICES.find((x) => x[2].test(t)), d = findDay(t), h = findTime(t);
-    if (/\b(another|different|other) (day|time)\b/.test(t)) { time = undefined; if (/day/.test(t)) day = undefined; return next(); }
-    if (s || d !== undefined || h !== undefined || /\b(book\w*|appointment\w*|visit|slot|available|see (a|the) dentist)\b/.test(t)) {
-      if (s) service = s;
-      if (d !== undefined) { if (d !== day) time = undefined; day = d; }
-      if (h !== undefined) time = h;
-      return next();
-    }
-    if (step === "service" || step === "day" || step === "time") { const [q, o] = next(); return [`Sorry, I didn't catch that. ${q}`, o]; }
-    if (/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(t)) return ["Hello! How can I help?", MENU];
-    tell("Question for the team", `"${text}"`);
-    return ["I'm not sure about that one, so I've passed it to the team. Can I help with anything else?", MENU];
-  }
-  const seed = () => { const o = openDays(60).find((x) => x > 0); visits.push({ service: SERVICES[2], day: o, time: free(o, 60)[0], name: "Meera Nair" }); };
-  return { reply, seed };
-}
-
-let agent, turn = 0;
-function bubble(text, me) {
-  const d = document.createElement("div");
-  d.className = me ? "m me" : "m"; d.textContent = text;
-  $("talk").append(d); $("talk").scrollTop = $("talk").scrollHeight;
-  return d;
-}
-function options(list) {
-  $("opts").replaceChildren(...list.map((o) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = o; b.onclick = () => { say(o); $("msg").focus({ preventScroll: true }); };
-    return b;
-  }));
-  $("talk").scrollTop = $("talk").scrollHeight;
-}
-function tell(title, detail, hot) {
-  $("sees").querySelector("p")?.remove();
-  const d = document.createElement("div"), b = document.createElement("b");
-  if (hot) d.className = "hot";
-  b.textContent = title; d.append(b, detail); $("sees").prepend(d);
-}
-function say(text) {
-  if (!text.trim()) return;
-  const mine = ++turn;
-  bubble(text, true); options([]);
-  const [answer, choices] = agent.reply(text), wait = bubble("Typing…");
-  setTimeout(() => {
-    wait.textContent = answer; $("talk").scrollTop = $("talk").scrollHeight;
-    if (mine === turn) options(choices);
-  }, 600);
-}
-function start(name, first) {
-  turn++;
-  for (const b of $("picks").children) b.setAttribute("aria-pressed", b.dataset.name === name);
-  $("talk").replaceChildren();
-  const empty = document.createElement("p"); empty.textContent = "Nothing yet. Book a visit and it appears here."; $("sees").replaceChildren(empty);
-  agent = createAgent(tell);
-  if (name === "Cancel a visit") agent.seed();
-  bubble("Hi, this is the automated front desk at Sample Dental Clinic. How can I help?");
-  first ? say(first) : options(MENU);
-}
-for (const [name, first] of [["Book a cleaning", "Hi, do you have anything for a cleaning this week?"], ["Cancel a visit", "I can't make it to my visit, sorry"], ["Tooth pain", "My tooth has been hurting since last night"]]) {
-  const b = document.createElement("button"), t = document.createElement("strong"), q = document.createElement("span");
-  b.type = "button"; b.dataset.name = name; t.textContent = name; q.textContent = first; b.append(t, q);
-  b.onclick = () => start(name, first); $("picks").append(b);
-}
-$("again").onclick = () => start();
-$("write").onsubmit = (e) => { e.preventDefault(); const t = $("msg").value; $("msg").value = ""; say(t); };
-start();
-
-$("form").onsubmit = (e) => {
-  e.preventDefault();
-  const text = encodeURIComponent(`Hi, I'd like to hear about the Marlowbell pilot. Business: ${$("clinic").value.trim()}, ${$("city").value.trim()}.`);
-  if (CONTACT.whatsapp) location.href = `https://wa.me/${CONTACT.whatsapp}?text=${text}`;
-  else if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=Marlowbell%20pilot&body=${text}`;
-  else $("status").textContent = "This page is a draft, so messages can't be sent yet.";
-};
-}
-</script>
+<footer><div><span>An automated front desk for clinics, coaching institutes, schools and gyms</span><a class="go" href="#contact">Ask for a free pilot</a></div><div class="out" aria-hidden="true">Marlowbell</div></footer>
+<div id="cur" aria-hidden="true" hidden><b></b></div>
+<script src="chat.js"></script>
+<script src="motion.js"></script>
 <script type="module">{const h=self.claude?.hot,f=["clinic","city"].map(i=>document.getElementById(i));addEventListener("input",()=>h?.snapshot(()=>f.map(e=>e.value)));h?.ready(d=>{if(Array.isArray(d))f.forEach((e,i)=>e.value||=d[i]??"")})}</script>
 </body>
 </html>

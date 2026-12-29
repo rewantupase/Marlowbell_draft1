@@ -14,7 +14,7 @@ const log = (what, d = {}) => console.log(JSON.stringify({ at: new Date().toISOS
 const stop = (why) => { console.error(why); process.exit(1); };
 
 // The look the staff desk shares with the demo, and nothing else from that folder
-const LOOK = { "/style.css": "text/css; charset=utf-8", "/calendar.js": "text/javascript; charset=utf-8", "/glass.js": "text/javascript; charset=utf-8", "/backdrop.webp": "image/webp" };
+const LOOK = { "/style.css": "text/css; charset=utf-8", "/night.css": "text/css; charset=utf-8", "/calendar.js": "text/javascript; charset=utf-8", "/glass.js": "text/javascript; charset=utf-8", "/backdrop.webp": "image/webp" };
 for (const f of ["gloock-latin-400", "hanken-grotesk-latin-wght", "hanken-grotesk-latin-ext-wght"]) LOOK[`/fonts/${f}-normal.woff2`] = "font/woff2";
 const pack = env.BUSINESS_FILE ? JSON.parse(readFileSync(resolve(env.BUSINESS_FILE), "utf8")) : { ...globalThis.PACKS.clinic, lang: "en" };
 for (const k of ["name", "city", "kind", "offers", "faqs", "open", "close", "satClose", "person", "people", "staff", "unit", "unitHi"]) if (pack[k] === undefined) stop(`The business file is missing "${k}".`);

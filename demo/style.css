@@ -62,8 +62,7 @@ main{overflow-y:auto;overscroll-behavior:contain;padding:24px clamp(14px,1.9vw,3
 .m{max-width:86%;padding:9px 14px;border-radius:6px 18px 18px;background:#ece6da;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere;line-height:1.42}.m.me,.m.out{align-self:flex-end;border-radius:18px 6px 18px 18px;background:#e6dfd0}.m.live{opacity:.65}
 .opts{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;min-height:52px;flex:none;scrollbar-width:none}.opts button{flex:none;font-size:14px;color:var(--brand)}
 #write{display:flex;gap:7px;padding:2px 12px 10px}#write input{border-radius:99px}#send{flex:none}.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 16px}.keys button{min-height:48px}#dial.end,#dial.end:hover:enabled{background:linear-gradient(#e0364a,#b81627);border-color:#a11322}
-.phone.chat .talk{background:#efeae2}.chat .bar{background:radial-gradient(130% 150% at 90% -30%,#2f9079 0,#0b5c4b 45%,#07463a 100%)}.chat .wave,.chat .keys{display:none}.chat .m{background:#fff;box-shadow:0 1px 1px #0002}.chat .m.me{background:#d9fdd3}.chat .opts{background:#efeae2}.chat .opts button{border-color:transparent;color:#0b5c4b;background:#fff}.chat #write{padding:10px 12px 16px}.chat #send,.chat #send:hover:enabled{background:linear-gradient(#137560,#0b5c4b);border-color:#0b5c4b;box-shadow:inset 0 1px 0 #ffffff40}
-.m time{display:none}.chat .m time{display:block;text-align:right;font-size:13px;color:#5b6660;line-height:1.1;margin-top:3px}
+.wa .bar,.wa .wave,.wa .keys,.phone:not(.wa) .wa-top,.phone:not(.wa) #write svg{display:none}.phone:not(.wa) .pill{flex:1}.m time{display:none}
 .voice{font-size:14px;margin-top:10px;min-height:21px;color:var(--soft)}
 
 /* the diary */

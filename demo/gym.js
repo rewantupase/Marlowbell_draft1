@@ -55,10 +55,10 @@ function chart(m, redraw) {
   const lo = Math.min(...l.map((x) => x.kg)), hi = Math.max(...l.map((x) => x.kg)), a = G.gap(l[0].d, l.at(-1).d) || 1, X = (x) => 8 + G.gap(l[0].d, x.d) / a * 244, Y = (x) => 88 - (x.kg - lo) / (hi - lo || 1) * 58;
   const ns = "http://www.w3.org/2000/svg", s = (t, o, text) => { const e = document.createElementNS(ns, t); for (const k in o) e.setAttribute(k, o[k]); if (text) e.textContent = text; return e; };
   const f = l[0], z = l.at(-1), svg = s("svg", { viewBox: "0 0 260 120", role: "img", "aria-label": `${lift[m.id]}: ${f.kg} kg on ${nice(f.d)}, ${z.kg} kg on ${nice(z.d)}` });
-  svg.append(s("path", { d: "M8 98H252", stroke: "#e4dfe1" }));
-  if (l.length > 1) svg.append(s("path", { d: "M" + l.map((x) => `${X(x).toFixed(1)} ${Y(x).toFixed(1)}`).join("L"), fill: "none", stroke: "#2a2520", "stroke-width": 2.5, "stroke-linejoin": "round" }));
-  const T = (x, y, t, anchor, bold) => svg.append(s("text", { x, y, "font-size": 13, "text-anchor": anchor, fill: bold ? "#1f1a1d" : "#5f575b", "font-weight": bold ? 600 : 400 }, t));
-  const zx = l.length > 1 ? X(z) : 8; svg.append(s("circle", { cx: zx, cy: Y(z), r: 4.5, fill: "#2a2520" })); T(l.length > 1 ? 252 : 8, Y(z) - 10, `${z.kg} kg`, l.length > 1 ? "end" : "start", 1); T(8, 115, l.length > 1 ? `${nice(f.d)}, ${f.kg} kg` : nice(f.d), "start"); if (l.length > 1) { T(252, 115, nice(z.d), "end"); }
+  svg.append(s("path", { d: "M8 98H252", stroke: "#3a3a3d" }));
+  if (l.length > 1) svg.append(s("path", { d: "M" + l.map((x) => `${X(x).toFixed(1)} ${Y(x).toFixed(1)}`).join("L"), fill: "none", stroke: "#d9b877", "stroke-width": 2.5, "stroke-linejoin": "round" }));
+  const T = (x, y, t, anchor, bold) => svg.append(s("text", { x, y, "font-size": 13, "text-anchor": anchor, fill: bold ? "#f0eeea" : "#a8a6a2", "font-weight": bold ? 600 : 400 }, t));
+  const zx = l.length > 1 ? X(z) : 8; svg.append(s("circle", { cx: zx, cy: Y(z), r: 4.5, fill: "#d9b877" })); T(l.length > 1 ? 252 : 8, Y(z) - 10, `${z.kg} kg`, l.length > 1 ? "end" : "start", 1); T(8, 115, l.length > 1 ? `${nice(f.d)}, ${f.kg} kg` : nice(f.d), "start"); if (l.length > 1) { T(252, 115, nice(z.d), "end"); }
   return el("div", { className: "lift" }, sel, svg);
 }
 function drawPlans() {
