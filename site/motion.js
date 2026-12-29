@@ -25,7 +25,10 @@ const rings = [
   ["13:05, lunch break", "Are you open on Saturday?", "Yes, 09:00 to 13:00. Shall I find you a time?"],
 ];
 let n = 0, audio;
+const shine = () => { const s = $("stage"); s.classList.remove("lit"); void s.offsetWidth; s.classList.add("lit"); };
+if (!calm) setTimeout(shine, 750);
 $("ring").onclick = () => {
+  if (!calm) shine();
   [$("when").textContent, $("q").textContent, $("r").textContent] = rings[++n % rings.length];
   for (const e of [$("q"), $("r")]) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; }
   const b = $("ring"); b.classList.remove("dinging"); void b.offsetWidth; b.classList.add("dinging");
