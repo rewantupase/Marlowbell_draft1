@@ -1,0 +1,1 @@
+Three small photographed skies used to light the 3D scenes in `../render.py`. They come from the npm package `@pmndrs/assets` 1.7.0, released under CC0 1.0 (free to use, no credit needed). The website itself doesn't load them.
