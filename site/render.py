@@ -86,7 +86,9 @@ def fog(size, loc, density, scale, low, high, col=(1, 1, 1), g=.5):
     t.links.new(v.outputs[0], o.inputs['Volume']); b = box(size, loc, m, 0, .001); b.modifiers.clear(); return b
 def beads(e, n, s, seed=2):
     # rain standing on the bell
-    random.seed(seed); w = mat('drop', (1, 1, 1), .02); b = part(w, 'BSDF_PRINCIPLED'); b.inputs['Transmission Weight'].default_value = 1; b.inputs['IOR'].default_value = 1.33; v, f = [], []; d = e.children[1].data; P = [p for p in d.polygons if p.area > 1e-5 and p.normal.z > -.1]
+    random.seed(seed); w = mat('drop', (1, 1, 1), .02); t = w.node_tree; mx, cl, gl, fr = (t.nodes.new('ShaderNode' + k) for k in ('MixShader', 'BsdfTransparent', 'BsdfGlossy', 'Fresnel')); gl.inputs['Roughness'].default_value = .04; fr.inputs['IOR'].default_value = 1.5
+    # clear beads: see the paint through them, with a sharp glint and a bright rim
+    t.links.new(calc(w, 'ADD', fr.outputs[0], .1), mx.inputs[0]); t.links.new(cl.outputs[0], mx.inputs[1]); t.links.new(gl.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], part(w, 'OUTPUT_MATERIAL').inputs[0]); v, f = [], []; d = e.children[1].data; P = [p for p in d.polygons if p.area > 1e-5 and p.normal.z > -.1]
     for p in random.choices(P, [p.area for p in P], k=n):
         R = s * random.uniform(.35, 1) ** 2.2; N = p.normal; N = N if N.dot(Vector((p.center.x, p.center.y, p.center.z - .3))) > 0 else -N; A = N.orthogonal().normalized(); B = N.cross(A); at = p.center + A * random.uniform(-.02, .02) + B * random.uniform(-.02, .02); k = len(v)
         for i in range(5):
@@ -297,7 +299,7 @@ if what in ('wide', 'wall'):
     for q in [(-4.2, 62, 3.4), (-6.5, 80, 3.2), (-1.8, 48, 3.0)]: box((.3, .1, .3), q, red, 0, .01)
     for q in range(9): box((.09, .09, 7), (-7.5 + q * .15, 6 + q * 10, 3.5), wall, 0, .001)
     if what == 'wide':
-        box((3.0, 2.3, .5), (1.75, -1.4, .25), crevice(coat(worn(mat('st', (.03, .03, .031), .22, 0, .35, 5), .16, .5, 2), .6, .06), .2), .16, .03); beads(bell((1.75, -1.4, .5), .92), 1500, .021)
+        box((3.0, 2.3, .5), (1.75, -1.4, .25), crevice(coat(worn(mat('st', (.03, .03, .031), .22, 0, .35, 5), .16, .5, 2), .6, .06), .2), .16, .03); beads(bell((1.75, -1.4, .5), .92), 1900, .019)
         area((-3.5, 2, 4.2), (1.7, -1.4, 1), 1, 480, GREY, 4); area((.4, -6.5, 4.6), (1.7, -1.4, .9), 1.4, 170, (.9, .95, 1), 2.5); area((5.6, .8, 2.4), (1.7, -1.4, .9), 1, 520, (1, .5, .16), 2.5)
         cam((0, -12, 1.75), (0, 0, 1.42), 44, .6); sc.camera.data.dof.focus_distance = 10.4
     else: cam((0, -12, 1.75), (0, 0, 1.6), 40, .16); sc.camera.data.dof.focus_distance = 3
