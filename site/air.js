@@ -12,7 +12,7 @@ float swell(vec2 p){return noise(vec3(p*vec2(1.1,2.6),t*.55))*.6+noise(vec3(p*ve
 void main(){
  vec2 uv=fit.xy+q*fit.zw;vec3 f=texture2D(far,uv).rgb;float d=min(-45.*log(max(1.-f.r,.02)),150.);
  vec3 dir=vec3((uv.x-.5)*k.x,(.5-uv.y)*k.y,1.);float warm=0.;
- float water=smoothstep(.3,.9,f.g);
+ float water=smoothstep(.3,.9,f.g)*(1.-smoothstep(27.,31.,d)); // still water far out, so the shore and its windows stay crisp
  if(water>0.){
   vec2 w=dir.xz*(1.35/max(-dir.y,.004));float e=.05,calm=1./(1.+w.y*.09),h=swell(w);
   vec2 g=vec2(swell(w+vec2(e,0.))-h,swell(w+vec2(0.,e))-h)/e;
@@ -22,7 +22,7 @@ void main(){
  }
  vec3 c=texture2D(pic,uv).rgb;c+=vec3(1.,.72,.4)*warm*.2;
  float seen=1.,lit=0.,a=11.,b=min(d,64.),jitter=hash(vec3(gl_FragCoord.xy*.71,1.));                       // walk through the air and gather fog
- if(b>a){float n=float(steps),s=(b-a)/n;for(int i=0;i<14;i++){if(i>=steps)break;vec3 p=dir*(a+(float(i)+jitter)*s);p.y+=1.35;
+ if(b>a){float n=float(steps),s=(b-a)/n;for(int i=0;i<14;i++){if(i>=steps)break;vec3 p=dir*(a+(float(i)+.3+jitter*.4)*s);p.y+=1.35;
   float m=noise(vec3(p.x*.16+t*.05,p.y*.8-t*.03,p.z*.13+t*.02))*.65+noise(vec3(p.x*.45+t*.11,p.y*1.7,p.z*.36))*.35;
   float den=smoothstep(.42,.78,m)*exp(-max(p.y,0.)*.85)*.11*s*smoothstep(11.,17.,p.z);float o=seen*(1.-exp(-den));
   float dist=length(p.xz-vec2(0.,11.))-ring*9.;lit+=o*(1.+3.*exp(-dist*dist*.06)*exp(-ring*.7)*step(.001,ring));seen*=exp(-den);}}
