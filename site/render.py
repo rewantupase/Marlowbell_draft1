@@ -199,7 +199,7 @@ if what in ('back', 'front', 'depth'):
     def fogged(name, col, k, bump=.6):
         m = mat(name, col, .95, 0, bump, 1.5, .4); t = m.node_tree; n = t.nodes; o = n['Material Output'] if 'Material Output' in n else next(x for x in n if x.type == 'OUTPUT_MATERIAL'); p = next(x for x in n if x.type == 'BSDF_PRINCIPLED')
         em = n.new('ShaderNodeEmission'); em.inputs[0].default_value = (*FOG, 1); mx = n.new('ShaderNodeMixShader'); cd = n.new('ShaderNodeCameraData'); g = n.new('ShaderNodeNewGeometry'); sp = n.new('ShaderNodeSeparateXYZ'); t.links.new(g.outputs['Position'], sp.inputs[0])
-        sy = n.new('ShaderNodeMapRange'); sy.inputs['From Min'].default_value = 8; sy.inputs['From Max'].default_value = k; sy.inputs['To Max'].default_value = .62; t.links.new(sp.outputs[1], sy.inputs[0])
+        sy = n.new('ShaderNodeMapRange'); sy.inputs['From Min'].default_value = 8; sy.inputs['From Max'].default_value = k; sy.inputs['To Max'].default_value = .5; t.links.new(sp.outputs[1], sy.inputs[0])
         sz = n.new('ShaderNodeMapRange'); sz.inputs['From Min'].default_value = 0; sz.inputs['From Max'].default_value = 9; sz.inputs['To Min'].default_value = 1; sz.inputs['To Max'].default_value = .28; t.links.new(sp.outputs[2], sz.inputs[0])
         q = n.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; t.links.new(sy.outputs[0], q.inputs[0]); t.links.new(sz.outputs[0], q.inputs[1]); t.links.new(q.outputs[0], mx.inputs[0]); t.links.new(p.outputs[0], mx.inputs[1]); t.links.new(em.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], o.inputs[0]); return m
     if not front:
@@ -213,7 +213,7 @@ if what in ('back', 'front', 'depth'):
         for j in range(ny - 1):
             for i in range(nx - 1): a = j * nx + i; f.append((a, a + 1, a + nx + 1, a + nx))
         me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); hm = fogged('hill', (.05, .05, .052), 105, .35); displace(hm, calc(hm, 'ADD', calc(hm, 'MULTIPLY', noise_at(hm, .55, (1, 1, .6), 13), .75), calc(hm, 'MULTIPLY', noise_at(hm, 2.6, detail=8), .25)), 1.5, .56); me.materials.append(hm); me.polygons.foreach_set('use_smooth', [True] * len(f)); dice(link(bpy.data.objects.new('m', me)), 1.2)
-        sun((-.75, -.22, -.42), .55, 2, (.8, .88, 1))
+        sun((-.8, .18, -.4), 3.4, 2, (.8, .88, 1))
         fog((150, 62, 3.2), (0, 47, 1.62), .02, .16, .1, 2.9, (.96, .97, 1), .35)
         random.seed(4); tv, tf = [], []
         for k in range(1500):
@@ -233,7 +233,7 @@ if what in ('back', 'front', 'depth'):
             for X, Y, Z, a, b in L: q = len(v); v += [(X - a, Y, Z - b), (X + a, Y, Z - b), (X + a, Y, Z + b), (X - a, Y, Z + b)]; f.append((q, q + 1, q + 2, q + 3))
             me = bpy.data.meshes.new('c'); me.from_pydata(v, [], f); me.materials.append(m); return link(bpy.data.objects.new('c', me))
         random.seed(11)
-        for k, n, a in [(.7, 5200, .10), (1.8, 1100, .14), (6, 120, .19)]:
+        for k, n, a in [(.7, 5200, .07), (2.2, 1000, .1), (8, 100, .14)]:
             L = []
             while len(L) < n:
                 X, Z = random.uniform(-190, 190), random.uniform(4, 260); band = math.exp(-((Z - 105 - X * .32) / 34) ** 2)
