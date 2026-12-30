@@ -1,6 +1,7 @@
 # Makes the pictures in site/img. Usage: python render.py SCENE OUT.png WIDTH HEIGHT SAMPLES
-# Scenes: back and front (the hero; taller than wide gives the phone version), wide, wall, clinic, study, gym. 'parts' makes the scroll frames: OUT is then a folder, with FIRST LAST after SAMPLES
-import bpy, sys, math, random
+# Scenes: back and front (the hero; taller than wide gives the phone version), depth (how far away each part of the hero is, for the live fog), wide, wall, clinic, study, gym. 'parts' makes the scroll frames: OUT is then a folder, with FIRST LAST after SAMPLES
+# The light comes from real skies in site/sky (CC0, from the @pmndrs/assets package). grade.py does the colour afterwards
+import bpy, sys, math, random, os
 from mathutils import noise, Vector
 what, out, W, H, N = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -30,8 +31,78 @@ def mat(name, col, rough=.5, metal=0, bump=0, scale=8, var=0, pits=0, coat=0):
             ad = n.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .8; t.links.new(mm.outputs[0], ad.inputs[0]); t.links.new(ns.outputs[0], ad.inputs[2]); h = ad.outputs[0]
         bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = .03; t.links.new(h, bp.inputs['Height']); t.links.new(bp.outputs[0], b.inputs['Normal'])
     return m
-BRASS = lambda: mat('brass', (.74, .54, .31), .3, 1); BLACK = lambda: mat('black', (.006, .006, .006), .42); MATTE = lambda: mat('matte', (.017, .017, .018), .5, 0, .05, 90); STEEL = lambda: mat('steel', (.62, .6, .57), .2, 1)
-CONC = lambda: mat('conc', (.05, .05, .051), .82, 0, .32, 9, .2, 13); ROCK = lambda: mat('rock', (.03, .03, .031), .8, 0, .75, 12, .5); WALL = lambda c=(.075, .074, .073): mat('wall', c, .95, 0, .25, 5, .09)
+def part(m, kind): return next(x for x in m.node_tree.nodes if x.type == kind)
+def noise_at(m, scale, stretch=(1, 1, 1), detail=6, kind=None):
+    n = m.node_tree.nodes; l = m.node_tree.links; c = n.new('ShaderNodeTexCoord'); p = n.new('ShaderNodeMapping'); p.inputs['Scale'].default_value = stretch; t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = detail
+    if kind: t.noise_type = kind
+    l.new(c.outputs['Object'], p.inputs[0]); l.new(p.outputs[0], t.inputs['Vector']); return t.outputs[0]
+def span(m, x, a, b, lo, hi):
+    q = m.node_tree.nodes.new('ShaderNodeMapRange'); m.node_tree.links.new(x, q.inputs[0])
+    for k, v in zip(('From Min', 'From Max', 'To Min', 'To Max'), (a, b, lo, hi)): q.inputs[k].default_value = v
+    return q.outputs[0]
+def calc(m, op, a, b):
+    q = m.node_tree.nodes.new('ShaderNodeMath'); q.operation = op
+    for i, v in enumerate((a, b)):
+        if isinstance(v, (int, float)): q.inputs[i].default_value = v
+        else: m.node_tree.links.new(v, q.inputs[i])
+    return q.outputs[0]
+def worn(m, lo, hi, scale=3.5, turned=0):
+    # roughness map: handling marks, fine dust and, on turned metal, the rings left by the lathe
+    a = calc(m, 'ADD', calc(m, 'MULTIPLY', noise_at(m, scale, detail=9), .7), calc(m, 'MULTIPLY', noise_at(m, scale * 14, (1, 1, 1)), .3))
+    if turned: a = calc(m, 'ADD', calc(m, 'MULTIPLY', a, .6), calc(m, 'MULTIPLY', noise_at(m, turned, (.02, .02, 1), 3), .4))
+    m.node_tree.links.new(span(m, a, .36, .66, lo, hi), part(m, 'BSDF_PRINCIPLED').inputs['Roughness']); return m
+def coat(m, k, rough=.1):
+    # clearcoat: a thin, smooth lacquer over the matte paint
+    b = part(m, 'BSDF_PRINCIPLED'); b.inputs['Coat Weight'].default_value = k; m.node_tree.links.new(span(m, noise_at(m, 5, detail=8), .4, .7, rough * .6, rough * 2.2), b.inputs['Coat Roughness']); return m
+def crevice(m, dist):
+    # ambient occlusion: dirt and shade settle where the surface folds in
+    l = m.node_tree.links; s = part(m, 'BSDF_PRINCIPLED').inputs['Base Color']; o = m.node_tree.nodes.new('ShaderNodeAmbientOcclusion'); o.samples = 8; o.inputs['Distance'].default_value = dist
+    if s.links: l.new(s.links[0].from_socket, o.inputs['Color'])
+    else: o.inputs['Color'].default_value = s.default_value
+    l.new(o.outputs['Color'], s); return m
+def displace(m, h, scale, mid=.5):
+    d = m.node_tree.nodes.new('ShaderNodeDisplacement'); d.inputs['Midlevel'].default_value = mid; d.inputs['Scale'].default_value = scale; m.node_tree.links.new(h, d.inputs['Height']); m.node_tree.links.new(d.outputs[0], part(m, 'OUTPUT_MATERIAL').inputs['Displacement']); m.displacement_method = 'BOTH'; return m
+def dice(o, px=1.0):
+    # cut the mesh into pieces about a pixel wide, so the displacement map moves real geometry
+    if what == 'depth': return o
+    s = o.modifiers.new('dice', 'SUBSURF'); s.subdivision_type = 'SIMPLE'; s.use_adaptive_subdivision = True; s.adaptive_pixel_size = px * max(1, max(W, H) / 1200); return o
+def wet_edge(m, z0, z1):
+    # darker and shinier close to the water
+    l = m.node_tree.links; b = part(m, 'BSDF_PRINCIPLED'); g = m.node_tree.nodes.new('ShaderNodeNewGeometry'); s = m.node_tree.nodes.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Position'], s.inputs[0])
+    dry = span(m, calc(m, 'ADD', s.outputs[2], calc(m, 'MULTIPLY', noise_at(m, 2.2), .22)), z0 + .11, z1 + .11, 0, 1); x = m.node_tree.nodes.new('ShaderNodeVectorMath'); x.operation = 'SCALE'; l.new(b.inputs['Base Color'].links[0].from_socket, x.inputs[0]); l.new(span(m, dry, 0, 1, .3, 1), x.inputs['Scale']); l.new(x.outputs[0], b.inputs['Base Color'])
+    old = b.inputs['Roughness'].links[0].from_socket; l.new(calc(m, 'MULTIPLY', old, span(m, dry, 0, 1, .2, 1)), b.inputs['Roughness']); return m
+def sky(name, k, turn=0, sat=.35, top=None):
+    # HDRI: a photographed sky lights the scene and shows up in every reflection
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; t = w.node_tree; n = t.nodes; b = next(x for x in n if x.type == 'BACKGROUND'); c = n.new('ShaderNodeTexCoord'); p = n.new('ShaderNodeMapping'); p.inputs['Rotation'].default_value[2] = math.radians(turn)
+    e = n.new('ShaderNodeTexEnvironment'); e.interpolation = 'Cubic'; e.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sky', name + '.exr')); h = n.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = sat
+    t.links.new(c.outputs['Generated'], p.inputs[0]); t.links.new(p.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], h.inputs['Color'])
+    lo = n.new('ShaderNodeVectorMath'); lo.operation = 'MINIMUM'; lo.inputs[1].default_value = (top or 60,) * 3; t.links.new(h.outputs[0], lo.inputs[0]); t.links.new(lo.outputs[0], b.inputs[0]); b.inputs[1].default_value = k; return w
+def fog(size, loc, density, scale, low, high, col=(1, 1, 1), g=.5):
+    # volumetric fog: real scattering in a box of air, thick near the ground, with drifting holes in it
+    m = bpy.data.materials.new('fog'); m.use_nodes = True; t = m.node_tree; v = t.nodes.new('ShaderNodeVolumePrincipled'); v.inputs['Color'].default_value = (*col, 1); v.inputs['Anisotropy'].default_value = g
+    ge = t.nodes.new('ShaderNodeNewGeometry'); s = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(ge.outputs['Position'], s.inputs[0]); q = t.nodes.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = scale; q.inputs['Detail'].default_value = 4; p = t.nodes.new('ShaderNodeMapping'); p.inputs['Scale'].default_value = (.5, .8, 2.4); t.links.new(ge.outputs['Position'], p.inputs[0]); t.links.new(p.outputs[0], q.inputs['Vector'])
+    d = calc(m, 'MULTIPLY', calc(m, 'MULTIPLY', span(m, q.outputs[0], .38, .66, .12, 1), span(m, s.outputs[2], low, high, 1, 0)), density); t.links.new(d, v.inputs['Density']); o = part(m, 'OUTPUT_MATERIAL')
+    for x in list(o.inputs['Surface'].links): t.links.remove(x)
+    t.links.new(v.outputs[0], o.inputs['Volume']); b = box(size, loc, m, 0, .001); b.modifiers.clear(); return b
+def beads(e, n, s, seed=2):
+    # rain standing on the bell
+    random.seed(seed); w = mat('drop', (1, 1, 1), .02); b = part(w, 'BSDF_PRINCIPLED'); b.inputs['Transmission Weight'].default_value = 1; b.inputs['IOR'].default_value = 1.33; v, f = [], []; d = e.children[1].data; P = [p for p in d.polygons if p.area > 1e-5 and p.normal.z > -.1]
+    for p in random.choices(P, [p.area for p in P], k=n):
+        R = s * random.uniform(.35, 1) ** 2.2; N = p.normal; N = N if N.dot(Vector((p.center.x, p.center.y, p.center.z - .3))) > 0 else -N; A = N.orthogonal().normalized(); B = N.cross(A); at = p.center + A * random.uniform(-.02, .02) + B * random.uniform(-.02, .02); k = len(v)
+        for i in range(5):
+            a = math.pi / 2 * i / 5
+            for j in range(12): u = math.tau * j / 12; v.append(at + (A * math.cos(u) + B * math.sin(u)) * R * math.cos(a) + N * R * .62 * math.sin(a))
+        v.append(at + N * R * .62)
+        for i in range(4):
+            for j in range(12): f.append((k + i * 12 + j, k + i * 12 + (j + 1) % 12, k + i * 12 + 12 + (j + 1) % 12, k + i * 12 + 12 + j))
+        for j in range(12): f.append((k + 48 + j, k + 48 + (j + 1) % 12, k + 60))
+    me = bpy.data.meshes.new('d'); me.from_pydata([tuple(x) for x in v], [], f); me.polygons.foreach_set('use_smooth', [True] * len(f)); me.materials.append(w); o = link(bpy.data.objects.new('d', me)); o.parent = e; return o
+BRASS = lambda: worn(mat('brass', (.74, .54, .31), .3, 1), .16, .42, 4, 26); BLACK = lambda: coat(worn(mat('black', (.006, .006, .006), .42), .32, .6), .5, .12); MATTE = lambda: coat(worn(mat('matte', (.0085, .0085, .009), .5, 0, .06, 90), .4, .66), .32, .16); STEEL = lambda: worn(mat('steel', (.62, .6, .57), .2, 1), .12, .34, 4, 30)
+CONC = lambda: mat('conc', (.05, .05, .051), .82, 0, .32, 9, .2, 13); 
+def ROCK():
+    m = mat('rock', (.05, .049, .048), .8, 0, .5, 26, .6); h = calc(m, 'ADD', calc(m, 'MULTIPLY', noise_at(m, 3.2, (1, 1, 1.8), 12), .72), calc(m, 'MULTIPLY', noise_at(m, 17, detail=9), .28))
+    return displace(wet_edge(crevice(worn(m, .55, .95, 6), .3), .02, .26), h, .16)
+WALL = lambda c=(.075, .074, .073): mat('wall', c, .95, 0, .25, 5, .09)
 def lathe(pts, m, loc=(0, 0, 0), seg=160):
     # round the corners of the outline, then spin it
     P = [Vector((x, y)) for x, y, *_ in pts]; R = [p[2] if len(p) > 2 else 0 for p in pts]; o = []
@@ -94,7 +165,7 @@ def world(col, k):
 def gobo(loc, size, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.scale = size; o.data.materials.append(mat('g', (.1, .09, .08), 1)); o.visible_camera = False; o.visible_glossy = False
 GREY = (.86, .9, 1); WARM = (1, .9, .78)
-if what in ('back', 'front'):
+if what in ('back', 'front', 'depth'):
     # A lake at dusk. 'back' is the scenery, 'front' the bell and its rocks cut out, so the page can put its name between them.
     FOG = (.20, .205, .215); tall = H > W; front = what == 'front'
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; t = w.node_tree; n = t.nodes; b = next(x for x in n if x.type == 'BACKGROUND')
@@ -104,10 +175,31 @@ if what in ('back', 'front'):
     ma = n.new('ShaderNodeMath'); ma.operation = 'MULTIPLY_ADD'; ma.inputs[1].default_value = .14; t.links.new(cl.outputs[0], ma.inputs[0]); t.links.new(x.outputs[2], ma.inputs[2]); t.links.new(ma.outputs[0], r.inputs[0])
     e = r.color_ramp.elements; e[0].position = .05; e[0].color = (.40, .385, .37, 1); e[1].position = .75; e[1].color = (.004, .004, .005, 1); z = e.new(.16); z.color = (.15, .15, .155, 1); z = e.new(.3); z.color = (.026, .027, .03, 1)
     sx = n.new('ShaderNodeMapRange'); sx.inputs['From Min'].default_value = -.2; sx.inputs['From Max'].default_value = 1; sx.inputs['To Min'].default_value = .12; sx.inputs['To Max'].default_value = 1; t.links.new(x.outputs[1], sx.inputs[0]); t.links.new(r.outputs[0], b.inputs[0]); t.links.new(sx.outputs[0], b.inputs[1])
+    seen = w; w = sky('dawn', .075, 205, .4); t = w.node_tree; n = t.nodes; b2 = next(x for x in n if x.type == 'BACKGROUND'); out2 = next(x for x in n if x.type == 'OUTPUT_WORLD'); lp = n.new('ShaderNodeLightPath'); mx = n.new('ShaderNodeMixShader')
+    # the camera and the lake look at the drawn dusk, sharp at any size; everything else is lit by, and reflects, the photograph
+    gr = bpy.data.node_groups.new('dusk', 'ShaderNodeTree'); gr.interface.new_socket('Background', in_out='OUTPUT', socket_type='NodeSocketShader'); twin = {}
+    for x in seen.node_tree.nodes:
+        if x.type == 'OUTPUT_WORLD': continue
+        q = gr.nodes.new(x.bl_idname); twin[x.name] = q
+        if x.type == 'MATH': q.operation = x.operation
+        for i, s in enumerate(x.inputs):
+            if hasattr(s, 'default_value') and i < len(q.inputs):
+                try: q.inputs[i].default_value = s.default_value
+                except Exception: pass
+        if x.type == 'VALTORGB':
+            while len(q.color_ramp.elements) < len(x.color_ramp.elements): q.color_ramp.elements.new(.5)
+            for a, z in zip(q.color_ramp.elements, x.color_ramp.elements): a.position = z.position; a.color = z.color
+    for l in seen.node_tree.links:
+        if l.to_node.type == 'OUTPUT_WORLD': continue
+        i = list(l.from_node.outputs).index(l.from_socket); j = list(l.to_node.inputs).index(l.to_socket); gr.links.new(twin[l.from_node.name].outputs[i], twin[l.to_node.name].inputs[j])
+    go = gr.nodes.new('NodeGroupOutput'); gr.links.new(next(q for q in twin.values() if q.type == 'BACKGROUND').outputs[0], go.inputs[0]); gn = n.new('ShaderNodeGroup'); gn.node_tree = gr
+    own = n.new('ShaderNodeMath'); own.operation = 'MAXIMUM'; t.links.new(lp.outputs['Is Camera Ray'], own.inputs[0])
+    if not front: t.links.new(lp.outputs['Is Glossy Ray'], own.inputs[1])
+    t.links.new(own.outputs[0], mx.inputs[0]); t.links.new(b2.outputs[0], mx.inputs[1]); t.links.new(gn.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], out2.inputs[0])
     def fogged(name, col, k, bump=.6):
         m = mat(name, col, .95, 0, bump, 1.5, .4); t = m.node_tree; n = t.nodes; o = n['Material Output'] if 'Material Output' in n else next(x for x in n if x.type == 'OUTPUT_MATERIAL'); p = next(x for x in n if x.type == 'BSDF_PRINCIPLED')
         em = n.new('ShaderNodeEmission'); em.inputs[0].default_value = (*FOG, 1); mx = n.new('ShaderNodeMixShader'); cd = n.new('ShaderNodeCameraData'); g = n.new('ShaderNodeNewGeometry'); sp = n.new('ShaderNodeSeparateXYZ'); t.links.new(g.outputs['Position'], sp.inputs[0])
-        sy = n.new('ShaderNodeMapRange'); sy.inputs['From Min'].default_value = 8; sy.inputs['From Max'].default_value = k; sy.inputs['To Max'].default_value = .95; t.links.new(sp.outputs[1], sy.inputs[0])
+        sy = n.new('ShaderNodeMapRange'); sy.inputs['From Min'].default_value = 8; sy.inputs['From Max'].default_value = k; sy.inputs['To Max'].default_value = .62; t.links.new(sp.outputs[1], sy.inputs[0])
         sz = n.new('ShaderNodeMapRange'); sz.inputs['From Min'].default_value = 0; sz.inputs['From Max'].default_value = 9; sz.inputs['To Min'].default_value = 1; sz.inputs['To Max'].default_value = .28; t.links.new(sp.outputs[2], sz.inputs[0])
         q = n.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; t.links.new(sy.outputs[0], q.inputs[0]); t.links.new(sz.outputs[0], q.inputs[1]); t.links.new(q.outputs[0], mx.inputs[0]); t.links.new(p.outputs[0], mx.inputs[1]); t.links.new(em.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], o.inputs[0]); return m
     if not front:
@@ -120,7 +212,9 @@ if what in ('back', 'front'):
                 v.append((X, y, h))
         for j in range(ny - 1):
             for i in range(nx - 1): a = j * nx + i; f.append((a, a + 1, a + nx + 1, a + nx))
-        me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); me.materials.append(fogged('hill', (.035, .035, .037), 95)); me.polygons.foreach_set('use_smooth', [True] * len(f)); link(bpy.data.objects.new('m', me))
+        me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); hm = fogged('hill', (.05, .05, .052), 105, .35); displace(hm, calc(hm, 'ADD', calc(hm, 'MULTIPLY', noise_at(hm, .55, (1, 1, .6), 13), .75), calc(hm, 'MULTIPLY', noise_at(hm, 2.6, detail=8), .25)), 1.5, .56); me.materials.append(hm); me.polygons.foreach_set('use_smooth', [True] * len(f)); dice(link(bpy.data.objects.new('m', me)), 1.2)
+        sun((-.75, -.22, -.42), .55, 2, (.8, .88, 1))
+        fog((150, 62, 3.2), (0, 47, 1.62), .02, .16, .1, 2.9, (.96, .97, 1), .35)
         random.seed(4); tv, tf = [], []
         for k in range(1500):
             q = random.choice(v[:nx * 70]); X, y, h = q
@@ -161,7 +255,7 @@ if what in ('back', 'front'):
             keep = 0 if not flat else max(0, min(1, (1.42 - math.hypot(p.x, p.y)) / .36)); drop = (max(0, d - .45) ** 1.7 * .95 + (n1 - .9) * .16 + noise.fractal(p * 5 + k, 1, 2, 6) * .035) * hz * 1.5
             p.z -= up * drop * (1 - keep)
             if keep: p.z = p.z * (1 - keep) + keep * (hz - .012 + noise.fractal(p * 9 + k, 1, 2, 4) * .006)
-        hide.append(o); return o
+        hide.append(dice(o, .9)); return o
     boulder((4.3, 3.0, 1.3), (0, .1, -.1), .18, 5, 1)
     for a in [((2.1, 1.7, 1.0), (-3.3, .5, -.12), .6, 9), ((1.7, 1.3, .8), (3.25, -.2, -.14), 1.1, 12), ((.8, .7, .5), (-2.1, -1.8, -.1), .3, 15), ((1.0, .8, .55), (4.75, .9, -.1), .9, 17), ((.6, .5, .4), (1.9, -1.9, -.09), .2, 21), ((1.5, 1.1, .75), (-5.2, 1.6, -.12), .2, 23), ((.5, .4, .32), (2.65, -1.55, -.08), .8, 27)]: boulder(*a)
     e = bell((0, 0, .535), 1.0); hide += list(e.children)
@@ -175,6 +269,13 @@ if what in ('back', 'front'):
     else:
         for x in [o for o in sc.objects if o.type == 'LIGHT']: x.data.specular_factor = .15
     C = cam((0, -11, 1.35), (0, 0, 1.35), 50 if not tall else 62)
+    if what == 'depth':
+        # red: distance. green: the lake
+        for o in list(sc.objects):
+            if o.type == 'MESH' and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.split('.')[0] in ('fog', 'st', 'win'): bpy.data.objects.remove(o)
+        m = bpy.data.materials.new('far'); m.use_nodes = True; t = m.node_tree; cd = t.nodes.new('ShaderNodeCameraData'); g = t.nodes.new('ShaderNodeNewGeometry'); s = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(g.outputs['Position'], s.inputs[0]); cc = t.nodes.new('ShaderNodeCombineColor'); e = t.nodes.new('ShaderNodeEmission')
+        t.links.new(calc(m, 'SUBTRACT', 1, calc(m, 'POWER', 2.718, calc(m, 'MULTIPLY', cd.outputs['View Distance'], -1 / 45))), cc.inputs[0]); t.links.new(calc(m, 'LESS_THAN', s.outputs[2], .004), cc.inputs[1]); t.links.new(cc.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], part(m, 'OUTPUT_MATERIAL').inputs[0]); bpy.context.view_layer.material_override = m
+        w = bpy.data.worlds.new('far'); w.use_nodes = True; sc.world = w; b = next(x for x in w.node_tree.nodes if x.type == 'BACKGROUND'); b.inputs[0].default_value = (1, 0, 0, 1); b.inputs[1].default_value = 1; sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.cycles.use_denoising = False
 if what in ('wide', 'wall'):
     # After closing time in the rain: lit windows run away down a wet street
     def em(col, k, tex=0):
@@ -183,7 +284,7 @@ if what in ('wide', 'wall'):
             c = n.new('ShaderNodeTexCoord'); mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.35, .35, 2.2); ns = n.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 1.6; r = n.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .36; r.color_ramp.elements[0].color = (.09, .03, .006, 1); r.color_ramp.elements[1].position = .7; r.color_ramp.elements[1].color = (1, .36, .07, 1)
             t.links.new(c.outputs['Object'], mp.inputs[0]); t.links.new(mp.outputs[0], ns.inputs['Vector']); t.links.new(ns.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], e.inputs[0])
         t.links.new(e.outputs[0], o.inputs[0]); return m
-    world((.05, .065, .1), .5); wet = mat('wet', (.012, .012, .013), .16, 0, .5, 3.2); box((200, 200, .1), (0, 60, -.05), wet, 0, .001)
+    sky('night', .16, 0, .7).cycles_visibility.camera = False; wet = mat('wet', (.012, .012, .013), .16, 0, .5, 3.2); box((200, 200, .1), (0, 60, -.05), wet, 0, .001); fog((60, 90, 6.5), (0, 40, 3.3), .009, .2, .5, 6.4, (.9, .94, 1), .55)
     n = wet.node_tree.nodes; b = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); ns = next(x for x in n if x.type == 'TEX_NOISE' and x.inputs['Scale'].default_value < 1); mr = n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = .42; mr.inputs['From Max'].default_value = .62; mr.inputs['To Min'].default_value = .05; mr.inputs['To Max'].default_value = .34; wet.node_tree.links.new(ns.outputs[0], mr.inputs[0]); wet.node_tree.links.new(mr.outputs[0], b.inputs['Roughness'])
     wall = mat('w', (.02, .021, .026), .45, 0, .2, 5); ang = math.radians(98); dx, dy = math.cos(ang), math.sin(ang); amber = em((1, .5, .15), 1.7, 1); strip = em((1, .66, .3), 9); cold = em((.85, .93, 1), 12); red = em((1, .03, .02), 60)
     P = lambda d, off=0: (7.6 + dx * d + dy * off, -7 + dy * d - dx * off)
@@ -196,7 +297,7 @@ if what in ('wide', 'wall'):
     for q in [(-4.2, 62, 3.4), (-6.5, 80, 3.2), (-1.8, 48, 3.0)]: box((.3, .1, .3), q, red, 0, .01)
     for q in range(9): box((.09, .09, 7), (-7.5 + q * .15, 6 + q * 10, 3.5), wall, 0, .001)
     if what == 'wide':
-        box((3.0, 2.3, .5), (1.75, -1.4, .25), mat('st', (.03, .03, .031), .22, 0, .35, 5), .16, .03); bell((1.75, -1.4, .5), .92)
+        box((3.0, 2.3, .5), (1.75, -1.4, .25), crevice(coat(worn(mat('st', (.03, .03, .031), .22, 0, .35, 5), .16, .5, 2), .6, .06), .2), .16, .03); beads(bell((1.75, -1.4, .5), .92), 1500, .021)
         area((-3.5, 2, 4.2), (1.7, -1.4, 1), 1, 480, GREY, 4); area((.4, -6.5, 4.6), (1.7, -1.4, .9), 1.4, 170, (.9, .95, 1), 2.5); area((5.6, .8, 2.4), (1.7, -1.4, .9), 1, 520, (1, .5, .16), 2.5)
         cam((0, -12, 1.75), (0, 0, 1.42), 44, .6); sc.camera.data.dof.focus_distance = 10.4
     else: cam((0, -12, 1.75), (0, 0, 1.6), 40, .16); sc.camera.data.dof.focus_distance = 3
@@ -207,7 +308,7 @@ def insides():
     g.append(tube([(.1, -.06, .36), (.26, -.12, .37), (.38, -.18, .42), (.46, -.21, .47)], .032, st)); bpy.ops.mesh.primitive_uv_sphere_add(radius=.085, location=(.47, -.22, .49), segments=48, ring_count=24); o = bpy.context.object; o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); o.data.materials.append(b); g.append(o)
     g.append(lathe([(0, .27), (.055, .27), (.055, .42, .02), (0, .42)], st, (-.52, .1, -.08))); return g
 if what == 'parts':
-    sc.render.film_transparent = True; sc.render.use_persistent_data = True; world((.5, .52, .56), .06); e = bell(); base, dome, stem, knob = e.children; inner = insides()
+    sc.render.film_transparent = True; sc.render.use_persistent_data = True; sky('studio', .035, 60, .2, 30); e = bell(); base, dome, stem, knob = e.children; inner = insides()
     area((-4.4, 1.4, 3.2), (0, 0, 1.1), 1, 520, (1, .97, .94), 5); area((4.4, .8, 2.8), (0, 0, 1.1), .8, 380, GREY, 5); area((-1, -3.4, 6), (0, 0, 1), 2.2, 230, (1, .97, .94)); area((-3, -6, 1.2), (0, 0, 1), 1.6, 110, (1, .96, .92), 3)
     F, L = int(sys.argv[6]), int(sys.argv[7]); T = 39; ez = lambda x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, x))); cam((0, -10, 3), (0, 0, .6), 100); C = sc.camera; mv = [(knob, 1.62, 0, .45), (stem, 1.42, .04, .5), (dome, .98, .16, .72)]
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
@@ -220,7 +321,7 @@ if what == 'parts':
         sc.render.filepath = f'{out}/{i:02d}.png'; bpy.ops.render.render(write_still=True)
     sys.exit()
 if what in ('clinic', 'study', 'gym'):
-    world((.5, .52, .56), .06); g = mat('back', (.034, .034, .035), .9, 0, .2, 5, .07); box((40, 40, .2), (0, 0, -.1), g, 0, .001); area((-3.6, 1.8, 3.4), (0, 0, .3), 1, 420, (1, .97, .93), 4); area((3.8, 1.2, 2.6), (0, 0, .3), .7, 230, GREY, 4); area((-1, -3, 5), (0, 0, .3), 1.8, 150)
+    sky('studio', .028, 60, .2, 30); g = crevice(worn(mat('back', (.034, .034, .035), .9, 0, .2, 5, .07), .5, .95, 1.4), .5); box((40, 40, .2), (0, 0, -.1), g, 0, .001); area((-3.6, 1.8, 3.4), (0, 0, .3), 1, 420, (1, .97, .93), 4); area((3.8, 1.2, 2.6), (0, 0, .3), .7, 230, GREY, 4); area((-1, -3, 5), (0, 0, .3), 1.8, 150)
     if what == 'clinic':
         st = STEEL(); bl = MATTE(); lathe([(0, .02), (.62, .02, .03), (.66, .1, .04), (.6, .16, .04), (.24, .2, .04), (.2, .42, .05), (.42, .46, .03), (.44, .54, .04), (.36, .57), (0, .575)], st, (-.35, -.35, 0)); tube([(-.15, -.35, .34), (.35, -.35, .34), (.95, -.5, .1), (1.5, .1, .09), (1.1, .95, .1), (.2, 1.05, .1), (-.9, .9, .1), (-1.6, 1.5, .1), (-2.4, 2.6, .1)], .085, bl); cam((-.6, -5.2, 5.0), (.12, .12, .1), 62, 5.6)
     if what == 'study':

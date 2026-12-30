@@ -13,7 +13,9 @@ const passing = (e) => { const [t, h] = spot.get(e); return clamp((y + H - t) / 
 
 /* 1. The lake: three depths, moved by the scroll and the pointer */
 const stage = track($("stage").parentElement), layers = all(".layer", stage), word = stage.querySelector(".word");
-function hero() {
+const lake = liveLake(stage, calm);
+function hero(time) {
+  lake?.draw(time);
   const p = clamp(y / H, 0, 1.4);
   for (const l of layers) { const d = +l.dataset.d; l.style.transform = `translate3d(${px * d * .8}px,${py * d * .45 + p * (d < 0 ? 70 : -40)}px,0) scale(${1 + p * (d < 0 ? .03 : .16)})`; }
   word.style.transform = `translate3d(${px * 5}px,${p * -H * .16 + py * 3}px,0)`; word.style.opacity = clamp(1.5 - p * 1.3);
@@ -25,7 +27,7 @@ const rings = [
   ["13:05, lunch break", "Are you open on Saturday?", "Yes, 09:00 to 13:00. Shall I find you a time?"],
 ];
 let n = 0, audio;
-const shine = () => { const s = $("stage"); s.classList.remove("lit"); void s.offsetWidth; s.classList.add("lit"); };
+const shine = () => { const s = $("stage"); s.classList.remove("lit"); void s.offsetWidth; s.classList.add("lit"); lake?.strike(); };
 if (!calm) setTimeout(shine, 750);
 $("ring").onclick = () => {
   if (!calm) shine();
@@ -92,11 +94,12 @@ function apart() {
 }
 
 /* 4. The street picture opens out, and it rains */
-const grow = track($("grow")), rain = $("rain"), rp = rain.getContext("2d"), drops = Array.from({ length: 150 }, () => [Math.random(), Math.random(), .4 + Math.random() * .6]); let was = 0;
+const grow = track($("grow")), rain = $("rain"), rp = rain.getContext("2d"), drops = Array.from({ length: 150 }, () => [Math.random(), Math.random(), .4 + Math.random() * .6]), splash = Array.from({ length: 46 }, () => [Math.random(), Math.random(), Math.random()]); let was = 0;
 function street(time) {
   grow.style.setProperty("--g", calm ? 1 : ease(clamp((y - spot.get(grow)[0] + H * .35) / (H * 1.15))));
   const w = rain.clientWidth, h = rain.clientHeight, dt = Math.min(50, time - was); was = time; if (rain.width !== w || rain.height !== h) { rain.width = w; rain.height = h; }
   rp.clearRect(0, 0, w, h); rp.lineWidth = 1; for (const d of drops) { d[1] += dt * .0011 * d[2]; if (d[1] > 1.05) { d[1] = -.05; d[0] = Math.random(); } const X = d[0] * w * 1.1 - d[1] * h * .06, Y = d[1] * h; rp.strokeStyle = `rgba(215,225,240,${.17 * d[2]})`; rp.beginPath(); rp.moveTo(X, Y); rp.lineTo(X - 1.6, Y + 34 * d[2]); rp.stroke(); }
+  for (const s of splash) { s[2] += dt * .0019; if (s[2] > 1) { s[0] = Math.random(); s[1] = Math.random(); s[2] = 0; } const k = .25 + s[1], R = s[2] * h * .03 * k; rp.strokeStyle = `rgba(225,228,235,${.24 * (1 - s[2]) * k})`; rp.beginPath(); rp.ellipse(s[0] * w, h * (.6 + s[1] * .42), R, R * .24, 0, 0, 7); rp.stroke(); }   // rings where drops land on the wet road
 }
 
 /* 5. The screens travel sideways. On touch, it is an ordinary swipe */
@@ -145,7 +148,7 @@ if (mouse && !calm) {
 function frame(time) {
   glide();
   y = calm || Math.abs(scrollY - y) > H * 2 ? scrollY : y + (scrollY - y) * .16; px += (mx - px) * .06; py += (my - py) * .06;
-  if (!calm && seen.has(stage)) hero();
+  if (!calm && seen.has(stage)) hero(time);
   if (seen.has(river)) { const p = passing(river); words.forEach((s, i) => s.style.setProperty("--o", calm ? 1 : clamp((p - .2) * 3.1 * words.length / 1 - i, .3, 1))); drawStars?.(calm ? 0 : time); }
   if (seen.has(parts)) apart();
   if (seen.has(grow)) street(calm ? was : time);
