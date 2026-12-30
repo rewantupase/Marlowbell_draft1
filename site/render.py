@@ -99,7 +99,7 @@ def beads(e, n, s, seed=2):
             for j in range(12): f.append((k + i * 12 + j, k + i * 12 + (j + 1) % 12, k + i * 12 + 12 + (j + 1) % 12, k + i * 12 + 12 + j))
         for j in range(12): f.append((k + 48 + j, k + 48 + (j + 1) % 12, k + 60))
     me = bpy.data.meshes.new('d'); me.from_pydata([tuple(x) for x in v], [], f); me.polygons.foreach_set('use_smooth', [True] * len(f)); me.materials.append(w); o = link(bpy.data.objects.new('d', me)); o.parent = e; return o
-BRASS = lambda: worn(mat('brass', (.74, .54, .31), .3, 1), .16, .42, 4, 26); BLACK = lambda: coat(worn(mat('black', (.006, .006, .006), .42), .32, .6), .5, .12); MATTE = lambda: coat(worn(mat('matte', (.0085, .0085, .009), .5, 0, .06, 90), .4, .66), .32, .16); STEEL = lambda: worn(mat('steel', (.62, .6, .57), .2, 1), .12, .34, 4, 30)
+BRASS = lambda: worn(mat('brass', (.74, .54, .31), .3, 1), .16, .42, 4, 26); BLACK = lambda: coat(worn(mat('black', (.006, .006, .006), .42), .32, .6), .5, .12); MATTE = lambda: coat(worn(mat('matte', (.0085, .0085, .009), .5, 0, .06, 90), .4, .66), .32, .16); STEEL = lambda: worn(mat('steel', (.62, .6, .57), .2, 1), .15, .21, 5, 30)
 CONC = lambda: mat('conc', (.05, .05, .051), .82, 0, .32, 9, .2, 13); 
 def ROCK():
     m = mat('rock', (.05, .049, .048), .8, 0, .5, 26, .6); h = calc(m, 'ADD', calc(m, 'MULTIPLY', noise_at(m, 3.2, (1, 1, 1.8), 12), .72), calc(m, 'MULTIPLY', noise_at(m, 17, detail=9), .28))
@@ -323,11 +323,11 @@ if what == 'parts':
         sc.render.filepath = f'{out}/{i:02d}.png'; bpy.ops.render.render(write_still=True)
     sys.exit()
 if what in ('clinic', 'study', 'gym'):
-    sky('studio', .028, 60, .2, 30); g = crevice(worn(mat('back', (.034, .034, .035), .9, 0, .2, 5, .07), .5, .95, 1.4), .5); box((40, 40, .2), (0, 0, -.1), g, 0, .001); area((-3.6, 1.8, 3.4), (0, 0, .3), 1, 420, (1, .97, .93), 4); area((3.8, 1.2, 2.6), (0, 0, .3), .7, 230, GREY, 4); area((-1, -3, 5), (0, 0, .3), 1.8, 150)
+    sky('studio', .028, 60, .2, 30); g = crevice(worn(mat('back', (.034, .034, .035), .9, 0, .2, 5, .07), .78, .95, 1.4), .5); box((40, 40, .2), (0, 0, -.1), g, 0, .001); area((-3.6, 1.8, 3.4), (0, 0, .3), 1, 420, (1, .97, .93), 4); area((3.8, 1.2, 2.6), (0, 0, .3), .7, 230, GREY, 4); area((-1, -3, 5), (0, 0, .3), 1.8, 150)
     if what == 'clinic':
         st = STEEL(); bl = MATTE(); lathe([(0, .02), (.62, .02, .03), (.66, .1, .04), (.6, .16, .04), (.24, .2, .04), (.2, .42, .05), (.42, .46, .03), (.44, .54, .04), (.36, .57), (0, .575)], st, (-.35, -.35, 0)); tube([(-.15, -.35, .34), (.35, -.35, .34), (.95, -.5, .1), (1.5, .1, .09), (1.1, .95, .1), (.2, 1.05, .1), (-.9, .9, .1), (-1.6, 1.5, .1), (-2.4, 2.6, .1)], .085, bl); cam((-.6, -5.2, 5.0), (.12, .12, .1), 62, 5.6)
     if what == 'study':
-        def book(z, sx, sy, h, r, c): box((sx, sy, .045), (0, 0, z + .022), c, r, .012); box((sx, sy, .045), (0, 0, z + h - .022), c, r, .012); p = mat('page', (.42, .40, .37), .9, 0, .5, 40, .1); o = box((sx - .1, sy - .1, h - .09), (0, 0, z + h / 2), p, r, .005); box((.05, sy, h), (-(sx / 2 - .02) * math.cos(r), -(sx / 2 - .02) * math.sin(r), z + h / 2), c, r, .018)
+        def book(z, sx, sy, h, r, c): box((sx, sy, .045), (0, 0, z + .022), c, r, .012); box((sx, sy, .045), (0, 0, z + h - .022), c, r, .012); p = mat('page', (.42, .40, .37), .9); bp = p.node_tree.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .6; bp.inputs['Distance'].default_value = .012; p.node_tree.links.new(noise_at(p, 1, (.6, .6, 95), 2), bp.inputs['Height']); p.node_tree.links.new(bp.outputs[0], part(p, 'BSDF_PRINCIPLED').inputs['Normal']); o = box((sx - .1, sy - .1, h - .09), (0, 0, z + h / 2), p, r, .005); box((.05, sy, h), (-(sx / 2 - .02) * math.cos(r), -(sx / 2 - .02) * math.sin(r), z + h / 2), c, r, .018)
         book(0, 2.3, 1.65, .34, .28, mat('b1', (.014, .014, .014), .6, 0, .15, 60)); book(.345, 2.1, 1.5, .26, .02, mat('b2', (.05, .049, .048), .65, 0, .15, 60)); book(.61, 1.85, 1.35, .3, .42, mat('b3', (.02, .02, .021), .6, 0, .15, 60)); bell((.02, 0, .915), .42); cam((-2.4, -5.6, 3.3), (0, 0, .62), 62, 5.6)
     if what == 'gym':
         st = STEEL(); bl = MATTE(); e = link(bpy.data.objects.new('d', None))
