@@ -1,7 +1,7 @@
 // The hero comes alive: moving water, fog with real depth, and drifting lights that the lake mirrors.
 // It redraws the lake picture using lake-far.webp (red: distance, green: water). If anything here fails, the still picture stays.
 function liveLake(stage, calm) {
-  const box = document.getElementById("air"), img = stage.querySelector(".layer img"); if (calm || !box) return null;
+  const box = document.getElementById("air"), img = stage.querySelector(".layer img"); if (calm || !box || location.protocol === "file:") return null;   // opened straight from disk, a browser won't let a page read its own pictures
   const gl = box.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" }); if (!gl) { box.remove(); return null; }
   const program = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, "precision highp float;" + f]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null; return { p, u: (n) => gl.getUniformLocation(p, n), a: gl.getAttribLocation(p, "a") }; };
   const scene = program("attribute vec2 a;varying vec2 q;void main(){q=a*.5+.5;q.y=1.-q.y;gl_Position=vec4(a,0.,1.);}", `
